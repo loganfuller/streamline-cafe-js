@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { decentSyncSaves, statusUnknown, statusRetryMs, shotSource, serverOutOfReach, shotsList, shotsListRefused } from '../src/cafe/sync-status.js';
+import { decentSyncSaves, statusUnknown, statusRetryMs, shotSource, serverOutOfReach, shotsList, shotsListRefused, questionsOffered } from '../src/cafe/sync-status.js';
 
 test('Decent Sync saves the dial-in on a Machine it serves', () => {
     assert.equal(decentSyncSaves(false, { connected: true, served: true }), true);
@@ -145,4 +145,27 @@ test('a refusal of the list itself that means "the tablet\'s own Shots" says whi
     for (const code of [...CANT_ASK, undefined]) assert.deepEqual(shotsListRefused(code), { of: 'tablet', why: 'unreachable' }, String(code));
     for (const code of ['captureOnly', 'hardwareMismatch']) assert.deepEqual(shotsListRefused(code), { of: 'tablet', why: 'notServed' }, code);
     for (const code of ['invalidRequest', 'noSuchShot', 'recipesUnread']) assert.equal(shotsListRefused(code), null, `${code} is a failure, not a fallback`);
+});
+
+test('Ask is shown only where the status says Questions are offered', () => {
+    const served = { connected: true, served: true, machine: { id: 'm' }, location: { id: 'l', name: 'Sample Cafe' } };
+    assert.equal(questionsOffered(false, { ...served, questions: true }), true);
+    assert.equal(questionsOffered(true, { ...served, questions: false }), false, 'the Location switched off, or the server with no key');
+    assert.equal(questionsOffered(true, served), false, 'a plugin too old to say');
+    assert.equal(questionsOffered(true, { ...served, questions: 'true' }), false);
+});
+
+test('Ask is absent with no Decent Sync, on a Machine not served, and with the server out of reach or too old', () => {
+    assert.equal(questionsOffered(true, null), false, 'no Decent Sync plugin');
+    for (const code of ['captureOnly', 'hardwareMismatch', 'unreachable', 'serverTooOld', 'a later release\'s']) {
+        assert.equal(questionsOffered(true, { code, message: 'Refused.', questions: false }), false, code);
+    }
+    assert.equal(questionsOffered(true, { code: 'captureOnly', questions: true }), false, 'whatever a refusal says of Questions');
+});
+
+test('Ask stays as it was while Decaid says nothing either way', () => {
+    for (const answer of [{}, { loading: true }]) {
+        assert.equal(questionsOffered(true, answer), true);
+        assert.equal(questionsOffered(false, answer), false);
+    }
 });

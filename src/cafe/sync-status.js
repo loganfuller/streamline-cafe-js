@@ -84,6 +84,27 @@ export function scanOffered(previous, answer) {
     return answer.code === undefined ? !!previous : false;
 }
 
+/**
+ * Is Ask shown? Only where the plugin says both that it serves this Machine
+ * and that Questions are offered to it now (`questions`): the server has a key
+ * for the model provider, and the Machine's Location answers Questions.
+ *
+ * - `{ served: true, questions: true }`: it is.
+ * - `{ served: true }` with no `questions`, or `questions: false`: a plugin or
+ *   a server from before Questions, a Location switched off, or a server with
+ *   no key. It is not.
+ * - any refusal, `unreachable` among them, and `null` for no Decent Sync
+ *   plugin: it is not. A Question is asked as the server is asked, or not at
+ *   all.
+ * - Decaid itself not answering (`{}`), or a plugin still loading: nothing was
+ *   said either way, so the last answer stands.
+ */
+export function questionsOffered(previous, answer) {
+    if (!answer) return false;
+    if (answer.served === true) return answer.questions === true;
+    return answer.code === undefined ? !!previous : false;
+}
+
 /** Where a recipe's reference is kept. `unknown` until the Status request has said. */
 export const SOURCES = ['unknown', 'plugin', 'tablet'];
 

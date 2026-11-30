@@ -36,7 +36,7 @@ const RULES = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}
 
 test('the page has its dialogs, each a modal', () => {
     assert.deepEqual(DIALOGS.map(({ id }) => id).sort(), [
-        'cafe-note-dialog', 'cafe-pick-dialog', 'cafe-recipe-dialog', 'cafe-reference-dialog', 'cafe-shots-dialog',
+        'cafe-ask-dialog', 'cafe-note-dialog', 'cafe-pick-dialog', 'cafe-recipe-dialog', 'cafe-reference-dialog', 'cafe-shots-dialog',
     ], 'a new dialog of the page\'s is added here once it has its canvas');
 });
 
@@ -66,7 +66,7 @@ test('the canvas is the screen\'s size in design px, scaled by Streamline\'s two
 test('no limit inside a dialog is a share of the screen', () => {
     // vw and vh are screen px, which the canvas scales again; a share of the
     // canvas (a percentage) is in design px.
-    const inDialog = /cafe-dialog|cafe-shots|cafe-pick|cafe-note|cafe-reference-dialog|cafe-recipe/;
+    const inDialog = /cafe-dialog|cafe-shots|cafe-pick|cafe-note|cafe-reference-dialog|cafe-recipe|cafe-ask/;
     const screenUnit = /\d(?:d|s|l)?v(?:w|h|min|max)\b/;
     for (const { selector, body } of RULES) {
         if (inDialog.test(selector)) assert.doesNotMatch(body, screenUnit, selector);

@@ -101,7 +101,16 @@ function openBarista() {
 }
 
 // The machine seen asleep: the name is cleared, so each wake starts with none.
-const clearAsleep = () => clearOnSleep({ write: writePick, written: seeBarista });
+let onAsleep = () => {};
+const clearAsleep = () => {
+    clearOnSleep({ write: writePick, written: seeBarista });
+    onAsleep();
+};
+
+/** The barista the Workflow names, as last read or written: '' for none. */
+export function baristaAtMachine() {
+    return barista;
+}
 
 // ── Whether the dial-in is saved ─────────────────────────────────────────────
 
@@ -388,7 +397,7 @@ function paintBattery() {
     if (battery && battery.textContent !== shown) battery.textContent = shown;
 }
 
-// ── Settings and Sleep ───────────────────────────────────────────────────────
+// ── Ask, Settings, Shots and Sleep ───────────────────────────────────────────
 
 // At the bottom of the dial-in column, or at the top of the machine-button
 // column while ui.js shows it (a machine with no buttons of its own).
@@ -409,9 +418,11 @@ function placeSystemButtons() {
  * Called once, when the page starts. `onProfileChange` runs when Streamline
  * writes another profile's name: a profile changed elsewhere can unload the
  * recipe, so the caller asks DYE2 again. `onBatchPush` is told each batch
- * Decent Sync's plugin says it archived or brought back.
+ * Decent Sync's plugin says it archived or brought back. `onAsleep` runs each
+ * time the machine is seen asleep, as the barista's name is cleared.
  */
-export function initPage({ onProfileChange = () => {}, onBatchPush: batchChanged = () => {} } = {}) {
+export function initPage({ onProfileChange = () => {}, onBatchPush: batchChanged = () => {}, onAsleep: asleepSeen = () => {} } = {}) {
+    onAsleep = asleepSeen;
     renderHeading();
     renderBarista();
     renderNames();
