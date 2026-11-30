@@ -259,9 +259,9 @@ async function reread() {
 // A Question is asked now or not at all: one refused is shown with its line
 // and an Ask again button, and nothing is sent again by itself.
 async function send(question) {
-    await restore();
-    if (isRunning(state) || isFull(state)) return;
     const mine = epoch;
+    await restore();
+    if (mine !== epoch || isRunning(state) || isFull(state)) return;
     const body = askBody({ question, language: getCurrentLanguage(), barista: context.barista(), shotId: context.shot(), conversationId: state.conversationId });
     apply(asking(state, question));
     scrollToEnd();

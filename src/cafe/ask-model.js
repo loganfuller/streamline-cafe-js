@@ -203,7 +203,8 @@ export function piece(state, push) {
  * heard, and the pieces heard past it are added. A Question the page was
  * refused and the server kept after all is shown once. While `ask` has not
  * answered, a Question the page does not know may be the one being asked, and
- * is left for that answer to name.
+ * is left for that answer to name. A Question the server took after the read
+ * began is kept as it was heard.
  */
 export function read(state, conversation) {
     if (!conversation || !Array.isArray(conversation.questions) || conversation.conversationId !== state.conversationId) return state;
@@ -221,9 +222,11 @@ export function read(state, conversation) {
         if (ended !== null) return { ...written, step: null, held: [] };
         return foldHeld({ ...written, step: lastPiece > base.lastPiece ? null : base.step, held: base.held.filter(push => push.number > lastPiece) }).turn;
     });
+    const ids = new Set(listed.map(question => question.questionId));
+    const later = [...local.values()].filter(turn => !ids.has(turn.id));
     const texts = new Set(held.filter(turn => !local.has(turn.id)).map(turn => turn.question));
     const unkept = state.turns.filter(turn => turn.id === null && !(turn.refused !== null && texts.has(turn.question)));
-    return { ...state, serial, turns: [...held, ...unkept], full: state.full || held.length >= MAX_CONVERSATION_QUESTIONS };
+    return { ...state, serial, turns: [...held, ...later, ...unkept], full: state.full || held.length + later.length >= MAX_CONVERSATION_QUESTIONS };
 }
 
 /** The Question the dialog's Ask again sends: the last one shown, where it failed or was refused. */
@@ -243,7 +246,8 @@ export function isFull(state) {
  * What the dialog shows: each Question with its answer so far, the `line`
  * that says what is being looked at, `mark` for one stopped, `failure` for one
  * refused or failed, and `again` on the one Ask again re-sends. `line`, `mark`
- * and `failure` are phrases.
+ * and `failure` are phrases. `full` waits for the last answer to end, so it
+ * can be stopped.
  */
 export function askView(state) {
     const again = againQuestion(state);
@@ -252,7 +256,7 @@ export function askView(state) {
         fresh: state.turns.length === 0,
         running: isRunning(state),
         runningId: runningId(state),
-        full: isFull(state),
+        full: isFull(state) && !isRunning(state),
         turns: state.turns.map(turn => {
             const failed = turn.refused !== null || (turn.ended !== null && turn.ended !== 'finished' && turn.ended !== 'stopped');
             const line = !running(turn) ? null : turn.step ? STEPS[turn.step] : turn.answer ? null : ASK_PHRASES.thinking;

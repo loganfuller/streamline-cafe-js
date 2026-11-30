@@ -220,6 +220,16 @@ test('a read while ask has not answered leaves the Question being asked to that 
     assert.deepEqual(asked(mid, { questionId: Q2, conversationId: C }).turns.map(turn => turn.id), [Q, Q2]);
 });
 
+test('a read begun before a follow-up was taken keeps the follow-up as it was heard', () => {
+    const following = fold(asked(asking(answered(), 'Still sour.'), { questionId: Q2, conversationId: C }), text(1, 'One more', Q2));
+    const stale = read(following, { conversationId: C, questions: [
+        { questionId: Q, question: 'Why are my shots fast?', answer: 'Grind **finer**.', ended: 'finished', lastPiece: 2 },
+    ] });
+    assert.deepEqual(askView(stale).turns.map(turn => [turn.question, turn.answer]), [['Why are my shots fast?', 'Grind **finer**.'], ['Still sour.', 'One more']]);
+    assert.equal(runningId(stale), Q2, 'and it goes on arriving');
+    assert.equal(piece(stale, text(2, ' step.', Q2)).state.turns[1].answer, 'One more step.');
+});
+
 test('a Question refused as unreachable that the server kept after all is shown once', () => {
     const state = refused(asking(answered(), 'Still sour.'), 'unreachable');
     const shown = read(state, { conversationId: C, questions: [
@@ -235,6 +245,9 @@ test('a Conversation is full at ten Questions, or when the server says so', () =
     assert.deepEqual([isFull(nine), askView(nine).full], [false, false]);
     const ten = read(resume(C), { conversationId: C, questions });
     assert.deepEqual([isFull(ten), askView(ten).full], [true, true]);
+    const tenth = asked(asking(read(resume(C), { conversationId: C, questions: questions.slice(0, 9) }), 'Question 9'), { questionId: 'q-9', conversationId: C });
+    assert.deepEqual([isFull(tenth), askView(tenth).full, askView(tenth).runningId], [true, false, 'q-9'], 'the tenth answer can be stopped while it is written');
+    assert.equal(askView(fold(tenth, end(1, 'finished', undefined, 'q-9'))).full, true);
     const told = refused(asking(answered(), 'One more?'), 'conversationFull');
     assert.equal(askView(told).full, true);
     assert.deepEqual([last(told).failure, last(told).again], ['This conversation is full.', false], 'Ask again would be refused again: New question is offered');

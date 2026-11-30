@@ -24,6 +24,7 @@ import { load, paint } from './support/page-reads.mjs';
 import { recording } from './support/adapter.mjs';
 import { RECIPES } from './support/sample-data.mjs';
 import { REREAD_MS } from '../../src/cafe/ask-model.js';
+import { hold } from './support/faults.mjs';
 
 const [house, single] = RECIPES;
 const PLUGIN = '/api/v1/plugins/decent-sync.reaplugin';
@@ -494,6 +495,23 @@ test.describe('Ask', { tag: '@ask' }, () => {
         expect(reads(cafe, mark)).toEqual([]);
         await ask(cafe, SOUR);
         expect('conversation' in asks(cafe).at(-1).body).toBe(false);
+    });
+
+    test('a Question tapped before the store answered, on a machine that sleeps meanwhile, is not sent', async ({ cafe, fake }) => {
+        const page = await openPage(cafe, fake);
+        const store = hold(cafe, { method: 'GET', path: new RegExp(`^/api/v1/store/${CAFE}/${KEPT}$`) });
+        await button(page).click();
+        await store.reached;
+        await field(page).fill(FAST);
+        await page.locator('#cafe-ask-send').click();
+        fake.machine.setState('sleeping');
+        fake.flush();
+        await expect(closed(page)).toBeAttached();
+        store.release();
+        await cafe.settle();
+        await cafe.advance(1000);
+        expect(asks(cafe)).toEqual([]);
+        expect(kept(fake) ?? null).toBeNull();
     });
 
     test('a page opened on a sleeping machine forgets a Conversation kept before it slept', async ({ cafe, fake }) => {
