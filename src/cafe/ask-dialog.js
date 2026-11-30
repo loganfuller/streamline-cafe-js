@@ -259,7 +259,7 @@ async function reread() {
     } catch (error) {
         // A Conversation the server no longer holds for this Machine is not
         // asked into again. Any other refusal leaves what is shown.
-        if (mine === epoch && error.code === 'noSuchConversation') startOver();
+        if (mine === epoch && id === state.conversationId && error.code === 'noSuchConversation') startOver();
     } finally {
         reading = false;
         if (readAgain) {
@@ -356,6 +356,8 @@ function wire(dialog) {
     el('cafe-ask-text').addEventListener('input', paintField);
     dialog.addEventListener('close', () => {
         fit(null);
+        clearTimeout(catchUp);
+        catchUp = null;
         arm();
     });
     // A keyboard coming up takes height from the Conversation, which stays at its newest.

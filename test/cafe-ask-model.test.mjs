@@ -239,6 +239,17 @@ test('a Question refused as unreachable that the server kept after all is shown 
     assert.deepEqual(askView(shown).turns.map(turn => [turn.question, turn.answer, turn.failure]), [['Why are my shots fast?', 'Grind **finer**.', null], ['Still sour.', 'One more step.', null]]);
 });
 
+test('a Question refused for a reason that says it was not kept stays, though an earlier one read has its words', () => {
+    const state = refused(asking(resume(C), 'Why are my shots fast?'), 'tooManyQuestions');
+    const shown = read(state, { conversationId: C, questions: [
+        { questionId: Q, question: 'Why are my shots fast?', answer: 'Grind **finer**.', ended: 'finished', lastPiece: 2 },
+    ] });
+    assert.deepEqual(askView(shown).turns.map(turn => [turn.question, turn.answer, turn.failure, turn.again]), [
+        ['Why are my shots fast?', 'Grind **finer**.', null, false],
+        ['Why are my shots fast?', '', 'This machine has asked too many questions this hour. Try again later.', true],
+    ]);
+});
+
 test('a Conversation is full at ten Questions, or when the server says so', () => {
     const questions = Array.from({ length: MAX_CONVERSATION_QUESTIONS }, (unused, index) => ({ questionId: `q-${index}`, question: `Question ${index}`, answer: 'Answer', ended: 'finished', lastPiece: 2 }));
     const nine = read(resume(C), { conversationId: C, questions: questions.slice(0, 9) });

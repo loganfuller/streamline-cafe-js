@@ -207,8 +207,8 @@ export function piece(state, push) {
 /**
  * The Conversation as the server holds it, read through the plugin. Each
  * Question takes the server's answer where it holds more than the pieces
- * heard, and the pieces heard past it are added. A Question the page was
- * refused and the server kept after all is shown once. While `ask` has not
+ * heard, and the pieces heard past it are added. A Question refused as out of
+ * reach that the server kept after all is shown once. While `ask` has not
  * answered, a Question the page does not know may be the one being asked, and
  * is left for that answer to name. A Question the server took after the read
  * began is kept as it was heard.
@@ -232,7 +232,7 @@ export function read(state, conversation) {
     const ids = new Set(listed.map(question => question.questionId));
     const later = [...local.values()].filter(turn => !ids.has(turn.id));
     const texts = new Set(held.filter(turn => !local.has(turn.id)).map(turn => turn.question));
-    const unkept = state.turns.filter(turn => turn.id === null && !(turn.refused !== null && texts.has(turn.question)));
+    const unkept = state.turns.filter(turn => turn.id === null && !(turn.refused === 'unreachable' && texts.has(turn.question)));
     return { ...state, serial, turns: [...held, ...later, ...unkept], full: state.full || held.length + later.length >= MAX_CONVERSATION_QUESTIONS };
 }
 

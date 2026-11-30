@@ -533,6 +533,27 @@ test.describe('Ask', { tag: '@ask' }, () => {
         expect(await shown(page)).toEqual([turn(FAST, { answer: 'Grind finer.' }), turn(SOUR, { answer: 'Better.' })]);
     });
 
+    test('a read of a Conversation the server no longer holds, answered after another has begun, leaves the new one', async ({ cafe, fake }) => {
+        fake.decentSync.canAsk();
+        fake.store.set(CAFE, KEPT, '00000000-0000-4000-8000-00000000ffff');
+        const page = await openPage(cafe, fake);
+        const opening = hold(cafe, { method: 'GET', path: /\/plugins\/decent-sync\.reaplugin\/conversation/ });
+        await button(page).click();
+        await opening.reached;
+        await field(page).fill(FAST);
+        await page.locator('#cafe-ask-send').click();
+        await expect.poll(() => shown(page)).toEqual([turn(FAST, { failure: 'The question couldn\'t be answered.', again: true })]);
+        await page.locator('.cafe-ask-again').click();
+        await expect.poll(() => shown(page)).toEqual([turn(FAST, { step: 'Thinking…' })]);
+        opening.release();
+        await cafe.settle();
+        expect(asks(cafe)).toHaveLength(2);
+        expect(kept(fake), 'the new Conversation is kept').toMatch(/^[0-9a-f-]{36}$/);
+        expect(kept(fake)).not.toBe('00000000-0000-4000-8000-00000000ffff');
+        await answers(cafe, ['Grind finer.']);
+        expect(await shown(page)).toEqual([turn(FAST, { answer: 'Grind finer.' })]);
+    });
+
     test('a page opened on a sleeping machine forgets a Conversation kept before it slept', async ({ cafe, fake }) => {
         fake.decentSync.canAsk();
         fake.store.set(CAFE, KEPT, fake.decentSync.heldConversation([{ question: FAST, answer: 'Grind finer.' }]));
@@ -574,6 +595,22 @@ test.describe('Ask', { tag: '@ask' }, () => {
         await cafe.advance(1000);
         expect(reads(cafe, mark)).toHaveLength(3);
         expect((await shown(cafe.page))[0].answer).toBe('Both of today\'s Shots ran fast this morning.');
+    });
+
+    test('a read a gap put off is not made after the dialog is closed and opened again', async ({ cafe, fake }) => {
+        const page = await openPage(cafe, fake);
+        await openAsk(cafe);
+        await ask(cafe, FAST);
+        await writes(cafe, plugin => plugin.answerText('Both '));
+        await writes(cafe, plugin => plugin.answerText('of today\'s Shots ', { pushed: false, written: false }));
+        for (const words of ['ran ', 'fast ']) await writes(cafe, plugin => plugin.answerText(words, { written: false }));
+        await page.keyboard.press('Escape');
+        await expect(closed(page)).toBeAttached();
+        const mark = fake.log.length;
+        await openAsk(cafe);
+        expect(reads(cafe, mark), 'opening reads').toHaveLength(1);
+        await cafe.advance(1000);
+        expect(reads(cafe, mark), 'and the read put off is not made too').toHaveLength(1);
     });
 
     test('a piece missed is caught up on: a gap in the numbers, and a silence, each read the Conversation again', async ({ cafe, fake }) => {
