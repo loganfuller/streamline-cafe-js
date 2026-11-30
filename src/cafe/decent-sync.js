@@ -2,14 +2,17 @@
 // request, its `reference` request, its list of the Location's Shots, one of
 // them whole, its edit of a Shot, its `changes` socket with the batches it says
 // it archived or brought back, its `scan` request for the batch of a QR code
-// the page read, and the report of the page with the reload it asks for
-// (docs/cafe/DESIGN.md, "Recipes and the strip", "Shots and the reference",
-// "A finished batch", "Scanning a batch's QR code" and "Builds and installs").
+// the page read, the report of the page with the reload it asks for, and a
+// barista's Questions: `ask`, `conversation` and `stop`, with the `answers`
+// socket an answer's pieces come on (docs/cafe/DESIGN.md, "Recipes and the
+// strip", "Shots and the reference", "A finished batch", "Scanning a batch's
+// QR code", "Ask" and "Builds and installs").
 // The contract is "For a Skin's author" in Decent Sync's docs/PLUGIN.md. No
 // other module under src/cafe/ names the plugin, and a test fails if one does.
 //
-// The status has two readers: the dial-in column's label (page.js) and the
-// Shot seam's choice of source (shot-seam.js). Both hear every answer.
+// The status has three readers: the dial-in column's label (page.js), the
+// Shot seam's choice of source (shot-seam.js) and Ask's button
+// (ask-dialog.js). Each hears every answer.
 import { getPlugins, callPluginEndpoint, connectPluginMessages, putPluginEndpointHere, firmwareFlashInProgress } from '../modules/api.js';
 import { sleepExitPending } from '../modules/ui.js';
 import { logger } from '../modules/logger.js';
@@ -26,10 +29,12 @@ const SCAN_ANSWER_MS = 15_000;
 const statusListeners = [];
 const pushListeners = [];
 const batchListeners = [];
+const answerListeners = [];
 let seq = 0;
 let retry = null;       // the timer to ask again, while no answer has come either way
 let tries = 0;
 let listening = false;  // the `changes` socket has been opened
+let answering = false;  // the `answers` socket has been opened
 
 function tell(listeners, value) {
     for (const listener of listeners) {
@@ -81,6 +86,21 @@ function listen() {
     });
 }
 
+// The plugin's `answers` socket, opened the first time the status says
+// Questions are offered: a plugin from before them has no such socket to open.
+// The pieces of an answer are pushed only to the sockets open at that moment,
+// so it is open before any Question is asked, and stays open. Each time it
+// opens the listeners are told, and read again what they may have missed.
+function listenForAnswers() {
+    if (answering) return;
+    answering = true;
+    connectPluginMessages(PLUGIN_ID, 'answers', data => {
+        let push = null;
+        try { push = typeof data === 'string' ? JSON.parse(data) : null; } catch { push = null; }
+        if (push) tell(answerListeners, { piece: push });
+    }, () => tell(answerListeners, { opened: true }));
+}
+
 async function ask() {
     clearTimeout(retry);
     retry = null;
@@ -97,6 +117,7 @@ async function ask() {
         tries = 0;
     }
     if (answer && (answer.served === true || answer.code !== undefined)) listen();
+    if (answer && answer.served === true && answer.questions === true) listenForAnswers();
     tell(statusListeners, answer);
 }
 
@@ -189,4 +210,40 @@ export function scanBatch(asking) {
         throw error;
     });
     return Promise.race([asked, late]).finally(() => clearTimeout(timer));
+}
+
+/**
+ * `listener({ piece })` hears each piece of an answer pushed on the plugin's
+ * `answers` socket, a Question's of another page on the tablet among them, and
+ * `listener({ opened: true })` each time the socket opens.
+ */
+export function onAnswers(listener) {
+    answerListeners.push(listener);
+}
+
+// A refusal that may mean Questions are no longer offered has the status asked
+// again, which takes Ask's button away where they are not.
+const NOT_ASKED_CODES = ['unreachable', 'serverTooOld', 'captureOnly', 'hardwareMismatch', 'questionsNotOffered'];
+
+/**
+ * Puts a barista's Question to Decent Sync's built-in assistant: `asking` is
+ * `{ question, language, barista?, shot?, conversation? }`. Answers at once
+ * with `{ questionId, conversationId }`; the answer follows in pieces
+ * (`onAnswers`). Rejects with the refusal.
+ */
+export function askQuestion(asking) {
+    return callPluginEndpoint(PLUGIN_ID, 'ask', asking, 'POST').catch(error => {
+        if (NOT_ASKED_CODES.includes(error.code)) askStatus();
+        throw error;
+    });
+}
+
+/** A Conversation as the server holds it now: `{ conversationId, questions }`. Rejects with the refusal. */
+export function readConversation(conversationId) {
+    return callPluginEndpoint(PLUGIN_ID, `conversation?id=${encodeURIComponent(conversationId)}`, null, 'GET');
+}
+
+/** Asks the server to stop a Question being answered. Answers how it had `ended` already, or null. Rejects with the refusal. */
+export function stopQuestion(questionId) {
+    return callPluginEndpoint(PLUGIN_ID, 'stop', { question: questionId }, 'POST');
 }

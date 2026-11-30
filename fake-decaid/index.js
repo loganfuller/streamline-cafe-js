@@ -53,6 +53,7 @@ const OWNED_SOCKETS = [
     '/ws/v1/scale/snapshot',
     '/ws/v1/plugins/dye2.reaplugin/changed',
     '/ws/v1/plugins/decent-sync.reaplugin/changes',
+    '/ws/v1/plugins/decent-sync.reaplugin/answers',
     '/ws/v1/plugins/decent-sync.reaplugin/changed',
 ];
 
@@ -177,12 +178,14 @@ export function createFakeDecaid({ sampleData, boot, pour, decentSync = null, no
             store, shots, timeZone, putShot,
             library: library.state,
             now: () => clock,
+            nextId,
             workflow: () => copy(workflow),
             dye2Loaded,
             // DYE2's `record`, as the plugin asks it: not in the request log.
             record: () => answer('POST', `${API}/plugins/${DYE2_ID}/record`, new URLSearchParams(), {}),
         },
         announce: frame => { if (loaded(DECENT_SYNC_ID)) emit(`/ws/v1/plugins/${DECENT_SYNC_ID}/changes`, frame); },
+        announceAnswer: frame => { if (loaded(DECENT_SYNC_ID)) emit(`/ws/v1/plugins/${DECENT_SYNC_ID}/answers`, frame); },
         moved: movedOther,
     });
 
@@ -252,7 +255,7 @@ export function createFakeDecaid({ sampleData, boot, pour, decentSync = null, no
             let opening;
             if (OWNED('WS', path)) {
                 if (path.startsWith(`/ws/v1/plugins/${DYE2_ID}/`)) opening = dye2Loaded() ? [] : null;
-                else if (path.startsWith(`/ws/v1/plugins/${DECENT_SYNC_ID}/`)) opening = decentSyncPlugin && loaded(DECENT_SYNC_ID) ? [] : null;
+                else if (path.startsWith(`/ws/v1/plugins/${DECENT_SYNC_ID}/`)) opening = decentSyncPlugin && loaded(DECENT_SYNC_ID) && decentSyncPlugin.listens(path.slice(path.lastIndexOf('/') + 1)) ? [] : null;
                 else opening = machine.opening(path);
             } else {
                 opening = cannedBoot.socket(path);
@@ -333,6 +336,7 @@ export function createFakeDecaid({ sampleData, boot, pour, decentSync = null, no
             recipe: decentSyncPlugin.recipe,
             state: decentSyncPlugin.state,
             batches: decentSyncPlugin.batches,
+            questions: decentSyncPlugin.questions,
             page: decentSyncPlugin.page,
             others: decentSyncPlugin.others,
             own: decentSyncPlugin.own,

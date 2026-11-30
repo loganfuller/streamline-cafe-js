@@ -178,3 +178,43 @@ test.describe('a short touchscreen and the soft keyboard', { tag: '@touch' }, ()
         });
     }
 });
+
+// Ask's dialog fits itself above the keyboard as the note's does, and its
+// field is focused as it opens, so a keyboard comes up at once. Ask shows only
+// where Decent Sync offers Questions (fake-decaid/decent-sync.js, `canAsk`).
+test.describe('a short touchscreen, the soft keyboard and Ask', { tag: '@touch' }, () => {
+    test.use({
+        decentSync: true,
+        viewport: { width: WIDTH, height: HEIGHT },
+        hasTouch: true,
+        userAgent: 'Mozilla/5.0 (Linux; Android 13; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.0.0 Safari/537.36',
+    });
+
+    for (const short of [0.5, 30]) {
+        test(`${short} px short: one tap on Ask opens it on its field, and a keyboard leaves the dialog above it with the canvas where it was`, async ({ cafe, fake }) => {
+            fake.decentSync.canAsk();
+            const resting = await openShort(cafe, fake, short);
+            const { page } = cafe;
+            const visible = HEIGHT - short - KEYBOARD;
+
+            await forget(page);
+            await page.locator('#cafe-ask-btn').tap();
+            await expect(page.locator('#cafe-ask-dialog[open]')).toBeVisible();
+            expect(await focused(page), 'the field is ready to type in').toBe('cafe-ask-text');
+            await keyboard(cafe, short + KEYBOARD);
+
+            const box = await page.locator('#cafe-ask-dialog .cafe-dialog').evaluate(element => { const { top, bottom } = element.getBoundingClientRect(); return { top, bottom }; });
+            expect(box.top, 'the dialog\'s top on the screen').toBeGreaterThanOrEqual(0);
+            expect(box.bottom, `the dialog above the keyboard, in ${visible}`).toBeLessThanOrEqual(visible + 1);
+            expect(await bottomOf(page.locator('#cafe-ask-text')), 'the field above the keyboard').toBeLessThanOrEqual(visible);
+            expect(await bottomOf(page.locator('#cafe-ask-send')), 'and Send with it').toBeLessThanOrEqual(visible);
+            expect(await moved(page), 'the canvas never moved: the dialog fits itself').toEqual([]);
+            await cafe.screenshot(`touch-${short}px-ask-keyboard`);
+
+            await page.locator('#cafe-ask-close').tap();
+            await expect(page.locator('#cafe-ask-dialog:not([open])')).toBeAttached();
+            await keyboard(cafe, short);
+            expect(await transform(page), 'once the keyboard closes the canvas is at rest').toBe(resting);
+        });
+    }
+});

@@ -273,12 +273,18 @@
                 </div>
             </div>
 
-            <!-- Settings, Shots and Sleep. src/cafe/page.js moves this block to the top of the
-                 machine-button column when that column shows. -->
+            <!-- Settings, Shots, Sleep and Ask. src/cafe/page.js moves this block to the top of the
+                 machine-button column when that column shows. Ask is shown only while Decent Sync
+                 offers Questions (src/cafe/ask-dialog.js): an icon under the dial-in column, where
+                 a fourth word has no room, and the word in the machine-button column. -->
             <div id="cafe-system">
                 <button id="settings-btn" type="button" class="cafe-btn" data-fit-text data-cafe-text="Settings">Settings</button>
                 <button id="cafe-shots-btn" type="button" class="cafe-btn" data-fit-text data-cafe-text="Shots">Shots</button>
                 <button id="sleep-button" type="button" class="cafe-btn" data-fit-text data-i18n-key="Sleep">Sleep</button>
+                <button id="cafe-ask-btn" type="button" class="cafe-btn" style="display:none">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 1 0 19H3.2l2-3.2A9.5 9.5 0 0 1 12 2.5Z"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.45.9c0 1.9-2.75 2.5-2.75 3.7"/><path d="M12 17h.01"/></svg>
+                    <span id="cafe-ask-btn-word" data-cafe-text="Ask">Ask</span>
+                </button>
             </div>
         </aside>
 
@@ -677,6 +683,47 @@
                         <button id="cafe-note-save" type="button" class="cafe-btn cafe-btn-primary" data-cafe-text="Save note">Save note</button>
                         <button id="cafe-note-close" class="cafe-btn cafe-btn-primary" value="" data-cafe-text="Close">Close</button>
                     </form>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Ask: a barista's Questions to Decent Sync's built-in assistant, and their answers
+         (src/cafe/ask-dialog.js). It fits itself above the soft keyboard, as the note's does,
+         and a tap outside it does not close it. -->
+    <dialog id="cafe-ask-dialog" class="modal" aria-labelledby="cafe-ask-title" data-keyboard-fit="1">
+        <div class="cafe-dialog-canvas">
+            <div class="modal-box cafe-dialog cafe-ask-box">
+                <div class="cafe-ask-head">
+                    <div class="cafe-ask-titles">
+                        <h3 id="cafe-ask-title" data-cafe-text="Ask">Ask</h3>
+                        <!-- The Location's name. -->
+                        <p id="cafe-ask-under" style="display:none"></p>
+                    </div>
+                    <form method="dialog">
+                        <button id="cafe-ask-new" type="button" class="cafe-btn" data-cafe-text="New question" style="display:none">New question</button>
+                        <button id="cafe-ask-close" class="cafe-btn cafe-btn-primary" data-cafe-text="Close">Close</button>
+                    </form>
+                </div>
+                <div id="cafe-ask-scroll">
+                    <p id="cafe-ask-hint">
+                        <strong data-cafe-text="Ask about this machine, this location or your shots">Ask about this machine, this location or your shots</strong>
+                        <span data-cafe-text="Decent Sync's built-in assistant reads your data to answer.">Decent Sync's built-in assistant reads your data to answer.</span>
+                    </p>
+                    <div id="cafe-ask-turns" role="log" aria-live="polite"></div>
+                </div>
+                <div id="cafe-ask-compose">
+                    <textarea id="cafe-ask-text" maxlength="1000" autocomplete="off" aria-describedby="cafe-ask-count"></textarea>
+                    <button id="cafe-ask-send" type="button" class="cafe-btn cafe-btn-primary" data-cafe-text="Send">Send</button>
+                    <button id="cafe-ask-stop" type="button" class="cafe-btn" style="display:none">
+                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5" fill="currentColor"/></svg>
+                        <span data-cafe-text="Stop">Stop</span>
+                    </button>
+                    <p id="cafe-ask-count"></p>
+                </div>
+                <div id="cafe-ask-full" style="display:none">
+                    <span data-cafe-text="This conversation is full.">This conversation is full.</span>
+                    <button id="cafe-ask-full-new" type="button" class="cafe-btn cafe-btn-primary" data-cafe-text="New question">New question</button>
                 </div>
             </div>
         </div>

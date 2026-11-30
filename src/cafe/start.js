@@ -13,9 +13,10 @@ import { logger } from '../modules/logger.js';
 import { dye2Gate } from './dye2-gate.js';
 import { showGate, hideGate, checkAgain } from './gate-screen.js';
 import { initStrip, refreshStripSoon, readBatchAgain } from './strip.js';
-import { initPage, showRecipe, afterRecipeLoad, settleDialIn, showLoading, shotRunning } from './page.js';
-import { initGraph, showGraphRecipe } from './graph.js';
+import { initPage, showRecipe, afterRecipeLoad, settleDialIn, showLoading, shotRunning, baristaAtMachine } from './page.js';
+import { initGraph, showGraphRecipe, shotInGraph } from './graph.js';
 import { initShotsList } from './shots-dialog.js';
+import { initAsk, askAsleep } from './ask-dialog.js';
 
 // A Decaid that does not answer must not hold a blank page for as long as the
 // request takes to fail.
@@ -61,7 +62,8 @@ function startPage() {
     // which recipe is loaded, restores the selection after a trip to DYE2's
     // editor, and re-reads DYE2's records when the page regains focus.
     initDyeStrip().catch(error => logger.warn('Cafe: Streamline\'s strip module failed to start', error));
-    initPage({ onProfileChange: refreshStripSoon, onBatchPush: readBatchAgain });
+    initAsk({ barista: baristaAtMachine, shot: shotInGraph, isShotRunning: shotRunning });
+    initPage({ onProfileChange: refreshStripSoon, onBatchPush: readBatchAgain, onAsleep: askAsleep });
     initGraph();
     initShotsList({ isShotRunning: shotRunning });
     initStrip({ onChange: recipe => { showRecipe(recipe); showGraphRecipe(recipe); }, onBeforeLoad: settleDialIn, onLoading: showLoading, onApply: afterRecipeLoad, isShotRunning: shotRunning })

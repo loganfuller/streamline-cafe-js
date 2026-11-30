@@ -567,6 +567,178 @@ test('Decent Sync: status served, then each state it may be in, with its refusal
     assert.equal(get(fake, `${PLUGIN}/shots`).status, 409, 'and every endpoint that asks the server is refused so');
 });
 
+// ── A barista's Questions (#771 and #772, in no release the pins reach: no recording backs them).
+const ASK = `${PLUGIN}/ask`;
+const STOP = `${PLUGIN}/stop`;
+const conversationOf = (fake, id) => get(fake, `${PLUGIN}/conversation?id=${id}`);
+const askOf = (fake, body) => send(fake, 'POST', ASK, { question: 'Why are my shots fast?', language: 'en', ...body });
+/** A served Machine beside the plugin that answers Questions, and the pieces pushed on `answers`. */
+function asking(options) {
+    const fake = served();
+    fake.decentSync.canAsk(options);
+    const pieces = [];
+    fake.connect(`/ws/v1/plugins/decent-sync.reaplugin/answers`, text => pieces.push(JSON.parse(text)));
+    const pushed = () => { fake.flush(); return pieces.splice(0); };
+    return { fake, pushed };
+}
+
+test('Decent Sync: the pinned plugin has no Questions; the later one says in its status whether they are offered', () => {
+    const fake = served();
+    assert.deepEqual(askOf(fake), { status: 404, body: { error: 'Not found' } });
+    assert.deepEqual(conversationOf(fake, '00000000-0000-4000-8000-000000000001'), { status: 404, body: { error: 'Not found' } });
+    assert.deepEqual(send(fake, 'POST', STOP, { question: '00000000-0000-4000-8000-000000000001' }), { status: 404, body: { error: 'Not found' } });
+    assert.equal('questions' in get(fake, `${PLUGIN}/status`).body, false);
+    assert.equal(fake.connect('/ws/v1/plugins/decent-sync.reaplugin/answers', () => {}), null, 'and no socket for answers');
+    assert.equal(fake.decentSync.questions(), null);
+
+    fake.decentSync.canAsk();
+    assert.deepEqual(get(fake, `${PLUGIN}/status`).body, { ...decentSync.status, scan: true, questions: true }, 'it is the plugin that scans, too');
+    assert.notEqual(fake.connect('/ws/v1/plugins/decent-sync.reaplugin/answers', () => {}), null);
+    fake.decentSync.setSharing(false);
+    assert.deepEqual([get(fake, `${PLUGIN}/status`).body.questions, askOf(fake).body.code], [false, 'captureOnly'], 'a Machine not served is refused as the status says');
+    fake.decentSync.setSharing(true);
+    fake.decentSync.stopServer();
+    assert.deepEqual([get(fake, `${PLUGIN}/status`).body.questions, askOf(fake).status, askOf(fake).body.code], [false, 503, 'unreachable']);
+    fake.decentSync.startServer();
+    fake.decentSync.canAsk({ server: false });
+    assert.deepEqual([get(fake, `${PLUGIN}/status`).body.questions, askOf(fake).body.code], [false, 'serverTooOld'], 'beside a server from before Questions');
+    fake.decentSync.canAsk({ offered: false });
+    assert.deepEqual([get(fake, `${PLUGIN}/status`).body.questions, askOf(fake).status, askOf(fake).body.code], [false, 409, 'questionsNotOffered'], 'a Location that answers none, or a server with no key');
+    assert.deepEqual(fake.decentSync.questions(), [], 'and nothing refused is kept');
+});
+
+test('Decent Sync: ask answers at once with the Question\'s id and its Conversation\'s, and keeps what was asked', () => {
+    const { fake, pushed } = asking();
+    const answer = askOf(fake, { question: '  Why are my shots fast?  ', barista: ' Sam ', shot: 'shot-1' });
+    assert.equal(answer.status, 200);
+    assert.deepEqual(Object.keys(answer.body), ['questionId', 'conversationId']);
+    assert.notEqual(answer.body.questionId, answer.body.conversationId);
+    assert.deepEqual(pushed(), [], 'nothing is answered by itself');
+    assert.deepEqual(fake.decentSync.questions(), [{ id: answer.body.questionId, conversationId: answer.body.conversationId, question: 'Why are my shots fast?', language: 'en', barista: 'Sam', shotId: 'shot-1', answer: '', ended: null, reason: null, askedAt: START }]);
+});
+
+test('Decent Sync: ask refuses what it can\'t read, and a Question over the length', () => {
+    const { fake } = asking();
+    const refusedAs = body => { const answer = send(fake, 'POST', ASK, body); return [answer.status, answer.body.code]; };
+    assert.deepEqual(send(fake, 'PUT', ASK, {}).status, 405);
+    for (const body of [undefined, [], {}, { question: '   ', language: 'en' }, { question: 'Why?' }, { question: 'Why?', language: 'not a tag!' }, { question: 'Why?', language: 'en', barista: 7 },
+        { question: 'Why?', language: 'en', shot: 'no such id!' }, { question: 'Why?', language: 'en', conversation: 'not-an-id' }, { question: 'a\u0000b', language: 'en' }]) {
+        assert.deepEqual(refusedAs(body), [400, 'invalidRequest'], JSON.stringify(body));
+    }
+    assert.deepEqual(refusedAs({ question: 'a'.repeat(1001), language: 'en' }), [413, 'questionTooLong']);
+    assert.deepEqual(refusedAs({ question: ` ${'a'.repeat(1000)} `, language: 'pt-BR' }), [200, undefined], 'counted once trimmed');
+    assert.equal(fake.decentSync.questions().length, 1);
+    assert.equal(askOf(fake, { barista: 'a'.repeat(201) }).body.code, 'questionInFlight');
+});
+
+test('Decent Sync: an answer is pushed in numbered pieces, and the Conversation reads as far as it is written', () => {
+    const { fake, pushed } = asking();
+    const { questionId, conversationId } = askOf(fake).body;
+    fake.decentSync.answerStep('shots');
+    fake.decentSync.answerText('Both ran ');
+    assert.deepEqual(pushed(), [{ questionId, number: 1, piece: 'step', step: 'shots' }, { questionId, number: 2, piece: 'text', text: 'Both ran ' }]);
+    assert.deepEqual(conversationOf(fake, conversationId).body, { conversationId, questions: [{ questionId, question: 'Why are my shots fast?', answer: 'Both ran ', ended: null, lastPiece: 2, askedAt: new Date(START).toISOString() }] });
+    // A piece the server has not written down yet, and one lost on its way to the tablet.
+    fake.decentSync.answerText('**fast**.', { written: false });
+    assert.deepEqual([conversationOf(fake, conversationId).body.questions[0].answer, conversationOf(fake, conversationId).body.questions[0].lastPiece], ['Both ran ', 2]);
+    fake.decentSync.answerText(' Grind', { pushed: false });
+    fake.decentSync.answersLost();
+    fake.decentSync.answerText(' finer.');
+    fake.decentSync.answersLost(false);
+    fake.decentSync.answerEnd();
+    assert.deepEqual(pushed(), [{ questionId, number: 3, piece: 'text', text: '**fast**.' }, { questionId, number: 6, piece: 'end', ended: 'finished' }]);
+    assert.deepEqual(conversationOf(fake, conversationId).body.questions[0], { questionId, question: 'Why are my shots fast?', answer: 'Both ran **fast**. Grind finer.', ended: 'finished', lastPiece: 6, askedAt: new Date(START).toISOString() });
+    assert.throws(() => fake.decentSync.answerText('more'), /no Question is being answered/);
+    assert.throws(() => fake.decentSync.answerStep('weather'), /no such step/);
+});
+
+test('Decent Sync: a long answer is pushed as pieces of at most 2,000 characters', () => {
+    const { fake, pushed } = asking();
+    askOf(fake);
+    fake.decentSync.answerText('a'.repeat(4500));
+    assert.deepEqual(pushed().map(piece => [piece.number, piece.text.length]), [[1, 2000], [2, 2000], [3, 500]]);
+});
+
+test('Decent Sync: a Question that failed says why, in its end and in its Conversation', () => {
+    const { fake, pushed } = asking();
+    const { questionId, conversationId } = askOf(fake).body;
+    fake.decentSync.answerText('Both');
+    fake.decentSync.answerEnd('failed', 'providerDeclined');
+    assert.deepEqual(pushed().at(-1), { questionId, number: 2, piece: 'end', ended: 'failed', reason: 'providerDeclined' });
+    assert.deepEqual(conversationOf(fake, conversationId).body.questions[0], { questionId, question: 'Why are my shots fast?', answer: 'Both', ended: 'failed', reason: 'providerDeclined', lastPiece: 2, askedAt: new Date(START).toISOString() });
+    assert.throws(() => { askOf(fake); fake.decentSync.answerEnd('failed', 'bored'); }, /no such reason/);
+});
+
+test('Decent Sync: one Question at a time, so many an hour, and ten to a Conversation', () => {
+    const { fake } = asking({ perHour: 12 });
+    const first = askOf(fake).body;
+    assert.deepEqual([askOf(fake).status, askOf(fake).body.code], [409, 'questionInFlight']);
+    fake.decentSync.answerEnd();
+    assert.deepEqual(askOf(fake, { conversation: '00000000-0000-4000-8000-00000000ffff' }).body.code, 'noSuchConversation');
+    for (let asked = 2; asked <= 10; asked += 1) {
+        assert.equal(askOf(fake, { conversation: first.conversationId }).body.conversationId, first.conversationId, `Question ${asked} of the Conversation`);
+        fake.decentSync.answerEnd();
+    }
+    assert.deepEqual([askOf(fake, { conversation: first.conversationId }).status, askOf(fake, { conversation: first.conversationId }).body.code], [409, 'conversationFull']);
+    assert.equal(conversationOf(fake, first.conversationId).body.questions.length, 10);
+    // Two more start Conversations of their own, and reach the hour's limit.
+    for (const asked of [11, 12]) {
+        assert.equal(askOf(fake).status, 200, `Question ${asked} of the hour`);
+        fake.decentSync.answerEnd();
+    }
+    assert.deepEqual([askOf(fake).status, askOf(fake).body.code], [429, 'tooManyQuestions']);
+    fake.setNow(START + 3_600_001);
+    assert.equal(askOf(fake).status, 200, 'an hour after the earlier ones');
+});
+
+test('Decent Sync: stop ends a Question being answered, keeping what was written, and says how one had ended', () => {
+    const { fake, pushed } = asking();
+    const { questionId, conversationId } = askOf(fake).body;
+    fake.decentSync.answerText('Both');
+    pushed();
+    assert.deepEqual(send(fake, 'POST', STOP, { question: questionId }), { status: 200, body: { questionId, ended: null } });
+    assert.deepEqual(pushed(), [{ questionId, number: 2, piece: 'end', ended: 'stopped' }], 'its end follows as a piece');
+    assert.deepEqual(send(fake, 'POST', STOP, { question: questionId }).body, { questionId, ended: 'stopped' }, 'one that had ended is not changed');
+    assert.deepEqual([conversationOf(fake, conversationId).body.questions[0].answer, conversationOf(fake, conversationId).body.questions[0].ended], ['Both', 'stopped']);
+    assert.deepEqual([send(fake, 'POST', STOP, { question: '00000000-0000-4000-8000-00000000ffff' }).status, send(fake, 'POST', STOP, { question: '00000000-0000-4000-8000-00000000ffff' }).body.code], [404, 'noSuchQuestion']);
+    assert.equal(send(fake, 'POST', STOP, {}).body.code, 'invalidRequest');
+    assert.equal(send(fake, 'GET', STOP).status, 405);
+    askOf(fake);
+    fake.decentSync.answerEnd('failed', 'timeLimit');
+    assert.deepEqual(send(fake, 'POST', STOP, { question: fake.decentSync.questions().at(-1).id }).body, { questionId: fake.decentSync.questions().at(-1).id, ended: 'failed', reason: 'timeLimit' });
+});
+
+test('Decent Sync: a Conversation is read and a Question stopped once Questions are no longer offered, but not while the server can\'t be asked', () => {
+    const { fake } = asking();
+    const { questionId, conversationId } = askOf(fake).body;
+    assert.equal(conversationOf(fake, 'not-an-id').body.code, 'invalidRequest');
+    assert.deepEqual([conversationOf(fake, '00000000-0000-4000-8000-00000000ffff').status, conversationOf(fake, '00000000-0000-4000-8000-00000000ffff').body.code], [404, 'noSuchConversation']);
+    assert.equal(send(fake, 'POST', `${PLUGIN}/conversation?id=${conversationId}`).status, 405);
+    fake.decentSync.canAsk({ offered: false });
+    assert.equal(conversationOf(fake, conversationId).status, 200, 'the Location switched off');
+    fake.decentSync.setSharing(false);
+    assert.equal(conversationOf(fake, conversationId).status, 200, 'a Capture-only Machine');
+    fake.decentSync.setState('hardwareMismatch');
+    assert.deepEqual([conversationOf(fake, conversationId).body.code, send(fake, 'POST', STOP, { question: questionId }).body.code], ['hardwareMismatch', 'hardwareMismatch']);
+    fake.decentSync.setState('unreachable');
+    assert.deepEqual([conversationOf(fake, conversationId).body.code, send(fake, 'POST', STOP, { question: questionId }).body.code], ['unreachable', 'unreachable']);
+    fake.decentSync.setState('served');
+    fake.decentSync.canAsk({ server: false });
+    assert.deepEqual([conversationOf(fake, conversationId).body.code, send(fake, 'POST', STOP, { question: questionId }).body.code], ['serverTooOld', 'serverTooOld']);
+    fake.decentSync.canAsk();
+    assert.equal(send(fake, 'POST', STOP, { question: questionId }).body.ended, null, 'the Questions asked are kept through each');
+});
+
+test('Decent Sync: a Conversation held from before the page loaded reads as the server holds it', () => {
+    const { fake } = asking();
+    const conversationId = fake.decentSync.heldConversation([{ question: 'First?', answer: 'Yes.' }, { question: 'Second?', answer: 'Part', ended: null }]);
+    const { questions } = conversationOf(fake, conversationId).body;
+    assert.deepEqual(questions.map(({ question, answer, ended, lastPiece }) => ({ question, answer, ended, lastPiece })), [{ question: 'First?', answer: 'Yes.', ended: 'finished', lastPiece: 2 }, { question: 'Second?', answer: 'Part', ended: null, lastPiece: 1 }]);
+    assert.equal(askOf(fake, { conversation: conversationId }).body.code, 'questionInFlight', 'the one still being answered is in flight');
+    fake.decentSync.answerText(' two.');
+    assert.equal(conversationOf(fake, conversationId).body.questions[1].lastPiece, 2);
+});
+
 // ── A scan (#708, in no release the pins reach: no recording backs it).
 const SCAN = `${PLUGIN}/scan`;
 const blend = fake => fake.library.state.beans.find(bean => bean.name === 'Sample Blend');

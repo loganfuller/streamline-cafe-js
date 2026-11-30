@@ -44,6 +44,7 @@ const PARTS = {
     'cafe-note-dialog': ['h3', '#cafe-note-meta', '#cafe-note-text', '#cafe-note-save'],
     'cafe-barista-dialog': ['h3', '#cafe-pick-under', '.cafe-pick-head .cafe-btn', '#cafe-pick-list .cafe-pick-row', '#cafe-pick-add'],
     'cafe-barista-name-dialog': ['h3', '#cafe-pick-under', '#cafe-pick-entry-label', '#cafe-pick-entry-text', '#cafe-pick-entry-use'],
+    'cafe-ask-dialog': ['h3', '#cafe-ask-under', '#cafe-ask-close', '#cafe-ask-hint', '#cafe-ask-text', '#cafe-ask-send', '#cafe-ask-count'],
     'cafe-profile-dialog': ['h3', '#cafe-pick-under', '.cafe-pick-head .cafe-btn', '#cafe-pick-side-heading', '.cafe-pick-side-row', '#cafe-pick-pane-heading', '#cafe-pick-pane-title', '#cafe-pick-pane-byline', '#cafe-pick-pane-text', '#cafe-pick-pane-in-use'],
 };
 
@@ -236,6 +237,21 @@ test.describe('the dialogs at a tablet\'s size', { tag: '@dialogs' }, () => {
                 await expect(page.locator('#cafe-pick-entry-text')).toBeVisible();
             },
             close: closePick(cafe),
+        });
+    });
+});
+
+// Ask shows only where Decent Sync offers Questions (fake-decaid/decent-sync.js,
+// `canAsk`, modelled from Decent Sync's main: docs/cafe/TESTING.md).
+test.describe('the dialogs at a tablet\'s size, with Decent Sync', { tag: '@dialogs' }, () => {
+    test.use({ decentSync: true });
+
+    test('Ask', async ({ cafe, fake }) => {
+        fake.decentSync.canAsk();
+        const page = await openPage(cafe);
+        await atEachSize(cafe, 'cafe-ask-dialog', {
+            open: () => page.locator('#cafe-ask-btn').click(),
+            close: () => page.locator('#cafe-ask-close').click(),
         });
     });
 });

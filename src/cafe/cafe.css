@@ -644,6 +644,22 @@ button.cafe-card {
     gap: 10px;
 }
 
+/* With Ask, a fourth: an icon alone, as a fourth word would shrink the others'
+   labels below what can be read (German's "Einstellungen"). The narrower gap
+   keeps those at 14px or more. */
+#shot-settings > #cafe-system.cafe-system-ask {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 52px;
+    gap: 8px;
+}
+
+#shot-settings #cafe-ask-btn {
+    padding: 0;
+}
+
+#shot-settings #cafe-ask-btn-word {
+    display: none;
+}
+
 /* ── Title, status and legend ─────────────────────────────────────────────── */
 
 .cafe-title-band {
@@ -1341,6 +1357,11 @@ button.cafe-card {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+/* The machine-button column has room for Ask's word. */
+#ghc-controls #cafe-ask-btn svg {
+    display: none;
 }
 
 .cafe-ghc-rule {
@@ -2691,4 +2712,292 @@ button.cafe-card {
     margin: 20px 16px;
     font-size: 20px;
     color: var(--data-card-title-text-color);
+}
+
+/* ── Ask ──────────────────────────────────────────────────────────────────── */
+
+/* With the soft keyboard up the dialog takes the height left above it
+   (src/cafe/ask-dialog.js), and the Conversation gives up what the box lacks. */
+#cafe-ask-dialog {
+    height: var(--cafe-ask-visible, 100%);
+}
+
+/* The box's height is fixed, so it does not jump as an answer is written. */
+.cafe-dialog.cafe-ask-box {
+    width: 900px;
+    height: 900px;
+    max-height: calc(100% - 32px);
+}
+
+.cafe-ask-head {
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.cafe-ask-titles {
+    min-width: 0;
+}
+
+.cafe-ask-head h3 {
+    margin: 0;
+    font-size: 32px;
+}
+
+#cafe-ask-under {
+    margin: 4px 0 0;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--data-card-title-text-color);
+}
+
+.cafe-ask-head form {
+    flex: none;
+    display: flex;
+    gap: 12px;
+}
+
+.cafe-ask-head .cafe-btn {
+    min-width: 160px;
+    padding: 0 20px;
+}
+
+#cafe-ask-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 6px 4px 0;
+}
+
+#cafe-ask-hint {
+    margin: auto;
+    max-width: 600px;
+    text-align: center;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--data-card-title-text-color);
+}
+
+#cafe-ask-hint strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+#cafe-ask-turns {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.cafe-ask-turn {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* A Question is the barista's own text, and an answer the model's: both are
+   written into the page as text. */
+.cafe-ask-question {
+    align-self: flex-end;
+    max-width: 80%;
+    margin: 0;
+    padding: 12px 18px;
+    border: 1.5px solid var(--border-primary);
+    border-radius: 18px 18px 4px 18px;
+    background: var(--bgmain-color);
+    font-size: 20px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.cafe-ask-answer {
+    font-size: 20px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.cafe-ask-answer:empty {
+    display: none;
+}
+
+.cafe-ask-answer p {
+    margin: 0 0 12px;
+}
+
+.cafe-ask-answer ul {
+    margin: 0 0 12px;
+    padding-left: 28px;
+    list-style: disc;
+}
+
+.cafe-ask-answer li {
+    margin-bottom: 6px;
+}
+
+.cafe-ask-answer strong {
+    font-weight: 700;
+}
+
+.cafe-ask-answer > :last-child {
+    margin-bottom: 0;
+}
+
+/* What is being looked at, while the answer waits on it. */
+.cafe-ask-step {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--data-card-title-text-color);
+}
+
+.cafe-ask-dots {
+    flex: none;
+    display: inline-flex;
+    gap: 5px;
+}
+
+.cafe-ask-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: cafe-ask-dot 1.2s ease-in-out infinite;
+}
+
+.cafe-ask-dots i:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.cafe-ask-dots i:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes cafe-ask-dot {
+    0%, 80%, 100% { opacity: 0.3; }
+    40% { opacity: 1; }
+}
+
+/* An answer the barista stopped: what was written stays, marked. */
+.cafe-ask-mark {
+    margin: 0;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border: 1.5px solid var(--border-primary);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--data-card-title-text-color);
+}
+
+/* Why a Question was not answered: a line in the Conversation, where a toast
+   would lie under the dialog. */
+.cafe-ask-failed {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 12px 12px 16px;
+    border: 1.5px solid var(--status-red-color);
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--status-red-color);
+}
+
+.cafe-ask-failed svg {
+    flex: none;
+}
+
+.cafe-ask-failed span {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 0;
+}
+
+.cafe-ask-failed .cafe-btn,
+#cafe-ask-full .cafe-btn {
+    flex: none;
+    height: 48px;
+    padding: 0 18px;
+    font-size: 18px;
+}
+
+#cafe-ask-compose {
+    flex: none;
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    align-items: end;
+}
+
+#cafe-ask-text {
+    box-sizing: border-box;
+    width: 100%;
+    height: 88px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border-primary);
+    border-radius: 14px;
+    background: var(--bgmain-color);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1.45;
+    resize: none;
+}
+
+#cafe-ask-text::placeholder {
+    color: var(--data-card-title-text-color);
+}
+
+#cafe-ask-compose .cafe-btn {
+    min-width: 140px;
+    gap: 10px;
+}
+
+/* How much of a Question's length is used: red at the most it may hold. */
+#cafe-ask-count {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--data-card-title-text-color);
+}
+
+#cafe-ask-count.cafe-ask-count-full {
+    color: var(--status-red-color);
+}
+
+/* A Conversation that holds all it may: New question, in the field's place. */
+#cafe-ask-full {
+    flex: none;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 14px 14px 18px;
+    border: 1.5px solid var(--border-primary);
+    border-radius: 14px;
+    background: var(--bgmain-color);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+#cafe-ask-full span {
+    flex: 1;
+    min-width: 0;
 }

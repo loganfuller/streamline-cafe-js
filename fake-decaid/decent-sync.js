@@ -1,6 +1,7 @@
 // Decent Sync's plugin, as a Skin reads it: its endpoints `status`,
-// `reference`, `shots`, `shot`, `page` and `scan`, its `changes` socket, and the `skin`
-// answer and `changed` socket Streamline reads of every plugin. Behind them,
+// `reference`, `shots`, `shot`, `page`, `scan`, `ask`, `conversation` and
+// `stop`, its `changes` and `answers` sockets, and the `skin` answer and
+// `changed` socket Streamline reads of every plugin. Behind them,
 // as much of its server as those answers show: the Machine and its Location,
 // the Location's Recipes and their Reference Shots, and the Location's Shots,
 // whichever Machine pulled them.
@@ -88,6 +89,46 @@
 //   newest roast first, at most 20, each `{ id, roaster, name, roastDate,
 //   batchCode }`; none, or a `match` naming no such batch, `{ outcome:
 //   'noMatch' }`.
+// - **ask, conversation, stop and answers:** a barista's Questions to the
+//   server's built-in assistant. Read from loganfuller/decent-sync main at
+//   02eb31d1 (plugin/src/skin-api.ts `answerAsk`, `readAsk`,
+//   `answerConversation` and `answerStop`, server/src/skin-requests/
+//   skin-requests.service.ts `ask` and `ownsQuestions`, server/src/questions/
+//   questions.service.ts `store`, protocol/src/index.ts `QuestionPiece` and
+//   `SkinConversation`, and the site's page for a Skin's author, #771 and
+//   #772), in no release yet, so no recording backs it. The pinned v1.11.1
+//   has none of the three endpoints, no `answers` socket, and says nothing of
+//   `questions` in its status, and so does the model until a test calls
+//   `canAsk()`, which makes it the later plugin, the one that scans too. From
+//   then the status carries `questions`: true while the plugin is connected
+//   to a server of that release, the Machine is served, and Questions are
+//   offered to it (the server has its key and the Location answers them).
+//   - **ask:** a POST `{ question, language, barista?, shot?, conversation? }`.
+//     `invalidRequest` (400) for a body that is not one, a `language` that is
+//     no tag, a `shot` that is no record id or a `conversation` that is no id;
+//     `questionTooLong` (413) past 1,000 characters once trimmed; then
+//     `unreachable` while not connected and `serverTooOld` while the server is
+//     from before Questions, each before anything is asked; the status's
+//     refusal for a Machine not served; `questionsNotOffered` (409); and, in
+//     the server's order, `questionInFlight` (409) while one of the Machine's
+//     has no end, `tooManyQuestions` (429) at its Questions an hour,
+//     `noSuchConversation` (404) and `conversationFull` (409, at 10). Else
+//     200 `{ questionId, conversationId }` at once, the Question stored.
+//   - **answers:** each piece of an answer, `{ questionId, number, piece }`
+//     with `step`, `text`, or `ended` and its `reason`, numbered from 1 within
+//     its Question. The model answers nothing by itself: a test writes the
+//     answer (`answerStep`, `answerText`, `answerEnd`), as the page tests'
+//     model of the built-in assistant.
+//   - **conversation?id=:** `{ conversationId, questions }`, oldest first,
+//     each `{ questionId, question, answer, ended, reason?, lastPiece,
+//     askedAt }`, the answer as the server last wrote it down. Refused as
+//     `unreachable`, `serverTooOld`, `hardwareMismatch` or
+//     `noSuchConversation`, and read whether or not Questions are still
+//     offered.
+//   - **stop:** a POST `{ question }` answers `{ questionId, ended }` with how
+//     it had ended, and its `reason` where it failed, or null where it was
+//     still being answered: its `end` piece then follows, as `stopped`.
+//     Refused as `conversation` is, and as `noSuchQuestion`.
 // - **changes:** `{ what: 'connection', connected }` as the connection comes
 //   and goes, and `{ what: 'reference', recipe }` whenever the tablet's copy of
 //   a slotted Recipe's reference changes or comes: chosen, its Shot rated or
@@ -113,11 +154,15 @@
 // What the test makes happen (`events`): the connection lost and found
 // (`stopServer`, `startServer`), sharing off and on (`setSharing`), any other
 // state (`setState`), the plugin never connected yet (`firstStart`), the plugin
-// and server of the release that match scanned text (`canScan`), a Reference
+// and server of the release that match scanned text (`canScan`) and of the one
+// that answers Questions (`canAsk`), an answer written piece by piece
+// (`answerStep`, `answerText`, `answerEnd`), a Conversation the server holds
+// from before the page loaded (`heldConversation`), a Reference
 // Shot chosen or cleared on the server, a Recipe renamed there, a Shot rated
 // or noted there; and, as faults rather than rules, a frame of the test's own
-// on `changes` (`push`) and a Shot of the tablet's counted at the Location
-// without a pour (`atLocation`).
+// on `changes` (`push`), a Shot of the tablet's counted at the Location
+// without a pour (`atLocation`), and the pieces of an answer lost on their way
+// to the tablet (`answersLost`).
 //
 // Not kept: the server's own matching of a Shot's Profile (title, steps,
 // temperatures and weight; the model matches the title alone, which tells the
@@ -139,6 +184,13 @@
 // narrowing a Bean's batches, the history entry and its credit, the weight
 // leaving the other Location, and the seconds the tablet's record may take to
 // arrive (the model writes Decaid's records as it answers).
+// Of a Question: the built-in assistant itself, its model, tools and time
+// limit (a test writes each piece and each end); what the Question's
+// `language`, `barista` and `shot` change in an answer (they are kept for a
+// test to read); the wait for the tablet to catch up before a Question is
+// stored; the second or so between the pieces pushed and the answer written
+// down (the model writes each piece down as it is pushed, unless a test holds
+// one back); and a Stop reaching a Question as it ends by itself.
 // Nor, seen in the recording and not modelled yet: the server unloading the
 // Machine's Loaded Recipe as its sharing is turned off, which the plugin makes
 // by clearing the Workflow's recipe (a DYE2 push follows).
@@ -157,6 +209,16 @@ const MAX_SOFTWARE_NAME_LENGTH = 200;
 const MAX_LOAD_AHEAD_MS = 60_000;
 const MAX_SCANNED_TEXT_LENGTH = 2048;
 const MAX_BATCH_MATCHES = 20;
+const MAX_QUESTION_LENGTH = 1000;
+const MAX_CONVERSATION_QUESTIONS = 10;
+const MAX_BARISTA_LENGTH = 200;
+const MAX_RECORD_ID_LENGTH = 200;
+const MAX_PIECE_TEXT_LENGTH = 2000;
+const DEFAULT_QUESTIONS_PER_HOUR = 30;
+const QUESTION_STEPS = ['locations', 'library', 'batches', 'machines', 'activity', 'settings', 'shots', 'steam', 'simulation'];
+const QUESTION_ENDINGS = ['finished', 'stopped', 'failed'];
+const QUESTION_FAILURES = ['providerError', 'providerDeclined', 'timeLimit', 'incomplete', 'interrupted', 'serverError'];
+const LANGUAGE_TAG = /^[A-Za-z0-9-]{1,35}$/;
 const BATCH_CODE_KEY = 'decentSyncBatchCode';
 const GLOBAL_ID_KEY = 'decentSyncId';
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
@@ -170,6 +232,13 @@ export const REFUSALS = {
     noSuchRecipe: { status: 404, message: 'No DYE2 recipe on this tablet with that id is a Recipe of this Machine\'s Location.' },
     notAtThisLocation: { status: 403, message: "That Recipe belongs to another Location than this Machine's, so its Reference Shot can't be chosen on this tablet." },
     archived: { status: 409, message: 'That Recipe is Archived. Its Reference Shot can be chosen once it is restored.' },
+    questionsNotOffered: { status: 409, message: 'Questions are not offered to this Machine: its Location does not answer them, or the server has no key for the model provider.' },
+    questionInFlight: { status: 409, message: 'Another Question from this Machine is still being answered. Ask again once it has ended, or stop it.' },
+    tooManyQuestions: { status: 429, message: 'This Machine has asked as many Questions as it may in an hour. Ask again later.' },
+    noSuchConversation: { status: 404, message: 'This Machine has no Conversation with that id.' },
+    conversationFull: { status: 409, message: `A Conversation holds at most ${MAX_CONVERSATION_QUESTIONS} Questions. Start a new one.` },
+    noSuchQuestion: { status: 404, message: 'This Machine has asked no Question with that id.' },
+    questionTooLong: { status: 413, message: `A Question is at most ${MAX_QUESTION_LENGTH} characters.` },
     recipesUnread: { status: 500, message: "DYE2's recipes can't be read on this tablet right now." },
     shotUnwritten: { status: 500, message: "Decaid didn't take the edit of this tablet's own Shot." },
     invalidRequest: { status: 400, message: 'The request is not one this endpoint answers.' },
@@ -199,6 +268,31 @@ export function readScan(body) {
         return `Give text as the text the scanned code held, of at most ${MAX_SCANNED_TEXT_LENGTH} characters, without a NUL or an unpaired surrogate.`;
     }
     return { text };
+}
+
+const storable = text => !text.includes('\u0000') && text.isWellFormed();
+
+/**
+ * `readAsk` (skin-api.ts): what a request to `ask` puts to the server, as
+ * `{ text, language, barista?, shotId?, conversationId? }`; or, as text, what
+ * is wrong with it; or null for a Question over the length.
+ */
+export function readAsk(body) {
+    const NOTHING_TO_ASK = 'Give the Question as question and the language to answer in as language, such as en or pt-BR, in a JSON body.';
+    if (!isObject(body)) return NOTHING_TO_ASK;
+    const { question, language, barista, shot, conversation } = body;
+    if (typeof question !== 'string' || question.trim() === '') return NOTHING_TO_ASK;
+    const text = question.trim();
+    if (text.length > MAX_QUESTION_LENGTH) return null;
+    if (!storable(text)) return 'Give question as text without a NUL or an unpaired surrogate.';
+    if (!(typeof language === 'string' && LANGUAGE_TAG.test(language))) return 'Give language as the language to answer in, a BCP 47 tag such as en or pt-BR.';
+    if (barista !== undefined && typeof barista !== 'string') return "Give barista as the name the tablet's Workflow names, or leave it out.";
+    // A name the server would not take is left out, rather than the Question refused.
+    const named = typeof barista === 'string' ? barista.trim() : '';
+    const kept = named !== '' && named.length <= MAX_BARISTA_LENGTH && storable(named) ? named : undefined;
+    if (shot !== undefined && !(typeof shot === 'string' && RECORD_ID.test(shot))) return `Give shot as the id of the Shot in the graph, of at most ${MAX_RECORD_ID_LENGTH} characters, or leave it out.`;
+    if (conversation !== undefined && !(typeof conversation === 'string' && GLOBAL_ID.test(conversation))) return 'Give conversation as the conversationId an earlier answer gave, to follow up in that Conversation, or leave it out to start one.';
+    return { text, language, ...(kept !== undefined && { barista: kept }), ...(shot !== undefined && { shotId: shot }), ...(conversation !== undefined && { conversationId: conversation.toLowerCase() }) };
 }
 
 /** `wordsOf` (scanned-text.ts): the runs of letters and digits in some text, in lower case. */
@@ -295,14 +389,16 @@ function readCursor(text) {
 /**
  * @param {{
  *   recording: object,
- *   decaid: { store: object, shots: object, library: { beans: object[], batches: object[] }, timeZone: string, now: () => number, putShot: (id: string, body: object) => { status: number, body: any } },
+ *   decaid: { store: object, shots: object, library: { beans: object[], batches: object[] }, timeZone: string, now: () => number, nextId: () => string, putShot: (id: string, body: object) => { status: number, body: any } },
  *   announce: (frame: object) => void,
+ *   announceAnswer: (frame: object) => void,
  *   moved?: (record: object) => object,
  * }} options
- *   `recording` is recordings/decent-sync.json; `moved` moves a recorded Shot
- *   of another Machine in time as the fake moves its own.
+ *   `recording` is recordings/decent-sync.json; `announce` pushes on `changes`
+ *   and `announceAnswer` on `answers`; `moved` moves a recorded Shot of another
+ *   Machine in time as the fake moves its own.
  */
-export function createDecentSync({ recording, decaid, announce, moved = record => record }) {
+export function createDecentSync({ recording, decaid, announce, announceAnswer = () => {}, moved = record => record }) {
     const server = recording.server;
     const timeZone = decaid.timeZone;
     let state = 'served';
@@ -356,6 +452,15 @@ export function createDecentSync({ recording, decaid, announce, moved = record =
      * tablet's own ids for its records.
      */
     let scans = null;
+    /**
+     * The plugin and server of the release that answers Questions (#771 and
+     * #772), set by `canAsk`: whether the `server` is of that release, whether
+     * Questions are `offered` to the Machine, how many it may ask an hour
+     * (`perHour`), whether an answer's pieces are `lost` on their way to the
+     * tablet, and the server's `questions`, oldest first. Null for a plugin
+     * from before Questions.
+     */
+    let asks = null;
     const servedNow = () => state === 'served' && sharing;
     const connected = () => state !== 'unreachable';
     const notServed = () => (state === 'served' ? (sharing ? null : 'captureOnly') : state);
@@ -448,6 +553,7 @@ export function createDecentSync({ recording, decaid, announce, moved = record =
         // Sharing off, the Machine is still at its Location, and the server names it.
         location: state === 'served' ? { id: location.id, name: location.name } : null,
         ...(scans ? { scan: connected() && scans.server } : {}),
+        ...(asks ? { questions: connected() && asks.server && servedNow() && asks.offered } : {}),
     });
     const refused = () => {
         const code = notServed();
@@ -518,6 +624,80 @@ export function createDecentSync({ recording, decaid, announce, moved = record =
             matches: listed.slice(0, MAX_BATCH_MATCHES).map(batch => ({ id: batch.id, roaster: batch.roaster ?? null, name: batch.name ?? null, roastDate: batch.roastDate ?? null, batchCode: batch.batchCode ?? null })),
             more: listed.length > MAX_BATCH_MATCHES,
         });
+    }
+
+    // ── A barista's Questions (`answerAsk`, `QuestionsService`).
+    const NOT_FOUND = { status: 404, body: { error: 'Not found' } };
+    /** What the plugin refuses before the server is asked, and the server for a Machine it can't tell is this one. */
+    const unasked = () => (!connected() ? refusal('unreachable') : !asks.server ? refusal('serverTooOld') : state === 'hardwareMismatch' ? refusal('hardwareMismatch') : null);
+    const inFlight = () => asks.questions.find(question => question.ended === null) ?? null;
+    const endOf = question => ({ ended: question.ended, ...(question.ended === 'failed' && question.reason ? { reason: question.reason } : {}) });
+    function store(asking, conversationId) {
+        const question = {
+            id: decaid.nextId(), conversationId, question: asking.text, language: asking.language, barista: asking.barista ?? null, shotId: asking.shotId ?? null,
+            answer: '', pieces: 0, written: { answer: '', lastPiece: 0 }, ended: null, reason: null, askedAt: decaid.now(),
+        };
+        asks.questions.push(question);
+        return question;
+    }
+    function ask(method, body) {
+        if (!asks) return NOT_FOUND;
+        if (method !== 'POST') return methodNotAllowed('POST');
+        const asking = readAsk(body);
+        if (typeof asking === 'string') return invalid(asking);
+        if (asking === null) return refusal('questionTooLong');
+        if (!connected()) return refusal('unreachable');
+        if (!asks.server) return refusal('serverTooOld');
+        const not = refused();
+        if (not) return not;
+        if (!asks.offered) return refusal('questionsNotOffered');
+        if (inFlight()) return refusal('questionInFlight');
+        if (asks.questions.filter(question => question.askedAt > decaid.now() - 3_600_000).length >= asks.perHour) return refusal('tooManyQuestions');
+        if (asking.conversationId !== undefined) {
+            const before = asks.questions.filter(question => question.conversationId === asking.conversationId);
+            if (before.length === 0) return refusal('noSuchConversation');
+            if (before.length >= MAX_CONVERSATION_QUESTIONS) return refusal('conversationFull');
+        }
+        const question = store(asking, asking.conversationId ?? decaid.nextId());
+        return json({ questionId: question.id, conversationId: question.conversationId });
+    }
+    function conversation(method, query) {
+        if (!asks) return NOT_FOUND;
+        if (method !== 'GET') return methodNotAllowed('GET');
+        const id = query.get('id');
+        if (!(typeof id === 'string' && GLOBAL_ID.test(id))) return invalid('Give id as the conversationId the answer to a Question gave.');
+        const not = unasked();
+        if (not) return not;
+        const questions = asks.questions.filter(question => question.conversationId === id.toLowerCase());
+        if (questions.length === 0) return refusal('noSuchConversation');
+        return json({
+            conversationId: id.toLowerCase(),
+            questions: questions.map(question => ({ questionId: question.id, question: question.question, answer: question.written.answer, ...endOf(question), lastPiece: question.written.lastPiece, askedAt: new Date(question.askedAt).toISOString() })),
+        });
+    }
+    /** One piece of the answer being written: counted, written down, and pushed to the tablet. */
+    function sendPiece(fields, { pushed = true, written = true } = {}) {
+        const question = asks && inFlight();
+        if (!question) throw new Error('no Question is being answered');
+        question.pieces += 1;
+        if (fields.piece === 'text') question.answer += fields.text;
+        if (fields.piece === 'end') Object.assign(question, { ended: fields.ended, reason: fields.reason ?? null });
+        if (written || fields.piece === 'end') question.written = { answer: question.answer, lastPiece: question.pieces };
+        if (pushed && !asks.lost) announceAnswer({ questionId: question.id, number: question.pieces, ...fields });
+        return question.id;
+    }
+    function stop(method, body) {
+        if (!asks) return NOT_FOUND;
+        if (method !== 'POST') return methodNotAllowed('POST');
+        const id = isObject(body) ? body.question : undefined;
+        if (!(typeof id === 'string' && GLOBAL_ID.test(id))) return invalid('Give question as the questionId the answer to the Question gave, in a JSON body.');
+        const not = unasked();
+        if (not) return not;
+        const question = asks.questions.find(asked => asked.id === id.toLowerCase());
+        if (!question) return refusal('noSuchQuestion');
+        if (question.ended !== null) return json({ questionId: question.id, ...endOf(question) });
+        sendPiece({ piece: 'end', ended: 'stopped' });
+        return json({ questionId: question.id, ended: null });
     }
 
     let shownPage = null;
@@ -662,6 +842,8 @@ export function createDecentSync({ recording, decaid, announce, moved = record =
             decaid.record();
         },
         decided,
+        /** Whether the plugin has a socket of that name: `answers` only from the release that answers Questions. */
+        listens: endpoint => endpoint === 'changes' || endpoint === 'changed' || (endpoint === 'answers' && asks !== null),
         /** Answers a request to one of the plugin's endpoints, or null for none it has. */
         answer(method, endpoint, query, body) {
             switch (endpoint) {
@@ -672,6 +854,9 @@ export function createDecentSync({ recording, decaid, announce, moved = record =
                 case 'skin': return method === 'GET' ? json(copy(recording.skin)) : null;
                 case 'page': return page(method, body);
                 case 'scan': return scan(method, body);
+                case 'ask': return ask(method, body);
+                case 'conversation': return conversation(method, query);
+                case 'stop': return stop(method, body);
                 default: return null;
             }
         },
@@ -763,6 +948,63 @@ export function createDecentSync({ recording, decaid, announce, moved = record =
                 }
                 scans = { server, batches: batches.map(copy) };
             },
+            /**
+             * The plugin, and its server, of the release that answers
+             * Questions (#771 and #772, after v1.15.2), which is one that
+             * matches scanned text too. `server: false` is that plugin
+             * connected to a server from before Questions, as during an
+             * upgrade; `offered: false` a Location that answers none, or a
+             * server with no key for the model provider; `perHour` how many
+             * Questions the Machine may ask an hour.
+             */
+            canAsk({ server = true, offered = true, perHour = DEFAULT_QUESTIONS_PER_HOUR } = {}) {
+                asks = { server, offered, perHour, lost: false, questions: asks ? asks.questions : [] };
+                if (!scans) scans = { server: true, batches: [] };
+            },
+            /** The built-in assistant reads something: a `step` piece of the Question being answered. */
+            answerStep(step, options) {
+                if (!QUESTION_STEPS.includes(step)) throw new Error(`no such step: ${step}`);
+                return sendPiece({ piece: 'step', step }, options);
+            },
+            /** It writes some of its answer: a `text` piece, or several for text past a piece's length. */
+            answerText(text, options) {
+                let id = null;
+                for (let from = 0; from < text.length; from += MAX_PIECE_TEXT_LENGTH) id = sendPiece({ piece: 'text', text: text.slice(from, from + MAX_PIECE_TEXT_LENGTH) }, options);
+                return id;
+            },
+            /** The Question ends: `finished`, `stopped`, or `failed` with its `reason`. */
+            answerEnd(ended = 'finished', reason, options) {
+                if (!QUESTION_ENDINGS.includes(ended)) throw new Error(`no such ending: ${ended}`);
+                if (ended === 'failed' && !QUESTION_FAILURES.includes(reason)) throw new Error(`no such reason: ${reason}`);
+                return sendPiece({ piece: 'end', ended, ...(ended === 'failed' ? { reason } : {}) }, options);
+            },
+            /**
+             * The pieces of an answer lost on their way to the tablet, or
+             * arriving again: as while the tablet's connection to the server is
+             * down, when the Question still runs to its end and is stored. A
+             * fault the test makes, not a rule.
+             */
+            answersLost(lost = true) {
+                if (!asks) throw new Error('canAsk() first');
+                asks.lost = !!lost;
+            },
+            /**
+             * A Conversation the server holds from before the page loaded:
+             * each `{ question, answer?, ended?, reason? }`, oldest first,
+             * `ended` null for one still being answered. Answers its id.
+             */
+            heldConversation(questions) {
+                if (!asks) throw new Error('canAsk() first');
+                const conversationId = decaid.nextId();
+                for (const held of questions) {
+                    const question = store({ text: held.question, language: 'en' }, conversationId);
+                    const answer = held.answer ?? '';
+                    const ended = held.ended === undefined ? 'finished' : held.ended;
+                    const pieces = (answer ? 1 : 0) + (ended === null ? 0 : 1);
+                    Object.assign(question, { answer, pieces, written: { answer, lastPiece: pieces }, ended, reason: held.reason ?? null });
+                }
+                return conversationId;
+            },
             /** A Recipe's Reference Shot chosen on the server, or cleared with null, by its DYE2 record's id. */
             chooseReference(recordId, shotId) {
                 const recipe = recipeOfRecord(recordId);
@@ -809,6 +1051,8 @@ export function createDecentSync({ recording, decaid, announce, moved = record =
         state: () => ({ state, sharing }),
         /** The server's batches as a scan reads them, each where it is now, or null for a plugin from before the request. */
         batches: () => (scans ? scans.batches.map(copy) : null),
+        /** The server's Questions, oldest first, each as it was asked and as far as it is answered, or null for a plugin from before them. */
+        questions: () => (asks ? asks.questions.map(({ written, pieces, ...question }) => copy(question)) : null),
         page: () => copy(shownPage),
         others: () => [...others.values()].map(other => copy(other)),
         own: () => [...own.keys()],

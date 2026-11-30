@@ -167,14 +167,70 @@ test('one module speaks to Decent Sync\'s plugin', () => {
     // Its Status request has two readers, the dial-in label and the Shot seam,
     // and its Reference Shot is read and chosen through the seam alone.
     assert.deepEqual(filesWith(/decent-sync\.reaplugin/), ['decent-sync.js']);
-    assert.deepEqual(filesWith(/\bconnectPluginMessages\b|\bconnectPluginPush\b|\bWebSocket\b/), ['decent-sync.js'], 'and one socket, through api.js');
+    assert.deepEqual(filesWith(/\bconnectPluginMessages\b|\bconnectPluginPush\b|\bWebSocket\b/), ['decent-sync.js'], 'and its sockets, through api.js');
     assert.deepEqual(filesWith(/\bputPluginEndpointHere\b/), ['decent-sync.js'], 'and one report of the page, at its own host');
-    assert.deepEqual(filesWith(/from '\.\/decent-sync\.js'/), ['page.js', 'shot-seam.js']);
+    // Ask's dialog is the third reader: it asks, reads and stops a Question
+    // through this module, and hears the status for whether its button shows.
+    assert.deepEqual(filesWith(/from '\.\/decent-sync\.js'/), ['ask-dialog.js', 'page.js', 'shot-seam.js']);
     // Its scan is named there alone, and handed to the bean dialog by the page.
     assert.deepEqual(filesWith(/'scan'/), ['decent-sync.js']);
     assert.deepEqual(filesWith(/\bscanBatch\b/), ['decent-sync.js', 'page.js']);
     assert.match(SOURCES.find(({ name }) => name === 'page.js').text, /scan: \(\) => \(scans \? scanBatch : null\)/, 'only where the status says it can be asked');
     assert.deepEqual(filesWith(/\b(readReference|chooseReference|onPush)\b/), ['decent-sync.js', 'plugin-shots.js', 'shot-seam.js']);
+});
+
+test('the plugin has two sockets: what changed, and the pieces of an answer', () => {
+    // `changes` says that something changed, and the page reads it again. An
+    // answer to a Question is not something to read again: it comes as it is
+    // written, in pieces pushed only to the sockets open then, which the
+    // plugin's contract puts on a socket of their own, `answers`. So the one
+    // module opens that second socket, and no third.
+    const sync = SOURCES.find(({ name }) => name === 'decent-sync.js').text;
+    assert.deepEqual([...sync.matchAll(/\bconnectPluginMessages\(PLUGIN_ID, '([^']*)'/g)].map(match => match[1]), ['changes', 'answers']);
+    assert.equal([...sync.matchAll(/\bconnectPluginMessages\(/g)].length, 2);
+    // It is opened only once the status says Questions are offered: a plugin
+    // from before them has no such socket, and would be asked for it for ever.
+    assert.match(sync, /if \(answer && answer\.served === true && answer\.questions === true\) listenForAnswers\(\);/);
+    assert.equal([...sync.matchAll(/\blistenForAnswers\(\)/g)].length, 2, 'its definition and that one call');
+});
+
+test('Ask speaks to the plugin through the one module, and keeps only the Conversation\'s id', () => {
+    // The three requests are named in decent-sync.js alone, and made by the dialog alone.
+    assert.deepEqual(filesWith(/[`'"]conversation\?/), ['decent-sync.js']);
+    const sync = SOURCES.find(({ name }) => name === 'decent-sync.js').text;
+    assert.match(sync, /callPluginEndpoint\(PLUGIN_ID, 'ask', asking, 'POST'\)/);
+    assert.match(sync, /callPluginEndpoint\(PLUGIN_ID, 'stop', \{ question: questionId \}, 'POST'\)/);
+    assert.deepEqual(filesWith(/\b(askQuestion|readConversation|stopQuestion|onAnswers)\b/), ['ask-dialog.js', 'decent-sync.js']);
+    assert.deepEqual(filesWith(/from '\.\/ask-dialog\.js'/), ['start.js']);
+    assert.deepEqual(filesWith(/from '\.\/ask-model\.js'/), ['ask-dialog.js']);
+    // What the page keeps of a Conversation is its id, in the page's own store.
+    assert.deepEqual(filesWith(/\bCONVERSATION_KEY\b/), ['ask-dialog.js', 'cafe-store.js']);
+    assert.match(SOURCES.find(({ name }) => name === 'cafe-store.js').text, /export const CONVERSATION_KEY = 'askConversation';/);
+    const dialog = SOURCES.find(({ name }) => name === 'ask-dialog.js').text;
+    assert.deepEqual([...dialog.matchAll(/\bwriteCafe\(([^)]*)\)/g)].map(match => match[1]), ["CONVERSATION_KEY, id ?? ''"]);
+    assert.doesNotMatch(dialog, /localStorage|sessionStorage|indexedDB/);
+    // Nothing is asked again by itself: a Question is sent from a tap alone.
+    assert.deepEqual([...dialog.matchAll(/\bsend\(([^)]*)\)/g)].map(match => match[1]), ['question', 'question', 'question'], 'its definition, the Send button and Ask again');
+    assert.deepEqual([...dialog.matchAll(/\baskQuestion\(/g)].length, 1);
+    // The machine seen asleep forgets the Conversation, told by the page as it clears the barista.
+    assert.match(SOURCES.find(({ name }) => name === 'start.js').text, /initPage\(\{[^}]*onAsleep: askAsleep \}\)/);
+    assert.match(SOURCES.find(({ name }) => name === 'page.js').text, /const clearAsleep = \(\) => \{\n    clearOnSleep\(\{ write: writePick, written: seeBarista \}\);\n    onAsleep\(\);\n\};/);
+});
+
+test('an answer is drawn as text by the renderer Derek\'s chat uses, and Derek stays off the page', () => {
+    // The one thing the page takes from Streamline's chat with Derek is how it
+    // draws an answer: paragraphs, bullets and bold, as nodes with their text
+    // set, never as markup. The chat itself is opened nowhere.
+    const derek = readFileSync(new URL('../src/modules/derek-modal.js', import.meta.url), 'utf8');
+    assert.match(derek, /export function renderMarkdown\(el, text\) \{/, 'the hook is still in derek-modal.js after a merge of Streamline');
+    assert.doesNotMatch(derek.slice(derek.indexOf('export function renderMarkdown'), derek.indexOf('function closeDerekModal')), /innerHTML|insertAdjacentHTML|outerHTML/);
+    assert.deepEqual(filesWith(/derek/i), ['ask-dialog.js']);
+    const dialog = SOURCES.find(({ name }) => name === 'ask-dialog.js').text;
+    assert.match(dialog, /^import \{ renderMarkdown \} from '\.\.\/modules\/derek-modal\.js';$/m);
+    assert.doesNotMatch(dialog, /openDerekModal|streamDerekAnswer|shareDerekAnswer/);
+    assert.doesNotMatch(dialog, /innerHTML|insertAdjacentHTML|outerHTML|document\.write/, 'a Question and its answer are written as text');
+    const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    assert.doesNotMatch(index, /shot-history-panel/, 'the panel Streamline hangs "Discuss with Derek" on is not on the page');
 });
 
 test('one module names the plugin\'s `shots` and `shot` requests', () => {
@@ -361,7 +417,7 @@ test('no module writes Streamline\'s strip mode', () => {
 test('the modules the page\'s decisions live in touch no browser global at load', async () => {
     assert.equal(typeof globalThis.window, 'undefined');
     assert.equal(typeof globalThis.document, 'undefined');
-    for (const name of ['finished-batch.js', 'recipe-write.js', 'slot-menu.js', 'translations.js', 'shot-model.js', 'shot-list.js', 'tablet-shots.js', 'plugin-shots.js', 'shot-sources.js', 'sync-status.js', 'reference-overlay.js', 'comparison.js', 'stage-names.js', 'remarks.js', 'graph-state.js', 'grinder-model.js', 'bean-model.js', 'basket-model.js', 'barista-model.js', 'page-model.js', 'recipe-name.js', 'profile-change.js', 'profile-model.js', 'bean-change.js', 'page-report.js', 'scan-model.js', 'weight-model.js']) {
+    for (const name of ['finished-batch.js', 'recipe-write.js', 'slot-menu.js', 'translations.js', 'shot-model.js', 'shot-list.js', 'tablet-shots.js', 'plugin-shots.js', 'shot-sources.js', 'sync-status.js', 'reference-overlay.js', 'comparison.js', 'stage-names.js', 'remarks.js', 'graph-state.js', 'grinder-model.js', 'bean-model.js', 'basket-model.js', 'barista-model.js', 'page-model.js', 'recipe-name.js', 'profile-change.js', 'profile-model.js', 'bean-change.js', 'page-report.js', 'scan-model.js', 'weight-model.js', 'ask-model.js']) {
         await assert.doesNotReject(import(new URL(name, CAFE_DIR)), name);
     }
 });

@@ -12,7 +12,9 @@ import { logger } from './logger.js';
 let overlayEl = null;
 let abortCtl = null;
 
-function renderMarkdown(el, text) {
+// Streamline Cafe: exported for the cafe page's Ask dialog, which draws an
+// answer with the renderer this chat draws one with (docs/cafe/DESIGN.md, "Ask").
+export function renderMarkdown(el, text) {
     el.textContent = '';
     let list = null;
     for (const raw of text.split('\n')) {
