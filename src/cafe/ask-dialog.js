@@ -10,6 +10,7 @@ import { getCurrentLanguage } from '../modules/i18n.js';
 import { logger } from '../modules/logger.js';
 import { onStatus, onAnswers, askQuestion, readConversation, stopQuestion } from './decent-sync.js';
 import { questionsOffered } from './sync-status.js';
+import { askWidth, wordButtonWidth, WORD_FLOOR_PX } from './ask-width.js';
 import { readCafe, writeCafe, CONVERSATION_KEY } from './cafe-store.js';
 import { cafeText, setText, cafeDateLocale } from './text.js';
 import { REREAD_MS, CATCH_UP_MS, initialAsk, resume, asking, asked, refused, piece, read, askView, askBody, questionToSend, againQuestion, isAsking, isRunning, isFull, runningId, countLine } from './ask-model.js';
@@ -397,6 +398,55 @@ function paintButton() {
     show(button, offered);
     el('cafe-system')?.classList.toggle('cafe-system-ask', offered);
     button.disabled = context.isShotRunning();
+    fitButton();
+}
+
+let meter = null;
+
+/**
+ * Under the dial-in column, Ask is as wide as the language's words leave it
+ * (ask-width.js), measured as Streamline's fit measures them: on a canvas,
+ * from the size the buttons' CSS gives them, which Ask's own button keeps,
+ * as no fit shrinks it. Left as it was while a word's font has not loaded, as
+ * a fallback face measures wrong.
+ */
+function fitButton() {
+    const system = el('cafe-system');
+    const ask = el('cafe-ask-btn');
+    if (!system || !ask) return;
+    if (!offered || system.parentElement?.id !== 'shot-settings' || system.clientWidth === 0) {
+        system.style.removeProperty('--cafe-ask-width');
+        return;
+    }
+    const words = [...system.querySelectorAll(':scope > [data-fit-text]')];
+    meter ??= document.createElement('canvas').getContext('2d');
+    if (words.length === 0 || !meter) return;
+    const start = parseFloat(getComputedStyle(ask).fontSize);
+    const needed = [];
+    for (const word of words) {
+        const look = getComputedStyle(word);
+        const fontAt = px => `${look.fontStyle} ${look.fontWeight} ${px}px ${look.fontFamily}`;
+        if (document.fonts && !(document.fonts.check(fontAt(start)) && document.fonts.check(fontAt(WORD_FLOOR_PX)))) return;
+        const widthAt = px => {
+            meter.font = fontAt(px);
+            return Math.ceil(meter.measureText(word.textContent).width);
+        };
+        const chrome = 8 + parseFloat(look.borderLeftWidth) + parseFloat(look.borderRightWidth);
+        needed.push(wordButtonWidth({ atStart: widthAt(start), atFloor: widthAt(WORD_FLOOR_PX), start, chrome }));
+    }
+    const width = askWidth({ row: system.clientWidth, gap: parseFloat(getComputedStyle(system).columnGap) || 0, needed });
+    system.style.setProperty('--cafe-ask-width', `${width}px`);
+}
+
+/** Ask is fitted again when the row's width, a word or the loaded fonts change. */
+function watchButtonWidth() {
+    const system = el('cafe-system');
+    if (!system) return;
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitButton).observe(system);
+    const words = new MutationObserver(fitButton);
+    for (const word of system.querySelectorAll(':scope > [data-fit-text]')) words.observe(word, { childList: true, characterData: true, subtree: true });
+    document.fonts?.addEventListener('loadingdone', fitButton);
+    document.fonts?.ready.then(fitButton);
 }
 
 /**
@@ -461,6 +511,7 @@ export function initAsk({ barista = () => '', shot = () => null, isShotRunning =
         paintWords();
         if (isOpen()) render();
     });
+    watchButtonWidth();
     paintWords();
     paintButton();
 }

@@ -24,6 +24,7 @@ import { load, paint } from './support/page-reads.mjs';
 import { recording } from './support/adapter.mjs';
 import { RECIPES } from './support/sample-data.mjs';
 import { REREAD_MS } from '../../src/cafe/ask-model.js';
+import { ASK_NARROW_PX } from '../../src/cafe/ask-width.js';
 import { hold } from './support/faults.mjs';
 
 const [house, single] = RECIPES;
@@ -52,6 +53,14 @@ const button = page => page.locator('#cafe-ask-btn');
 const dialog = page => page.locator('#cafe-ask-dialog[open]');
 const closed = page => page.locator('#cafe-ask-dialog:not([open])');
 const field = page => page.locator('#cafe-ask-text');
+/** The widths of Ask and the three words' buttons, in CSS px, as the page is drawn scaled. */
+const widths = page => page.locator('#cafe-system > button').evaluateAll(buttons => buttons.map(each => each.offsetWidth));
+/** Each word's text, its fitted size, and whether it fits its button. */
+const wordSizes = page => page.locator('#cafe-system > [data-fit-text]').evaluateAll(buttons => buttons.map(each => [each.textContent, parseFloat(getComputedStyle(each).fontSize), each.scrollWidth <= each.clientWidth + 1]));
+const setLanguage = (page, language) => page.evaluate(async language => {
+    const { setLanguage } = await import('/src/modules/i18n.js');
+    await setLanguage(language);
+}, language);
 
 /** Each Question the dialog shows, with the parts of it that show. */
 const shown = page => page.evaluate(() => [...document.querySelectorAll('#cafe-ask-turns .cafe-ask-turn')].map(turn => {
@@ -176,6 +185,10 @@ test.describe('Ask', { tag: '@ask' }, () => {
         expect(row.map(each => each.id), 'left to right, with Sleep at the far end').toEqual([...row].sort((a, b) => a.left - b.left).map(each => each.id));
         await cafe.screenshot('ask-button-row-1920x1200-light');
         await resize(cafe, SIZES[1]);
+        const [ask, ...words] = await widths(page);
+        expect(ask, 'in English as wide as the words\' buttons, for a finger').toBeGreaterThanOrEqual(words[0] - 1);
+        expect(ask).toBeGreaterThan(ASK_NARROW_PX);
+        for (const [word, size] of await wordSizes(page)) expect(size, `"${word}" at ${size} px`).toBeGreaterThanOrEqual(14);
         await cafe.screenshot('ask-button-row-1340x800-light');
         await paint(page, 'dark');
         await cafe.screenshot('ask-button-row-1340x800-dark');
@@ -229,6 +242,19 @@ test.describe('Ask', { tag: '@ask' }, () => {
         await expect(button(page)).toBeVisible();
     });
 
+    test('the icon narrows when the language changes to one that needs the row, and widens again on the way back', async ({ cafe, fake }) => {
+        const page = await openPage(cafe, fake);
+        await resize(cafe, SIZES[2]);
+        await expect.poll(async () => (await widths(page))[0], 'wide in English').toBeGreaterThan(ASK_NARROW_PX);
+        const wide = (await widths(page))[0];
+        await setLanguage(page, 'de');
+        await expect(page.locator('#settings-btn')).toHaveText('Einstellungen');
+        await expect.poll(async () => (await widths(page))[0], 'narrow in German').toBe(ASK_NARROW_PX);
+        for (const [word, size] of await wordSizes(page)) expect(size, `"${word}" at ${size} px`).toBeGreaterThanOrEqual(14);
+        await setLanguage(page, 'en');
+        await expect.poll(async () => (await widths(page))[0], 'wide again in English').toBe(wide);
+    });
+
     test('in German the three words keep 14 px or more beside the icon, at each size', async ({ cafe, fake }) => {
         fake.store.set(SETTINGS, 'language', 'de');
         const page = await openPage(cafe, fake);
@@ -236,8 +262,8 @@ test.describe('Ask', { tag: '@ask' }, () => {
             await resize(cafe, size);
             await expect(button(page)).toBeVisible();
             await expect(button(page)).toHaveAttribute('aria-label', 'Fragen');
-            const sizes = await page.locator('#cafe-system > [data-fit-text]').evaluateAll(buttons => buttons.map(each => [each.textContent, parseFloat(getComputedStyle(each).fontSize), each.scrollWidth <= each.clientWidth + 1]));
-            for (const [word, size, fits] of sizes) {
+            expect((await widths(page))[0], 'the icon gives the row to the words').toBe(ASK_NARROW_PX);
+            for (const [word, size, fits] of await wordSizes(page)) {
                 expect(size, `"${word}" at ${size} px`).toBeGreaterThanOrEqual(14);
                 expect(fits, `"${word}" fits its button`).toBe(true);
             }
