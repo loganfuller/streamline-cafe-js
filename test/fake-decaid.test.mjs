@@ -521,6 +521,11 @@ test('a request or socket the model keeps no answer for has none (a machine stat
 
 const decentSync = load('decent-sync');
 const served = () => createFakeDecaid({ ...recordings, decentSync, now: START });
+/** A served Machine beside a plugin from before the scan and Questions: one whose status names neither. */
+const servedBeforeScan = () => {
+    const { scan, questions, ...status } = decentSync.status;
+    return createFakeDecaid({ ...recordings, decentSync: { ...decentSync, status }, now: START });
+};
 const PLUGIN = '/api/v1/plugins/decent-sync.reaplugin';
 const { A, B, C, D } = decentSync.labels;
 const pushesOf = fake => {
@@ -582,8 +587,17 @@ function asking(options) {
     return { fake, pushed };
 }
 
-test('Decent Sync: the pinned plugin has no Questions; the later one says in its status whether they are offered', () => {
-    const fake = served();
+test('Decent Sync: the pinned plugin has Questions, not offered until the Location answers them; one from before has none', () => {
+    const pinned = served();
+    assert.deepEqual(get(pinned, `${PLUGIN}/status`).body, decentSync.status, 'as recorded');
+    assert.equal(get(pinned, `${PLUGIN}/status`).body.questions, false);
+    assert.deepEqual([askOf(pinned).status, askOf(pinned).body.code], [409, 'questionsNotOffered']);
+    assert.notEqual(pinned.connect('/ws/v1/plugins/decent-sync.reaplugin/answers', () => {}), null, 'its socket for answers is there');
+    pinned.decentSync.olderPlugin();
+    const { scan, questions, ...before } = decentSync.status;
+    assert.deepEqual([get(pinned, `${PLUGIN}/status`).body, askOf(pinned).status, send(pinned, 'PUT', SCAN, { text: 'SR-0412' }).status], [before, 404, 404], 'a test makes it one from before them');
+
+    const fake = servedBeforeScan();
     assert.deepEqual(askOf(fake), { status: 404, body: { error: 'Not found' } });
     assert.deepEqual(conversationOf(fake, '00000000-0000-4000-8000-000000000001'), { status: 404, body: { error: 'Not found' } });
     assert.deepEqual(send(fake, 'POST', STOP, { question: '00000000-0000-4000-8000-000000000001' }), { status: 404, body: { error: 'Not found' } });
@@ -750,12 +764,17 @@ const scanBatches = fake => [
 ];
 const scan = (fake, body) => send(fake, 'PUT', SCAN, body);
 
-test('Decent Sync: the pinned plugin has no scan; the later one says in its status whether it can match scanned text', () => {
-    const fake = served();
+test('Decent Sync: the pinned plugin can match scanned text, and says so in its status; one from before has no scan', () => {
+    const pinned = served();
+    assert.equal(get(pinned, `${PLUGIN}/status`).body.scan, true);
+    assert.deepEqual(scan(pinned, { text: 'SR-0412' }), { status: 200, body: { outcome: 'noMatch' } }, 'with no batches of the server\'s given');
+
+    const fake = servedBeforeScan();
     assert.deepEqual(scan(fake, { text: 'SR-0412' }), { status: 404, body: { error: 'Not found' } });
     assert.equal('scan' in get(fake, `${PLUGIN}/status`).body, false);
     fake.decentSync.canScan(scanBatches(fake));
-    assert.deepEqual(get(fake, `${PLUGIN}/status`).body, { ...decentSync.status, scan: true });
+    const { questions, ...statusBefore } = decentSync.status;
+    assert.deepEqual(get(fake, `${PLUGIN}/status`).body, { ...statusBefore, scan: true });
     fake.decentSync.setSharing(false);
     assert.equal(get(fake, `${PLUGIN}/status`).body.scan, true, 'a Capture-only Machine\'s plugin can still ask: `served` says it is not served');
     assert.equal(scan(fake, { text: 'SR-0412' }).body.code, 'captureOnly');

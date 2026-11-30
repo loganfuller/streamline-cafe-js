@@ -244,8 +244,9 @@ test.describe('the QR button', { tag: '@scan' }, () => {
         });
 
         test('it is absent with a plugin whose status says nothing of scanned text', async ({ cafe, fake }) => {
+            fake.decentSync.olderPlugin();
             const page = await cafe.open();
-            expect(fake.request({ method: 'GET', url: STATUS }).body, 'the pinned plugin\'s status').not.toHaveProperty('scan');
+            expect(fake.request({ method: 'GET', url: STATUS }).body, 'a plugin from before the scan').not.toHaveProperty('scan');
             await tapAt(page, DOSE);
             await expect(pickDialog(page)).toBeVisible();
             await cafe.settle();

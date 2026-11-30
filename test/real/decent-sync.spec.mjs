@@ -727,3 +727,69 @@ test.describe('a batch\'s weight entered with Decent Sync', { tag: '@real-sync-w
         }
     });
 });
+
+const ASK_CONVERSATION = '/store/streamlineCafe/askConversation';
+const FAST = 'Why are my shots running fast this morning?';
+const FAST_ANSWER = 'Your last Shots ran fast. Try grinding a step finer.';
+const FOLLOW_UP = 'How many steps finer?';
+const FOLLOW_UP_ANSWER = 'One step, then taste the next Shot.';
+
+/** Each Question the Ask dialog shows: its words, and its answer as drawn. */
+const askTurns = page => page.locator('#cafe-ask-turns .cafe-ask-turn').evaluateAll(turns => turns.map(turn => ({
+    question: turn.querySelector('.cafe-ask-question')?.textContent.trim() ?? null,
+    answer: turn.querySelector('.cafe-ask-answer')?.textContent.trim() ?? null,
+})));
+
+test.describe('Ask with Decent Sync', { tag: '@real-sync-ask' }, () => {
+    test('with Questions switched on for the Location, Ask shows; a Question and its follow-up are answered by the built-in assistant, through the fake model provider, and the server holds both in one Conversation', async ({ stacks, tablet }) => {
+        const sync = stacks.sync;
+        test.skip(!sync.provider, 'this stack\'s Decent Sync has no fake model provider: its release is from before Questions');
+        await start(sync);
+        const { locations, questionsAvailable } = await sync.server('GET', '/locations');
+        expect(questionsAvailable, 'the server has a key for the model provider').toBe(true);
+        const answeredBefore = named(locations, LOCATION).answersQuestions;
+        await sync.provider.reset();
+        await sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: true });
+        try {
+            await expect.poll(async () => (await maybe(() => sync.decaid('GET', PLUGIN_STATUS)))?.questions ?? null, { message: 'the plugin says Questions are offered', timeout: 60_000 }).toBe(true);
+            await sync.provider.script({ tools: [{ name: 'find_shots', input: { machineId: sync.machine.id, limit: 5 } }] }, { text: FAST_ANSWER }, { text: FOLLOW_UP_ANSWER });
+
+            const page = await tablet(sync);
+            await expect(page.locator('#cafe-ask-btn'), 'Ask is shown').toBeVisible();
+            await page.locator('#cafe-ask-btn').click();
+            await expect(page.locator('#cafe-ask-dialog[open]')).toBeVisible();
+            await expect(page.locator('#cafe-ask-under')).toHaveText(LOCATION);
+
+            await page.locator('#cafe-ask-text').fill(FAST);
+            await page.locator('#cafe-ask-send').click();
+            await expect.poll(() => askTurns(page), { message: 'the answer arrives', timeout: 60_000 }).toEqual([{ question: FAST, answer: FAST_ANSWER }]);
+            await expect(page.locator('#cafe-ask-send'), 'Send is back once the answer has ended').toBeVisible();
+            const conversation = await sync.decaid('GET', ASK_CONVERSATION);
+            expect(conversation, 'the page keeps the Conversation\'s id').toMatch(/\S/);
+
+            await page.locator('#cafe-ask-text').fill(FOLLOW_UP);
+            await page.locator('#cafe-ask-send').click();
+            await expect.poll(() => askTurns(page), { message: 'the follow-up is answered under the first', timeout: 60_000 })
+                .toEqual([{ question: FAST, answer: FAST_ANSWER }, { question: FOLLOW_UP, answer: FOLLOW_UP_ANSWER }]);
+            await expect(page.locator('#cafe-ask-send')).toBeVisible();
+            await shoot(page, 'real-ask-follow-up');
+
+            const held = async () => {
+                const { questions } = await sync.server('GET', `/questions?conversationId=${encodeURIComponent(conversation)}`);
+                return questions.map(question => ({ question: question.question, answer: question.answer, ended: question.ended, machine: question.machine.name, conversation: question.conversationId })).reverse();
+            };
+            await expect.poll(held, { message: 'the server holds both Questions in the Conversation, answered', timeout: 30_000 }).toEqual([
+                { question: FAST, answer: FAST_ANSWER, ended: 'finished', machine: MACHINE, conversation },
+                { question: FOLLOW_UP, answer: FOLLOW_UP_ANSWER, ended: 'finished', machine: MACHINE, conversation },
+            ]);
+            const asked = (await sync.provider.requests()).map(request => JSON.stringify(request.body.messages));
+            expect(asked, 'the provider was asked three times: the first Question, after its tool call, and the follow-up').toHaveLength(3);
+            expect(asked[2], 'the follow-up was sent with the first Question and its answer').toContain(FAST);
+            expect(asked[2]).toContain(FAST_ANSWER);
+        } finally {
+            await sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: answeredBefore });
+            await sync.decaid('POST', ASK_CONVERSATION, '');
+            await sync.provider.reset();
+        }
+    });
+});

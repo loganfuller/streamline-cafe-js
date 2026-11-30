@@ -32,21 +32,26 @@ async function sha256(path) {
 const fetching = new Map();
 
 // A release asset, downloaded once into the cache and checked against its pinned
-// sum. A download is checked before it takes the file's name, so the name only
-// ever holds a whole file, and asks for one already under way share it.
-export function asset(repo, tag, { name, sha256: want }) {
+// sum (`fetched`).
+export function asset(repo, tag, { name, sha256 }) {
+    return fetched(`https://github.com/${repo}/releases/download/${tag}/${name}`, { name, sha256 });
+}
+
+// A file at `url`, downloaded once into the cache as `name` and checked against
+// its pinned sum. A download is checked before it takes the file's name, so the
+// name only ever holds a whole file, and asks for one already under way share it.
+export function fetched(url, { name, sha256: want }) {
     const path = join(CACHE, name);
     if (!fetching.has(path)) {
-        const done = download(repo, tag, name, path, want).finally(() => fetching.delete(path));
+        const done = download(url, name, path, want).finally(() => fetching.delete(path));
         fetching.set(path, done);
     }
     return fetching.get(path);
 }
 
-async function download(repo, tag, name, path, want) {
+async function download(url, name, path, want) {
     await mkdir(CACHE, { recursive: true });
     if (existsSync(path) && (await sha256(path)) === want) return path;
-    const url = `https://github.com/${repo}/releases/download/${tag}/${name}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${url} answered ${res.status}`);
     const part = `${path}.${randomBytes(4).toString('hex')}.part`;

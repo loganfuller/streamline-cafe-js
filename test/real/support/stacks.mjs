@@ -3,8 +3,8 @@
 // (scripts/fake-decaid-recorder/): `decaid`, a headless Decaid with a simulated
 // machine and the pinned DYE2, seeded with the sample data; and `sync`, another
 // such Decaid with Decent Sync's second setup on it (the server's pinned image,
-// its PostgreSQL, the pinned plugin, and a second Decaid, a simulated Bengle, as
-// the Location's second Machine). How to run them is in docs/cafe/TESTING.md.
+// its PostgreSQL and its fake model provider, the pinned plugin, and a second
+// Decaid, a simulated Bengle, as the Location's second Machine). How to run them is in docs/cafe/TESTING.md.
 //
 // The two are stood up at once and written to a state file, which the journeys'
 // fixtures (journey.mjs) read: a worker started again after a failure finds the
@@ -16,7 +16,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { standUp, CACHE, PINS, PINS_FILE } from '../../../scripts/fake-decaid-recorder/stack.mjs';
-import { standUpSync, decaidClient, serverClient, pull, until, EMAIL, PASSWORD } from '../../../scripts/fake-decaid-recorder/decent-sync.mjs';
+import { standUpSync, prepareSync, decaidClient, serverClient, pull, until, EMAIL, PASSWORD } from '../../../scripts/fake-decaid-recorder/decent-sync.mjs';
 import { seed } from '../../../scripts/fake-decaid-recorder/seed.mjs';
 
 export { PINS, PINS_FILE };
@@ -25,9 +25,9 @@ export { PINS, PINS_FILE };
 export const STATE = process.env.REAL_STACK || join(CACHE, 'journeys-stack.json');
 
 // Ports of their own, so the journeys and the recorder (18157–18159) can run at
-// once; REAL_STACK_PORT moves all four, for a second set kept beside the first.
+// once; REAL_STACK_PORT moves all five, for a second set kept beside the first.
 const BASE = Number(process.env.REAL_STACK_PORT || 18257);
-const PORTS = { decaid: BASE, sync: BASE + 1, server: BASE + 2, second: BASE + 3 };
+const PORTS = { decaid: BASE, sync: BASE + 1, server: BASE + 2, second: BASE + 3, provider: BASE + 4 };
 
 const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
@@ -52,13 +52,14 @@ export async function standUpStacks() {
     const made = [];
     const stop = () => { for (const stack of made.reverse()) stack.stop(); };
     try {
-        // Both at once; each that stood up is kept to remove, whichever failed.
-        const started = await Promise.allSettled([seeded(PORTS.decaid), seeded(PORTS.sync)]);
+        // Both at once, with Decent Sync's image and files made ready meanwhile;
+        // each that stood up is kept to remove, whichever failed.
+        const [ready, ...started] = await Promise.allSettled([prepareSync(), seeded(PORTS.decaid), seeded(PORTS.sync)]);
         for (const result of started) if (result.status === 'fulfilled') made.push(result.value);
-        const failed = started.find(result => result.status === 'rejected');
+        const failed = [ready, ...started].find(result => result.status === 'rejected');
         if (failed) throw failed.reason;
         const [decaid, syncFirst] = started.map(result => result.value);
-        const stage = await standUpSync({ first: { id: syncFirst.id, api: syncFirst.api, token: syncFirst.token }, port: PORTS.server, secondPort: PORTS.second });
+        const stage = await standUpSync({ first: { id: syncFirst.id, api: syncFirst.api, token: syncFirst.token }, port: PORTS.server, secondPort: PORTS.second, providerPort: PORTS.provider });
         // The second setup is removed before the Decaid it is connected to.
         made.push({ stop: stage.stop });
         const state = {
@@ -71,6 +72,7 @@ export async function standUpStacks() {
                 machine: { id: stage.machine.id, name: stage.machine.name },
                 machineTwo: { id: stage.machineTwo.id, name: stage.machineTwo.name },
                 second: { api: stage.second.api, token: stage.second.token, id: stage.second.id },
+                provider: stage.provider,
             },
         };
         await mkdir(CACHE, { recursive: true });
@@ -123,7 +125,28 @@ export async function attachStacks() {
             },
             /** Whether the server's container is running. */
             serverRunning: () => docker('inspect', '-f', '{{.State.Running}}', state.sync.server.name) === 'true',
+            /** Decent Sync's fake model provider, scripted and read over its own HTTP routes; null on a stack whose Decent Sync has none. */
+            provider: state.sync.provider ? providerClient(state.sync.provider.url) : null,
         },
+    };
+}
+
+/**
+ * The fake model provider's routes (its server/test/support/fake-provider.mjs
+ * in Decent Sync): `script(...turns)` adds the turns the next requests are
+ * answered with, `requests()` the requests the server sent it, and `reset()`
+ * forgets both.
+ */
+function providerClient(url) {
+    const call = async (method, path, body) => {
+        const res = await fetch(`${url}${path}`, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+        if (!res.ok) throw new Error(`the fake model provider answered ${method} ${path} with ${res.status}`);
+        return res.json();
+    };
+    return {
+        script: (...turns) => call('POST', '/fake/script', turns),
+        requests: async () => (await call('GET', '/fake/requests')).requests,
+        reset: () => call('DELETE', '/fake'),
     };
 }
 

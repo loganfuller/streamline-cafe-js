@@ -201,7 +201,8 @@ test.describe('Ask', { tag: '@ask' }, () => {
     });
 
     for (const [why, arrange] of [
-        ['beside a plugin from before Questions', (fake) => { fake.decentSync.setState('served'); }],
+        ['beside a plugin from before Questions', (fake) => { fake.decentSync.olderPlugin(); }],
+        ['beside the pinned plugin, its Location answering none', () => {}],
         ['with the Location switched off, or a server with no key', (fake) => { fake.decentSync.canAsk({ offered: false }); }],
         ['beside a server from before Questions', (fake) => { fake.decentSync.canAsk({ server: false }); }],
         ['on a Capture-only Machine', (fake) => { fake.decentSync.canAsk(); fake.decentSync.setSharing(false); }],

@@ -56,7 +56,8 @@ export function failedJourneys(results) {
 export function report({ ran, pinned, record, recordJob, replays, compare, journeys, journeyOutcome, run }) {
     const problems = !ran || record !== 'success' || recordJob !== 'success' || replays.length || compare.trim() || journeys.length || journeyOutcome !== 'success';
     if (!problems) return null;
-    const version = key => `${ran[key].version}${ran[key].version === pinned[key].version ? ' (the pin)' : ` (pinned ${pinned[key].version})`}`;
+    const pin = key => (pinned[key].commit ? `${pinned[key].version} at ${pinned[key].commit.slice(0, 8)}` : pinned[key].version);
+    const version = key => `${ran[key].version}${ran[key].version === pinned[key].version && !pinned[key].commit ? ' (the pin)' : ` (pinned ${pin(key)})`}`;
     const lines = [`The weekly run against the newest stable releases${run ? ` ([run](${run}))` : ''}:`, ''];
     if (ran) {
         lines.push(

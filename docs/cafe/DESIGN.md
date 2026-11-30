@@ -629,7 +629,7 @@ A barista asks a Question in their own words, and Decent Sync's built-in assista
   - **A Conversation the server no longer holds for this Machine** is not asked into again: the id and its Questions are dropped, and Ask again starts another.
 - **One line to the plugin.** `src/cafe/decent-sync.js` makes the three requests (`ask`, `conversation`, `stop`) and opens the `answers` socket, the first time the status says Questions are offered: a plugin from before them has no such socket. That is the module's second socket. `changes` says that something changed, for the page to read again; an answer comes as it is written, in pieces sent only to the sockets open then, which the plugin puts on a socket of their own. `test/cafe-source-rules.test.mjs` holds the module to those two, names the three modules that may import it (the page, the Shot seam and Ask's dialog), and says why.
 - **Where it lives.** `src/cafe/ask-model.js` folds the answer to `ask`, the pieces and the Conversation read into what the dialog shows, and holds the lines; it touches no browser global. `src/cafe/ask-dialog.js` draws it and sends. The dialog's markup is in `index.html`.
-- **The trial.** `test/page/ask.spec.mjs` asks on the page against the fake Decaid, whose plugin's Question endpoints are modelled from Decent Sync's `main`: they are in no release the pins reach, so no scenario records them and no real journey runs them yet (`TESTING.md`, "What no test covers").
+- **The trial.** `test/page/ask.spec.mjs` asks on the page against the fake Decaid, whose plugin's Question endpoints are modelled from Decent Sync's `main`; no scenario records them yet (`TESTING.md`, "What no test covers"). The real journey `@real-sync-ask` (`test/real/decent-sync.spec.mjs`) asks a Question and a follow-up against the pinned plugin and server, with Decent Sync's scripted fake model provider in the model's place, and reads both back from the server in one Conversation (`TESTING.md`, "The real stack").
 
 ## Changing the profile from the dialog
 
@@ -714,7 +714,7 @@ At a Location on Decent Sync, the skin needs Decaid v0.9.2 or later, DYE2 v0.1.4
 
 **Scanning a batch's QR code** ([Scanning a batch's QR code](#scanning-a-batchs-qr-code)) needs more: Decent Sync's plugin and server of the release after v1.14.0, the first with the `scan` request (loganfuller/decent-sync#708), and "Live camera access" turned on for the skin in Decaid. On anything older the dialog has no scan button, and nothing else changes.
 
-**Ask** ([Ask](#ask)) needs Decent Sync's plugin and server of the release after v1.15.2, the first to answer Questions (loganfuller/decent-sync#770, #771 and #772). A person running the server sets a key for the model provider, and an Admin switches Questions on for the Location. On anything older, or with either missing, there is no Ask button, and nothing else changes.
+**Ask** ([Ask](#ask)) needs Decent Sync's plugin and server v1.16.0 or later, the first release to answer Questions (loganfuller/decent-sync#770, #771 and #772), and with it Decaid v0.9.3 or later, the oldest a Decent Sync server takes since v1.13.0. A person running the server sets a key for the model provider, and an Admin switches Questions on for the Location. On anything older, or with either missing, there is no Ask button, and nothing else changes. Until v1.16.0 is tagged, the real stack pins the commit of Decent Sync's `main` it is being built from (`TESTING.md`, "The real stack").
 
 ## Order of work
 

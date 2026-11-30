@@ -50,7 +50,10 @@ test('every recording was made with the pinned versions', () => {
         const { recordedWith } = load(file.slice(0, -5));
         assert.equal(recordedWith?.decaid, pins.decaid.version, `${file}: recorded with Decaid ${recordedWith?.decaid}, pinned ${pins.decaid.version}; record again`);
         assert.equal(recordedWith?.dye2, pins.dye2.version, `${file}: recorded with DYE2 ${recordedWith?.dye2}, pinned ${pins.dye2.version}; record again`);
-        if (file.startsWith('decent-sync')) assert.equal(recordedWith?.decentSync, pins.decentSync.version, `${file}: recorded with Decent Sync ${recordedWith?.decentSync}, pinned ${pins.decentSync.version}; record again`);
+        if (file.startsWith('decent-sync')) {
+            assert.equal(recordedWith?.decentSync, pins.decentSync.version, `${file}: recorded with Decent Sync ${recordedWith?.decentSync}, pinned ${pins.decentSync.version}; record again`);
+            assert.equal(recordedWith?.decentSyncCommit ?? null, pins.decentSync.commit ?? null, `${file}: recorded with Decent Sync at ${recordedWith?.decentSyncCommit ?? 'its release'}, pinned at ${pins.decentSync.commit ?? 'its release'}; record again`);
+        }
     }
     // Only the boot holds what Streamline's own modules ask for.
     assert.equal(boot.recordedWith.streamline, pins.streamline.version, `boot.json: recorded with Streamline ${boot.recordedWith.streamline}, pinned ${pins.streamline.version}; record the boot again`);
