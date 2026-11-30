@@ -532,8 +532,9 @@ test.describe('a batch\'s QR code scanned with Decent Sync', { tag: '@real-sync-
     test('a label scanned brings its batch from the one other Location with its weight, to the server and the second tablet, and writes nothing until it is used', async ({ stacks, tablet }) => {
         const sync = stacks.sync;
         const status = await maybe(() => sync.decaid('GET', PLUGIN_STATUS));
-        // The pinned plugin is from before the request: its status says nothing of `scan`, and the page shows no button.
-        test.skip(status?.scan !== true, 'this stack\'s Decent Sync plugin can\'t match scanned text (loganfuller/decent-sync#708 is in no release the pins reach)');
+        // A plugin from before v1.15.0 (loganfuller/decent-sync#708) says nothing of `scan`, and the page shows no button.
+        test.skip(!!status && !('scan' in status), 'this stack\'s Decent Sync plugin is from before matching scanned text (loganfuller/decent-sync#708, v1.15.0)');
+        expect(status?.scan, 'the plugin can match scanned text').toBe(true);
         expect(status.served, 'the Machine is served').toBe(true);
 
         // A bucket at the roastery, with the label's code, which the cafe's tablets have never held.
@@ -639,8 +640,9 @@ test.describe('a batch\'s weight entered with Decent Sync', { tag: '@real-sync-w
     test('a weight entered on the tablet is the server\'s weight entered at the Machine\'s Location, and "Finish batch" finishes the batch there', async ({ stacks, tablet }) => {
         const sync = stacks.sync;
         const status = await maybe(() => sync.decaid('GET', PLUGIN_STATUS));
-        // A Location's remaining weight, which tablets hold and report, came with the release that matches scanned text.
-        test.skip(status?.scan !== true, 'this stack\'s Decent Sync keeps no remaining weight per Location (loganfuller/decent-sync#705 is in no release the pins reach)');
+        // A Location's remaining weight, which tablets hold and report, came with the release that matches scanned text, v1.15.0.
+        test.skip(!!status && !('scan' in status), 'this stack\'s Decent Sync is from before a remaining weight per Location (loganfuller/decent-sync#705, v1.15.0)');
+        expect(status?.scan, 'the plugin is of the release that keeps a remaining weight per Location').toBe(true);
         expect(status.served, 'the Machine is served').toBe(true);
 
         // A bucket at the cafe, weighed there before, which both tablets hold.
@@ -724,6 +726,85 @@ test.describe('a batch\'s weight entered with Decent Sync', { tag: '@real-sync-w
         } finally {
             await sync.decaid('POST', CONTAINER_KEY, kept ?? 0);
             await sync.server('PUT', `/bean-batches/${batch.id}/archived`, { archived: true });
+        }
+    });
+});
+
+const ASK_CONVERSATION = '/store/streamlineCafe/askConversation';
+const FAST = 'Why are my shots running fast this morning?';
+const FAST_ANSWER = 'Your last Shots ran fast. Try grinding a step finer.';
+const FOLLOW_UP = 'How many steps finer?';
+const FOLLOW_UP_ANSWER = 'One step, then taste the next Shot.';
+
+/** Each Question the Ask dialog shows: its words, and its answer as drawn. */
+const askTurns = page => page.locator('#cafe-ask-turns .cafe-ask-turn').evaluateAll(turns => turns.map(turn => ({
+    question: turn.querySelector('.cafe-ask-question')?.textContent.trim() ?? null,
+    answer: turn.querySelector('.cafe-ask-answer')?.textContent.trim() ?? null,
+})));
+
+test.describe('Ask with Decent Sync', { tag: '@real-sync-ask' }, () => {
+    test('with Questions switched on for the Location, Ask shows; a Question and its follow-up are answered by the built-in assistant, through the fake model provider, and the server holds both in one Conversation', async ({ stacks, tablet }) => {
+        const sync = stacks.sync;
+        test.skip(!sync.provider, 'this stack\'s Decent Sync has no fake model provider: its release is from before Questions');
+        await start(sync);
+        const { questionsAvailable } = await sync.server('GET', '/locations');
+        expect(questionsAvailable, 'the server has a key for the model provider').toBe(true);
+        let passed = false;
+        await sync.provider.reset();
+        await sync.decaid('POST', ASK_CONVERSATION, '');
+        await sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: true });
+        try {
+            await expect.poll(async () => (await maybe(() => sync.decaid('GET', PLUGIN_STATUS)))?.questions ?? null, { message: 'the plugin says Questions are offered', timeout: 60_000 }).toBe(true);
+            await sync.provider.script({ tools: [{ name: 'find_shots', input: { machineId: sync.machine.id, limit: 5 } }] }, { text: FAST_ANSWER }, { text: FOLLOW_UP_ANSWER });
+
+            const page = await tablet(sync);
+            await expect(page.locator('#cafe-ask-btn'), 'Ask is shown').toBeVisible();
+            await page.locator('#cafe-ask-btn').click();
+            await expect(page.locator('#cafe-ask-dialog[open]')).toBeVisible();
+            await expect(page.locator('#cafe-ask-under')).toHaveText(LOCATION);
+
+            await page.locator('#cafe-ask-text').fill(FAST);
+            await page.locator('#cafe-ask-send').click();
+            await expect.poll(() => askTurns(page), { message: 'the answer arrives', timeout: 60_000 }).toEqual([{ question: FAST, answer: FAST_ANSWER }]);
+            await expect(page.locator('#cafe-ask-send'), 'Send is back once the answer has ended').toBeVisible();
+            const conversation = await sync.decaid('GET', ASK_CONVERSATION);
+            expect(conversation, 'the page keeps the Conversation\'s id').toMatch(/\S/);
+
+            await page.locator('#cafe-ask-text').fill(FOLLOW_UP);
+            await page.locator('#cafe-ask-send').click();
+            await expect.poll(() => askTurns(page), { message: 'the follow-up is answered under the first', timeout: 60_000 })
+                .toEqual([{ question: FAST, answer: FAST_ANSWER }, { question: FOLLOW_UP, answer: FOLLOW_UP_ANSWER }]);
+            await expect(page.locator('#cafe-ask-send')).toBeVisible();
+            await shoot(page, 'real-ask-follow-up');
+
+            const held = async () => {
+                const { questions } = await sync.server('GET', `/questions?conversationId=${encodeURIComponent(conversation)}`);
+                return questions.map(question => ({ question: question.question, answer: question.answer, ended: question.ended, machine: question.machine.name, conversation: question.conversationId })).reverse();
+            };
+            await expect.poll(held, { message: 'the server holds both Questions in the Conversation, answered', timeout: 30_000 }).toEqual([
+                { question: FAST, answer: FAST_ANSWER, ended: 'finished', machine: MACHINE, conversation },
+                { question: FOLLOW_UP, answer: FOLLOW_UP_ANSWER, ended: 'finished', machine: MACHINE, conversation },
+            ]);
+            const asked = (await sync.provider.requests()).map(request => request.body.messages);
+            expect(asked, 'the provider was asked three times: the first Question, after its tool call, and the follow-up').toHaveLength(3);
+            const toolResults = asked[1].at(-1).content.filter(block => block.type === 'tool_result');
+            expect(toolResults.map(block => block.is_error ?? false), 'the find_shots read was run and answered without an error').toEqual([false]);
+            const followUp = asked[2].map(message => ({ role: message.role, text: JSON.stringify(message.content) }));
+            expect(followUp.map(message => message.role), 'the follow-up was sent after the first Question and its answer').toEqual(['user', 'assistant', 'user']);
+            expect(followUp[0].text).toContain(FAST);
+            expect(followUp[1].text).toContain(FAST_ANSWER);
+            expect(followUp[2].text, 'the follow-up\'s own words were sent last').toContain(FOLLOW_UP);
+            passed = true;
+        } finally {
+            // Off, as the stand-up leaves it, whatever an earlier run cut short left.
+            const putBack = await Promise.allSettled([
+                sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: false }),
+                sync.decaid('POST', ASK_CONVERSATION, ''),
+                sync.provider.reset(),
+            ]);
+            const failed = putBack.find(result => result.status === 'rejected');
+            if (failed && passed) throw failed.reason;
+            if (failed) console.warn(`@real-sync-ask could not put the stack back: ${failed.reason}`);
         }
     });
 });

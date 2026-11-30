@@ -646,12 +646,12 @@ button.cafe-card {
 
 /* With Ask, a fourth, first in the row: an icon alone, as a fourth word would
    shrink the others' labels below what can be read (German's "Einstellungen").
-   Its width and the narrower gap leave each word's button 108px, where
-   Streamline's fit keeps "Einstellungen" at 14px with room to spare: a font
-   that draws a few hundredths wider, as Linux's does, would otherwise take it
-   to 13px. */
+   ask-dialog.js sets its width for the language: 58px, as wide as the
+   dial-in's + and − buttons, where the words keep 15px beside it, and down to
+   44px where a language needs the row, as German does, whose words keep 14px
+   in buttons 108px wide. */
 #shot-settings > #cafe-system.cafe-system-ask {
-    grid-template-columns: 44px repeat(3, minmax(0, 1fr));
+    grid-template-columns: var(--cafe-ask-width, 44px) repeat(3, minmax(0, 1fr));
     gap: 6px;
 }
 

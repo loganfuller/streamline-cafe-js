@@ -1,8 +1,9 @@
 // The second setup of the pinned real stack: Decent Sync's server
-// (fake-decaid/pins.json, its published image) with its PostgreSQL, on a
-// Docker network of its own, the pinned plugin installed on the recorder's
-// Decaid and connected as a Machine at a Location, and a second Decaid (a
-// simulated Bengle, with the pinned DYE2) connected as a second Machine there.
+// (fake-decaid/pins.json, its published image) with its PostgreSQL and its
+// scripted fake model provider, on a Docker network of its own, the pinned
+// plugin installed on the recorder's Decaid and connected as a Machine at a
+// Location, and a second Decaid (a simulated Bengle, with the pinned DYE2)
+// connected as a second Machine there.
 // The fake plugin (fake-decaid/decent-sync.js) is recorded against it. How to
 // run it is in docs/cafe/TESTING.md.
 
@@ -10,9 +11,10 @@ import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { asset, standUp, LABEL, PINS } from './stack.mjs';
+import { asset, fetched, standUp, LABEL, PINS } from './stack.mjs';
 
 export const PLUGIN = 'decent-sync.reaplugin';
 export const LOCATION = 'Sample Cafe';
@@ -22,6 +24,12 @@ export const MACHINE_TWO = 'Sample Machine Two';
 // kept stack can be signed in to again (`serverClient`).
 export const EMAIL = 'admin@sample.invalid';
 export const PASSWORD = 'sample-admin-password-1';
+// Any key: the fake provider takes every one, and the server asks it nothing without one.
+const PROVIDER_KEY = 'fake-provider-key-for-the-cafe-stack';
+// Past the server's 30 an hour for each Machine, so a kept stack can run the journeys again and again.
+const QUESTIONS_PER_HOUR = '10000';
+const PROVIDER_IMAGE = 'node:26-bookworm-slim';
+const HERE = dirname(fileURLToPath(import.meta.url));
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -53,18 +61,24 @@ export function decaidClient(api, token) {
 }
 
 /**
- * Stands up the server, its database and the network the Decaids reach it on,
- * then connects `first` (the recorder's stack) as the Location's first Machine,
- * and a second Decaid as its second. Answers what the recorder needs, and
- * `stop()`, which removes everything it made; a start that fails removes it too.
+ * Stands up the server, its database, its fake model provider where the pins
+ * name one, and the network the Decaids reach it on, then connects `first`
+ * (the recorder's stack) as the Location's first Machine, and a second Decaid
+ * as its second. Answers what the recorder needs, and `stop()`, which removes
+ * everything it made; a start that fails removes it too.
  *
- * @param {{ first: { id: string, api: string, token: string }, port?: number, secondPort?: number }} options
+ * The provider is a container of its own, so it outlasts the server's outage
+ * (`stopServer`). The server is given its address and a key, so Questions are
+ * available; no Location answers them until an Admin switches it on.
+ *
+ * @param {{ first: { id: string, api: string, token: string }, port?: number, secondPort?: number, providerPort?: number }} options
  */
-export async function standUpSync({ first, port = 18159, secondPort = 18158 }) {
+export async function standUpSync({ first, port = 18159, secondPort = 18158, providerPort = 18160 }) {
     const tag = randomBytes(4).toString('hex');
     const network = `cafe-fake-decaid-net-${tag}`;
     const dbName = `cafe-fake-decaid-db-${tag}`;
     const serverName = `cafe-fake-decaid-sync-${tag}`;
+    const providerName = `cafe-fake-decaid-provider-${tag}`;
     const made = { network: null, containers: [], second: null };
     const stop = () => {
         made.second?.stop();
@@ -85,10 +99,14 @@ export async function standUpSync({ first, port = 18159, secondPort = 18158 }) {
         // The server exits at start if its database isn't accepting connections yet.
         if (!await until(() => { docker('exec', dbName, 'pg_isready', '-U', 'decent_sync', '-d', 'decent_sync'); return true; }, { timeout: 60_000 })) throw new Error('PostgreSQL did not start in 60 s');
         await sleep(1500);
+        const providerFile = await providerSource();
+        const provider = providerFile ? await startProvider({ name: providerName, network, port: providerPort, file: providerFile, made }) : null;
         const url = `http://127.0.0.1:${port}`;
         made.containers.push(docker('run', '-d', '--name', serverName, '--label', `${LABEL}=recorder`, '--network', network,
             '-e', `DATABASE_URL=postgresql://decent_sync:${dbPassword}@${dbName}:5432/decent_sync`,
-            '-e', `PUBLIC_URL=${url}`, '-e', 'DRAIN_GRACE_SECONDS=0', '-p', `127.0.0.1:${port}:3000`, PINS.decentSync.image));
+            '-e', `PUBLIC_URL=${url}`, '-e', 'DRAIN_GRACE_SECONDS=0',
+            ...(provider ? ['-e', `ANTHROPIC_BASE_URL=${provider.forServer}`, '-e', `ANTHROPIC_API_KEY=${PROVIDER_KEY}`, '-e', `QUESTIONS_PER_HOUR=${QUESTIONS_PER_HOUR}`] : []),
+            '-p', `127.0.0.1:${port}:3000`, PINS.decentSync.image));
         const server = serverClient(url);
         if (!await until(async () => (await fetch(`${url}/api/setup`)).ok, { timeout: 120_000, every: 1000 })) {
             throw new Error(`the server did not answer in 120 s:\n${docker('logs', '--tail', '40', serverName)}`);
@@ -115,6 +133,8 @@ export async function standUpSync({ first, port = 18159, secondPort = 18158 }) {
             server, url, location, machine, machineTwo,
             /** The server's container, and its address as the Decaids reach it. */
             serverName, forTablet,
+            /** The fake model provider: its address from this computer, where it is scripted (`/fake/*`), and its container; null where the pins name none. */
+            provider: provider && { url: provider.url, name: providerName },
             first: firstDecaid,
             second: { ...made.second, decaid: secondDecaid },
             /** The server stopped and started, as an outage: its container, so the plugin loses its connection. */
@@ -161,6 +181,33 @@ async function pluginSource() {
     } finally {
         await rm(dir, { recursive: true, force: true });
     }
+}
+
+/** Decent Sync's fake model provider, its server/test/support/fake-provider.mjs at the pinned release, checked against its pinned sum; null where the pins name none. */
+function providerSource() {
+    const { repo, version, fakeProvider } = PINS.decentSync;
+    if (!fakeProvider) return null;
+    return fetched(`https://raw.githubusercontent.com/${repo}/v${version}/server/test/support/fake-provider.mjs`,
+        { name: `decent-sync-fake-provider-v${version}.mjs`, sha256: fakeProvider.sha256 });
+}
+
+/**
+ * The fake model provider started in a Node container on `network`, with
+ * fake-provider-host.mjs beside it. Answers its address from this computer
+ * and from the server's container.
+ */
+async function startProvider({ name, network, port, file, made }) {
+    const id = docker('create', '--name', name, '--label', `${LABEL}=recorder`, '--network', network, '-w', '/tmp',
+        '-p', `127.0.0.1:${port}:8080`, PROVIDER_IMAGE, 'node', 'fake-provider-host.mjs');
+    made.containers.push(id);
+    docker('cp', join(HERE, 'fake-provider-host.mjs'), `${id}:/tmp/fake-provider-host.mjs`);
+    docker('cp', file, `${id}:/tmp/fake-provider.mjs`);
+    docker('start', id);
+    const url = `http://127.0.0.1:${port}`;
+    if (!await until(async () => (await fetch(`${url}/fake/requests`)).ok, { timeout: 30_000 })) {
+        throw new Error(`the fake model provider did not answer in 30 s:\n${docker('logs', '--tail', '20', name)}`);
+    }
+    return { url, forServer: `http://${name}:8080` };
 }
 
 /**

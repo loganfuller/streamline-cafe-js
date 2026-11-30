@@ -1,7 +1,7 @@
 {
  "recordedWith": {
-  "decaid": "0.9.2",
-  "dye2": "0.1.42",
+  "decaid": "0.9.3",
+  "dye2": "0.1.43",
   "streamline": "0.2.34"
  },
  "about": "What the real stack answered the page's boot, for the requests and sockets the fake keeps no state for (fake-decaid/boot.js).",
@@ -37,14 +37,14 @@
   "GET /api/v1/info": {
    "status": 200,
    "body": {
-    "commit": "875b7a6adc6ec11bcb0afa7113efc605fedc7861",
-    "commitShort": "875b7a6a",
+    "commit": "1d74fbf7a5eb3a5ba5208b4147aea136726a4909",
+    "commitShort": "1d74fbf7",
     "branch": "HEAD",
-    "buildTime": "2026-11-12T09:31:22Z",
-    "version": "0.9.2",
-    "buildNumber": "3191",
+    "buildTime": "2026-11-23T13:03:22Z",
+    "version": "0.9.3",
+    "buildNumber": "3265",
     "appStore": false,
-    "fullVersion": "0.9.2+3191",
+    "fullVersion": "0.9.3+3265",
     "localIp": ""
    },
    "requestBody": null
@@ -238,8 +238,8 @@
      "parentId": "profile:b73ce54592d667d00b31",
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.251785",
-     "updatedAt": "2026-11-27T01:28:17.441298",
+     "createdAt": "2026-11-30T02:28:58.889453",
+     "updatedAt": "2026-11-30T02:28:59.185488",
      "metadata": {
       "source": "bundled",
       "filename": "best_practice_v3.json"
@@ -496,8 +496,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.418987",
-     "updatedAt": "2026-11-27T01:28:17.418987",
+     "createdAt": "2026-11-30T02:28:59.174141",
+     "updatedAt": "2026-11-30T02:28:59.174141",
      "metadata": {
       "source": "bundled",
       "filename": "weber_spring_clean.json"
@@ -627,8 +627,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.413101",
-     "updatedAt": "2026-11-27T01:28:17.413101",
+     "createdAt": "2026-11-30T02:28:59.168850",
+     "updatedAt": "2026-11-30T02:28:59.168850",
      "metadata": {
       "source": "bundled",
       "filename": "v60-22g.json"
@@ -758,8 +758,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.406734",
-     "updatedAt": "2026-11-27T01:28:17.406734",
+     "createdAt": "2026-11-30T02:28:59.162953",
+     "updatedAt": "2026-11-30T02:28:59.162953",
      "metadata": {
       "source": "bundled",
       "filename": "v60-20g.json"
@@ -876,11 +876,699 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.398704",
-     "updatedAt": "2026-11-27T01:28:17.398704",
+     "createdAt": "2026-11-30T02:28:59.154363",
+     "updatedAt": "2026-11-30T02:28:59.154363",
      "metadata": {
       "source": "bundled",
       "filename": "v60-15g.json"
+     }
+    },
+    {
+     "id": "profile:dc4323dd98c57603d583",
+     "profile": {
+      "version": "2",
+      "title": "Test/temperature calibration",
+      "notes": "Make a device to read ºC inside a basket.  Drill a 3mm hole in a no hole basket. Thread a K type temperature bead through. Bend the wire. Run this profile twice to warm up the basket and portafilter. When the DE1 stabilizes at 90ºC, if the meter is not 90.0ºC then go to Settings->Machine->Calibrate and enter the temperature on your meter.  Press Enter, then Done, then Ok. Run the profile. Repeat until the DE1 is within 0.3ºC of the meter.",
+      "author": "Decent",
+      "beverage_type": "calibrate",
+      "steps": [
+       {
+        "name": "hold",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 60,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "flow": 3,
+        "limiter": null
+       },
+       {
+        "name": "decline",
+        "pump": "flow",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 0,
+        "seconds": 0,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "flow": 1,
+        "limiter": null
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 0,
+      "target_volume_count_start": 0,
+      "tank_temperature": 0
+     },
+     "metadataHash": "c2f3a58e3d599df6470d7b3b56784ff980b4d68af80af8481d8a2d84259d6a0d",
+     "compoundHash": "6a934d26af1672c2a3c6419a3d028cb6dffde415bbd5728cbac23c446949e74f",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:59.147124",
+     "updatedAt": "2026-11-30T02:28:59.147124",
+     "metadata": {
+      "source": "bundled",
+      "filename": "test_temperature_calibration.json"
+     }
+    },
+    {
+     "id": "profile:109e603197b501223f15",
+     "profile": {
+      "version": "2",
+      "title": "Test/temperature accuracy",
+      "notes": "Put a pour over basket in your DE1.  Look for smooth temperature ramps between each temperature stage.",
+      "author": "Decent",
+      "beverage_type": "calibrate",
+      "steps": [
+       {
+        "name": "90c",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 20,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "flow": 4,
+        "limiter": null
+       },
+       {
+        "name": "80c",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 30,
+        "weight": 0,
+        "temperature": 80,
+        "sensor": "coffee",
+        "flow": 4,
+        "limiter": null
+       },
+       {
+        "name": "70c",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 30,
+        "weight": 0,
+        "temperature": 70,
+        "sensor": "coffee",
+        "flow": 4,
+        "limiter": null
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 0,
+      "target_volume_count_start": 0,
+      "tank_temperature": 0
+     },
+     "metadataHash": "2a5e29b1afdca7407044be86ef4f0c7f65f3cf3078dfe991dbf39c3f9edcbeaa",
+     "compoundHash": "38c64eb95b955af7b5ce8a1bdfab7f586be0346ba103f41ef5189006d2798b2a",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:59.140524",
+     "updatedAt": "2026-11-30T02:28:59.140524",
+     "metadata": {
+      "source": "bundled",
+      "filename": "test_temperature.json"
+     }
+    },
+    {
+     "id": "profile:27405f374ef44c8a96ef",
+     "profile": {
+      "version": "2",
+      "title": "Test/leakage stress test",
+      "notes": "Put a blank (no hole) basket into a portafilter, and run this program to stress test all the O-rings and water connections.  The intent of this test is to cause a water leak at any connection, if there is a weak spot.",
+      "author": "Decent",
+      "beverage_type": "calibrate",
+      "steps": [
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 10,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       },
+       {
+        "name": "Pressure release",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 1,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       },
+       {
+        "name": "Pressure release",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 1,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       },
+       {
+        "name": "Pressure release",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 1,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       },
+       {
+        "name": "Pressure release",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 1,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       },
+       {
+        "name": "Pressure release",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 1,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       },
+       {
+        "name": "Pressure release",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 1,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       },
+       {
+        "name": "Pressure release",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 1,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       },
+       {
+        "name": "Pressure release",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 1,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       },
+       {
+        "name": "Pressure release",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 1,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure up",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 12,
+        "limiter": null
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 0,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "423b98697233e86c7190827a0ef11688e3a84dfda1c98429222090aec5daf92a",
+     "compoundHash": "8b7905a282c356c43248a965f8d2c4648680954f4943d1ee9cb972ff19e424dd",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:59.134470",
+     "updatedAt": "2026-11-30T02:28:59.134470",
+     "metadata": {
+      "source": "bundled",
+      "filename": "test_pressure_release.json"
+     }
+    },
+    {
+     "id": "profile:622c4e81ee33585caced",
+     "profile": {
+      "version": "2",
+      "title": "Test/pressure calibration",
+      "notes": "You will need a portafilter fitted with a pressure gauge that leaks or has a slow flow rate.  This profile will slowly rise to 9 bar and hold it.  Compare what is on the screen with what your analog pressure gauge tells you.  Go to Settings->Machine->Calibrate and enter the held pressure value, and then retest until the pressure until the two agree.",
+      "author": "Decent",
+      "beverage_type": "calibrate",
+      "steps": [
+       {
+        "name": "fast rise",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 7
+        },
+        "volume": 500,
+        "seconds": 20,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 7,
+        "limiter": null
+       },
+       {
+        "name": "final slow rise",
+        "pump": "pressure",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 500,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": null
+       },
+       {
+        "name": "hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 60,
+        "weight": 0,
+        "temperature": 1,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": null
+       }
+      ],
+      "target_volume": 36,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "469ff044d412af4d403bb2dd13996244e590e1d2e0908a7ec08106e31cd29df5",
+     "compoundHash": "8aea0ffec72eed30621af16a313a95f1b24e115ddd1eec5d205e8f6e6c5eb13b",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:59.129006",
+     "updatedAt": "2026-11-30T02:28:59.129006",
+     "metadata": {
+      "source": "bundled",
+      "filename": "test_pressure_calibration.json"
+     }
+    },
+    {
+     "id": "profile:e25775e340d9105fb043",
+     "profile": {
+      "version": "2",
+      "title": "Test/for a small leak",
+      "notes": "Put a blind (no hole) portafilter basket into your portafilter, and then run this profile to see if there are any water leaks in your machine.  Once pressure is reached, water will be turned off and pressure held.  A small mount of pressure loss is normal, because of leaking around the pump's valve.  After two minutes of no flow, your pressure should be above 8 bar.",
+      "author": "Decent",
+      "beverage_type": "calibrate",
+      "steps": [
+       {
+        "name": "preinfusion",
+        "pump": "pressure",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 500,
+        "seconds": 10,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 10,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 10,
+        "limiter": null
+       },
+       {
+        "name": "hold at no flow",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 120,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "flow": 0,
+        "limiter": null
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 0,
+      "target_volume_count_start": 1,
+      "tank_temperature": 0
+     },
+     "metadataHash": "f5564c057ed6532a80ffd703aa6c1c6f2ad8dbfd2f8bd6ddb0b1e1ad16d73cdb",
+     "compoundHash": "7db3010a7a9d052d4cd9426d10cb9f26429cefbcd2cf63bd4a52f4831920c7d2",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:59.123119",
+     "updatedAt": "2026-11-30T02:28:59.123119",
+     "metadata": {
+      "source": "bundled",
+      "filename": "test_leak.json"
+     }
+    },
+    {
+     "id": "profile:df9b460c57d718fe7a26",
+     "profile": {
+      "version": "2",
+      "title": "Test/low pressure leak",
+      "notes": "Put a blind (no hole) portafilter basket into your portafilter, and then run this profile to see if there are any water leaks in your machine.  Once pressure is reached, water will be turned off and pressure held.  After five minutes check with a flashlight for any water droplets inside the machine.   You should not wait for the profile to stop. Start looking for leaks after 3 minutes and stop the profile once you feel assured there is no visible water leaking.",
+      "author": "Decent",
+      "beverage_type": "calibrate",
+      "steps": [
+       {
+        "name": "preinfusion to 0.5 bar",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 0.5
+        },
+        "volume": 500,
+        "seconds": 60,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "flow": 1,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "rise to 0.5 bar and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 127,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 0.5,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "rise to 0.5 bar and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 127,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 0.5,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "rise to 0.5 bar and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 127,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 0.5,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "rise to 0.5 bar and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 127,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 0.5,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "rise to 0.5 bar and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 127,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 0.5,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "rise to 0.5 bar and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 127,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 0.5,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "rise to 0.5 bar and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 127,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 0.5,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 0,
+      "target_volume_count_start": 1,
+      "tank_temperature": 0
+     },
+     "metadataHash": "78d0b37ea3985ab49fef07fd62eae9c618078da25ae0cedf23767ee2bbfcecd9",
+     "compoundHash": "53645ff6c9b61c5e1048e9a292535c652bfad6d5246e475398619bd5dceedb60",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:59.111314",
+     "updatedAt": "2026-11-30T02:28:59.111314",
+     "metadata": {
+      "source": "bundled",
+      "filename": "test_for_a_small_low_pressure_leak.json"
      }
     },
     {
@@ -1011,8 +1699,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.390549",
-     "updatedAt": "2026-11-27T01:28:17.390549",
+     "createdAt": "2026-11-30T02:28:59.104460",
+     "updatedAt": "2026-11-30T02:28:59.104460",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_tisane.json"
@@ -1133,8 +1821,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.383955",
-     "updatedAt": "2026-11-27T01:28:17.383955",
+     "createdAt": "2026-11-30T02:28:59.096737",
+     "updatedAt": "2026-11-30T02:28:59.096737",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_pressurized.json"
@@ -1308,8 +1996,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.377160",
-     "updatedAt": "2026-11-27T01:28:17.377160",
+     "createdAt": "2026-11-30T02:28:59.089210",
+     "updatedAt": "2026-11-30T02:28:59.089210",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_oolong_dark.json"
@@ -1443,8 +2131,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.370801",
-     "updatedAt": "2026-11-27T01:28:17.370801",
+     "createdAt": "2026-11-30T02:28:59.081495",
+     "updatedAt": "2026-11-30T02:28:59.081495",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_oolong.json"
@@ -1617,8 +2305,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.364166",
-     "updatedAt": "2026-11-27T01:28:17.364166",
+     "createdAt": "2026-11-30T02:28:59.073374",
+     "updatedAt": "2026-11-30T02:28:59.073374",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_no_pressure.json"
@@ -1752,8 +2440,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.357482",
-     "updatedAt": "2026-11-27T01:28:17.357482",
+     "createdAt": "2026-11-30T02:28:59.064816",
+     "updatedAt": "2026-11-30T02:28:59.064816",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_japanese_green.json"
@@ -1887,8 +2575,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.350684",
-     "updatedAt": "2026-11-27T01:28:17.350684",
+     "createdAt": "2026-11-30T02:28:59.047965",
+     "updatedAt": "2026-11-30T02:28:59.047965",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_chinese_green.json"
@@ -2022,8 +2710,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.344453",
-     "updatedAt": "2026-11-27T01:28:17.344453",
+     "createdAt": "2026-11-30T02:28:59.041517",
+     "updatedAt": "2026-11-30T02:28:59.041517",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter.json"
@@ -2305,8 +2993,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.336790",
-     "updatedAt": "2026-11-27T01:28:17.336790",
+     "createdAt": "2026-11-30T02:28:59.031388",
+     "updatedAt": "2026-11-30T02:28:59.031388",
      "metadata": {
       "source": "bundled",
       "filename": "tea_in_a_basket.json"
@@ -2388,8 +3076,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.328812",
-     "updatedAt": "2026-11-27T01:28:17.328812",
+     "createdAt": "2026-11-30T02:28:59.025932",
+     "updatedAt": "2026-11-30T02:28:59.025932",
      "metadata": {
       "source": "bundled",
       "filename": "rohan-soup.json"
@@ -2447,8 +3135,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.321429",
-     "updatedAt": "2026-11-27T01:28:17.321429",
+     "createdAt": "2026-11-30T02:28:59.018983",
+     "updatedAt": "2026-11-30T02:28:59.018983",
      "metadata": {
       "source": "bundled",
       "filename": "rao_allonge.json"
@@ -2530,8 +3218,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.313748",
-     "updatedAt": "2026-11-27T01:28:17.313748",
+     "createdAt": "2026-11-30T02:28:59.010099",
+     "updatedAt": "2026-11-30T02:28:59.010099",
      "metadata": {
       "source": "bundled",
       "filename": "psph.json"
@@ -2596,8 +3284,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.305731",
-     "updatedAt": "2026-11-27T01:28:17.305731",
+     "createdAt": "2026-11-30T02:28:59.001345",
+     "updatedAt": "2026-11-30T02:28:59.001345",
      "metadata": {
       "source": "bundled",
       "filename": "manual_pressure.json"
@@ -2655,8 +3343,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.298538",
-     "updatedAt": "2026-11-27T01:28:17.298538",
+     "createdAt": "2026-11-30T02:28:58.996133",
+     "updatedAt": "2026-11-30T02:28:58.996133",
      "metadata": {
       "source": "bundled",
       "filename": "manual_flow.json"
@@ -2786,8 +3474,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.290828",
-     "updatedAt": "2026-11-27T01:28:17.290828",
+     "createdAt": "2026-11-30T02:28:58.986058",
+     "updatedAt": "2026-11-30T02:28:58.986058",
      "metadata": {
       "source": "bundled",
       "filename": "kalita_20.json"
@@ -2913,11 +3601,182 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.283149",
-     "updatedAt": "2026-11-27T01:28:17.283149",
+     "createdAt": "2026-11-30T02:28:58.977064",
+     "updatedAt": "2026-11-30T02:28:58.977064",
      "metadata": {
       "source": "bundled",
       "filename": "icbinf.json"
+     }
+    },
+    {
+     "id": "profile:ebbb87f21857d2265eca",
+     "profile": {
+      "version": "2",
+      "title": "Test/Flow calibration",
+      "notes": "Put a 0.3mm puck simulator basket into a portafilter. Connect a bluetooth scale.  Run this profile. Change the Flow value on the Calibration page, and rerun this profile.  Repeat until the blue and brown lines follow each other.",
+      "author": "Decent",
+      "beverage_type": "calibrate",
+      "steps": [
+       {
+        "name": "1 bar",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 20,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "pressure": 1,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "2 bar",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "pressure": 2,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "3 bar",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "pressure": 3,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "4 bar",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "pressure": 4,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "5 bar",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "pressure": 5,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "6 bar",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "pressure": 6,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "7 bar",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "pressure": 7,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "8 bar",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "pressure": 8,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       },
+       {
+        "name": "9 bar",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 90,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": {
+         "value": 0,
+         "range": 0.6
+        }
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 0,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "f2e446801d41a505cb260b49d215b4fcda7fbb27d0bc4b3cf441d8ea541f9377",
+     "compoundHash": "7fc761ff98266bc97b13e880dff61b626d0f05a117f6615130dcb34c7a83be97",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.969842",
+     "updatedAt": "2026-11-30T02:28:58.969842",
+     "metadata": {
+      "source": "bundled",
+      "filename": "flow_calibration.json"
      }
     },
     {
@@ -3052,8 +3911,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.276782",
-     "updatedAt": "2026-11-27T01:28:17.276782",
+     "createdAt": "2026-11-30T02:28:58.960290",
+     "updatedAt": "2026-11-30T02:28:58.960290",
      "metadata": {
       "source": "bundled",
       "filename": "filter3.json"
@@ -3307,11 +4166,368 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.270796",
-     "updatedAt": "2026-11-27T01:28:17.270796",
+     "createdAt": "2026-11-30T02:28:58.952275",
+     "updatedAt": "2026-11-30T02:28:58.952275",
      "metadata": {
       "source": "bundled",
       "filename": "easy_blooming_active_pressure_decline.json"
+     }
+    },
+    {
+     "id": "profile:badeb80f41ebf99c93e3",
+     "profile": {
+      "version": "2",
+      "title": "E61 with fast preinfusion to 9 bar",
+      "notes": "E61 machines evolved with time, with some models adding an optional, manually controlled preinfusion step.  In most cases, preinfusion will produce a more evenly extracted shot.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion temp boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 8,
+        "limiter": null
+       },
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 4,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 8,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 27,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": null
+       }
+      ],
+      "target_volume": 36,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "32058a06eacff7bc6d558dff3fd6f96507eef267fd8e9c7ee3367dec17dfcc51",
+     "compoundHash": "16384fc94fbdc55e009ed16ef2b210f7d847b3128aa98c6542f468e9ea8f3fe1",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.943813",
+     "updatedAt": "2026-11-30T02:28:58.943813",
+     "metadata": {
+      "source": "bundled",
+      "filename": "e61_with_fast_preinfusion_to_9_bar.json"
+     }
+    },
+    {
+     "id": "profile:242a62e1111b4a1bc47e",
+     "profile": {
+      "version": "2",
+      "title": "E61 rocketing up to 10 bar",
+      "notes": "With a technician's help, you could sometimes boost the pressure on the classic E61 machine to 10 bar.  You will need to grind finer, and your espresso will be very thick.  Excellent for medium roasted beans mixed with whole milk.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion temp boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 8,
+        "limiter": null
+       },
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 8,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 8,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 10,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 27,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 10,
+        "limiter": null
+       }
+      ],
+      "target_volume": 36,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "a797bcb318208ddb3f7948d17cfd38ec013208df51501266adcd56681481b83b",
+     "compoundHash": "f74a53efa6af58b5d0d45dc9639a3843550b295df847091068ff302c0ce38231",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.936624",
+     "updatedAt": "2026-11-30T02:28:58.936624",
+     "metadata": {
+      "source": "bundled",
+      "filename": "e61_rocketing_up_to_10_bar.json"
+     }
+    },
+    {
+     "id": "profile:9e902a31f13fb8ea2c8e",
+     "profile": {
+      "version": "2",
+      "title": "E61 classic gently up to 10 bar",
+      "notes": "This high tech variation on the classic E61 9 bar shot brings out more acidity by increasing pressure towards the end of the shot.  This makes it more appropriate to drink without milk.  It will be quite thick, so adding water to make an Americano is recommended.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion temp boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 8,
+        "limiter": null
+       },
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 8,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 8,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": null
+       },
+       {
+        "name": "decline",
+        "pump": "pressure",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 0,
+        "seconds": 17,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 10,
+        "limiter": null
+       }
+      ],
+      "target_volume": 36,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "f14447f40db99741e5e8006bd061de3698c0490df6ae540696b7817338fe1769",
+     "compoundHash": "ed882b0686ce3ec1e2bf5788681ac80351ce5006f1358a0fb1e3a08dffe53d28",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.928263",
+     "updatedAt": "2026-11-30T02:28:58.928263",
+     "metadata": {
+      "source": "bundled",
+      "filename": "e61_classic_gently_up_to_10_bar.json"
+     }
+    },
+    {
+     "id": "profile:28d47321846585be3d40",
+     "profile": {
+      "version": "2",
+      "title": "E61 espresso machine",
+      "notes": "The E61 machine was invented by Faema in 1961 and is still the most classic and most copied espresso machine design.  It is likely what most people mean when they say Professional Italian Espresso Machine",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion temp boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 4,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 32,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "pressure": 9,
+        "limiter": null
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 36,
+      "target_volume_count_start": 1,
+      "tank_temperature": 0
+     },
+     "metadataHash": "5fcfeb2d71960039d790bb851d7d4344d0bf6c5fc1d3d2b4de634a431a4fdcc4",
+     "compoundHash": "897f761f85f3ed258f0b0e8a17d318fd79e453caa6c4dd17e9ae77c2121752e6",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.920440",
+     "updatedAt": "2026-11-30T02:28:58.920440",
+     "metadata": {
+      "source": "bundled",
+      "filename": "e61_classic_at_9_bar.json"
      }
     },
     {
@@ -3409,8 +4625,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.264330",
-     "updatedAt": "2026-11-27T01:28:17.264330",
+     "createdAt": "2026-11-30T02:28:58.912561",
+     "updatedAt": "2026-11-30T02:28:58.912561",
      "metadata": {
       "source": "bundled",
       "filename": "cremina.json"
@@ -3540,11 +4756,115 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.257738",
-     "updatedAt": "2026-11-27T01:28:17.257738",
+     "createdAt": "2026-11-30T02:28:58.904787",
+     "updatedAt": "2026-11-30T02:28:58.904787",
      "metadata": {
       "source": "bundled",
       "filename": "cold_brew.json"
+     }
+    },
+    {
+     "id": "profile:be84050f7564ed7e7cce",
+     "profile": {
+      "version": "2",
+      "title": "Cleaning/Forward flush",
+      "notes": "Use this profile with some cleaning product in a blind (no hole) portafilter basket, to thoroughly clean the inside of the group head.",
+      "author": "Decent",
+      "beverage_type": "cleaning",
+      "steps": [
+       {
+        "name": "Pressure rise 1",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 7
+        },
+        "volume": 500,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 85,
+        "sensor": "coffee",
+        "flow": 4,
+        "limiter": null
+       },
+       {
+        "name": "Pause 1",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 85,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure rise 2",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 7
+        },
+        "volume": 500,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 85,
+        "sensor": "coffee",
+        "flow": 6.5,
+        "limiter": null
+       },
+       {
+        "name": "Pause 2",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 500,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 85,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       },
+       {
+        "name": "Pressure rise 3",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 7
+        },
+        "volume": 500,
+        "seconds": 15,
+        "weight": 0,
+        "temperature": 85,
+        "sensor": "coffee",
+        "flow": 6.5,
+        "limiter": null
+       }
+      ],
+      "target_volume": 36,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "b95798ae80abf1b5c29fe3e3a8950abe359c23fc6fc715192aac1ebfafcfd175",
+     "compoundHash": "72a2037ee555604bc82257685aed1c86078494cffb1b2babb2bd9d76d93c79b2",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.896901",
+     "updatedAt": "2026-11-30T02:28:58.896901",
+     "metadata": {
+      "source": "bundled",
+      "filename": "cleaning_forward_flush.json"
      }
     },
     {
@@ -3659,8 +4979,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.245732",
-     "updatedAt": "2026-11-27T01:28:17.245732",
+     "createdAt": "2026-11-30T02:28:58.880564",
+     "updatedAt": "2026-11-30T02:28:58.880564",
      "metadata": {
       "source": "bundled",
       "filename": "best_practice_light.json"
@@ -3814,8 +5134,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.239992",
-     "updatedAt": "2026-11-27T01:28:17.239992",
+     "createdAt": "2026-11-30T02:28:58.872730",
+     "updatedAt": "2026-11-30T02:28:58.872730",
      "metadata": {
       "source": "bundled",
       "filename": "best_practice.json"
@@ -3893,8 +5213,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.233259",
-     "updatedAt": "2026-11-27T01:28:17.233259",
+     "createdAt": "2026-11-30T02:28:58.866164",
+     "updatedAt": "2026-11-30T02:28:58.866164",
      "metadata": {
       "source": "bundled",
       "filename": "baseline_ulc.json"
@@ -3976,8 +5296,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.226791",
-     "updatedAt": "2026-11-27T01:28:17.226791",
+     "createdAt": "2026-11-30T02:28:58.859988",
+     "updatedAt": "2026-11-30T02:28:58.859988",
      "metadata": {
       "source": "bundled",
       "filename": "baseline_mc.json"
@@ -4059,8 +5379,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.219798",
-     "updatedAt": "2026-11-27T01:28:17.219798",
+     "createdAt": "2026-11-30T02:28:58.852924",
+     "updatedAt": "2026-11-30T02:28:58.852924",
      "metadata": {
       "source": "bundled",
       "filename": "baseline_lc.json"
@@ -4142,8 +5462,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.213980",
-     "updatedAt": "2026-11-27T01:28:17.213980",
+     "createdAt": "2026-11-30T02:28:58.844980",
+     "updatedAt": "2026-11-30T02:28:58.844980",
      "metadata": {
       "source": "bundled",
       "filename": "baseline_hc.json"
@@ -4246,8 +5566,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.208530",
-     "updatedAt": "2026-11-27T01:28:17.208530",
+     "createdAt": "2026-11-30T02:28:58.836939",
+     "updatedAt": "2026-11-30T02:28:58.836939",
      "metadata": {
       "source": "bundled",
       "filename": "advanced_spring_lever.json"
@@ -4605,8 +5925,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.202976",
-     "updatedAt": "2026-11-27T01:28:17.202976",
+     "createdAt": "2026-11-30T02:28:58.830370",
+     "updatedAt": "2026-11-30T02:28:58.830370",
      "metadata": {
       "source": "bundled",
       "filename": "adaptive_espresso.json"
@@ -4964,8 +6284,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.195849",
-     "updatedAt": "2026-11-27T01:28:17.195849",
+     "createdAt": "2026-11-30T02:28:58.822617",
+     "updatedAt": "2026-11-30T02:28:58.822617",
      "metadata": {
       "source": "bundled",
       "filename": "adaptive_allonge.json"
@@ -5063,8 +6383,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.189668",
-     "updatedAt": "2026-11-27T01:28:17.189668",
+     "createdAt": "2026-11-30T02:28:58.814393",
+     "updatedAt": "2026-11-30T02:28:58.814393",
      "metadata": {
       "source": "bundled",
       "filename": "Weiss_advanced_spring_lever.json"
@@ -5163,8 +6483,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.183818",
-     "updatedAt": "2026-11-27T01:28:17.183818",
+     "createdAt": "2026-11-30T02:28:58.807039",
+     "updatedAt": "2026-11-30T02:28:58.807039",
      "metadata": {
       "source": "bundled",
       "filename": "Two_spring_lever_machine_to_9_bar.json"
@@ -5294,8 +6614,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.177916",
-     "updatedAt": "2026-11-27T01:28:17.177916",
+     "createdAt": "2026-11-30T02:28:58.800553",
+     "updatedAt": "2026-11-30T02:28:58.800553",
      "metadata": {
       "source": "bundled",
       "filename": "TurboTurbo.json"
@@ -5429,8 +6749,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.171761",
-     "updatedAt": "2026-11-27T01:28:17.171761",
+     "createdAt": "2026-11-30T02:28:58.791854",
+     "updatedAt": "2026-11-30T02:28:58.791854",
      "metadata": {
       "source": "bundled",
       "filename": "TurboBloom.json"
@@ -5516,8 +6836,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.166506",
-     "updatedAt": "2026-11-27T01:28:17.166506",
+     "createdAt": "2026-11-30T02:28:58.784928",
+     "updatedAt": "2026-11-30T02:28:58.784928",
      "metadata": {
       "source": "bundled",
       "filename": "Trendy_6_bar_low_pressure_shot.json"
@@ -5616,8 +6936,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.159536",
-     "updatedAt": "2026-11-27T01:28:17.159536",
+     "createdAt": "2026-11-30T02:28:58.778396",
+     "updatedAt": "2026-11-30T02:28:58.778396",
      "metadata": {
       "source": "bundled",
       "filename": "Traditional_lever_machine.json"
@@ -5759,8 +7079,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.154418",
-     "updatedAt": "2026-11-27T01:28:17.154418",
+     "createdAt": "2026-11-30T02:28:58.771475",
+     "updatedAt": "2026-11-30T02:28:58.771475",
      "metadata": {
       "source": "bundled",
       "filename": "Tea_portafilter__Blue_Willow_lunar_winter.json"
@@ -5838,8 +7158,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.148646",
-     "updatedAt": "2026-11-27T01:28:17.148646",
+     "createdAt": "2026-11-30T02:28:58.764852",
+     "updatedAt": "2026-11-30T02:28:58.764852",
      "metadata": {
       "source": "bundled",
       "filename": "Tea_portafilter__Blue_Willow_black_phoenix_2.json"
@@ -5981,8 +7301,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.142686",
-     "updatedAt": "2026-11-27T01:28:17.142686",
+     "createdAt": "2026-11-30T02:28:58.757264",
+     "updatedAt": "2026-11-30T02:28:58.757264",
      "metadata": {
       "source": "bundled",
       "filename": "Tea_portafilter__Blue_Willow_black_phoenix_1.json"
@@ -6124,11 +7444,81 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.136925",
-     "updatedAt": "2026-11-27T01:28:17.136925",
+     "createdAt": "2026-11-30T02:28:58.751471",
+     "updatedAt": "2026-11-30T02:28:58.751471",
      "metadata": {
       "source": "bundled",
       "filename": "Tea_portafilter__Blue_Willow_Tsuyuhikari_Sencha.json"
+     }
+    },
+    {
+     "id": "profile:cd62fa222bb9f96ee318",
+     "profile": {
+      "version": "2",
+      "title": "Steam only",
+      "notes": "Fast heating of steam, not heating for espresso.   You might want to do this if you only want to steam, not brew. Perhaps you are making hot chocolate, an ice cream custard, or de-wrinkling your clothes with the steam wand.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion temp boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 3.8
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "flow": 7.5,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 7.8,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 9,
+        "weight": 0,
+        "temperature": 0,
+        "sensor": "coffee",
+        "pressure": 7.8,
+        "limiter": null
+       }
+      ],
+      "target_volume": 30,
+      "target_weight": 0,
+      "target_volume_count_start": 1,
+      "tank_temperature": 0
+     },
+     "metadataHash": "6bc803f0756c748227efd80a21266bb23cc1074d2eadcac449567f3ea5db54e4",
+     "compoundHash": "bbdc560272eb6cf7da22c4343689a82437c1c277800775174791f4b684f71b7d",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.744162",
+     "updatedAt": "2026-11-30T02:28:58.744162",
+     "metadata": {
+      "source": "bundled",
+      "filename": "Steam_only.json"
      }
     },
     {
@@ -6194,8 +7584,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.130757",
-     "updatedAt": "2026-11-27T01:28:17.130757",
+     "createdAt": "2026-11-30T02:28:58.737456",
+     "updatedAt": "2026-11-30T02:28:58.737456",
      "metadata": {
       "source": "bundled",
       "filename": "Preinfuse_then_45ml_of_water.json"
@@ -6312,11 +7702,94 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.125087",
-     "updatedAt": "2026-11-27T01:28:17.125087",
+     "createdAt": "2026-11-30T02:28:58.730165",
+     "updatedAt": "2026-11-30T02:28:58.730165",
      "metadata": {
       "source": "bundled",
       "filename": "Pour_over.json"
+     }
+    },
+    {
+     "id": "profile:d555bef4d3eabbdef1c5",
+     "profile": {
+      "version": "2",
+      "title": "Low pressure lever machine at 6 bar",
+      "notes": "Lever espresso machines are why we refer to pulling an espresso.  You pull a spring-loaded lever by hand to create pressure on the coffee puck.  This 6 bar espresso is a classic Italian technique, and will result in a very sweet and gentle espresso.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 20,
+        "weight": 0,
+        "temperature": 94,
+        "sensor": "coffee",
+        "flow": 4.5,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 94,
+        "sensor": "coffee",
+        "pressure": 6,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 5,
+        "weight": 0,
+        "temperature": 94,
+        "sensor": "coffee",
+        "pressure": 6,
+        "limiter": null
+       },
+       {
+        "name": "decline",
+        "pump": "pressure",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 0,
+        "seconds": 27,
+        "weight": 0,
+        "temperature": 94,
+        "sensor": "coffee",
+        "pressure": 0,
+        "limiter": null
+       }
+      ],
+      "target_volume": 36,
+      "target_weight": 36,
+      "target_volume_count_start": 1,
+      "tank_temperature": 0
+     },
+     "metadataHash": "3a460b0b901796be65b4c1006a21b1c6d1ba7aef67fa99a82100991dbc496432",
+     "compoundHash": "677f28a72c0383058b90e3612b5cc6e3a5ace9422a4a4b887772acfd833305fb",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.724253",
+     "updatedAt": "2026-11-30T02:28:58.724253",
+     "metadata": {
+      "source": "bundled",
+      "filename": "Low_pressure_lever_machine_at_6_bar.json"
      }
     },
     {
@@ -6445,11 +7918,191 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.118934",
-     "updatedAt": "2026-11-27T01:28:17.118934",
+     "createdAt": "2026-11-30T02:28:58.717440",
+     "updatedAt": "2026-11-30T02:28:58.717440",
      "metadata": {
       "source": "bundled",
       "filename": "Londonium.json"
+     }
+    },
+    {
+     "id": "profile:06788710759408842c45",
+     "profile": {
+      "version": "2",
+      "title": "Italian Australian espresso",
+      "notes": "Italians in Australia have a style all their own. They still use dark roasted coffee beans and extract at 9 bar, but they lower the brew temperature so as to not overextract the coffee.  Aim for a brew ratio of 2.5x, which is to say an in-cup weight that is 2.5x the weight of the coffee ground dose.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion temp boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 88,
+        "sensor": "coffee",
+        "flow": 4.5,
+        "limiter": null
+       },
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 6,
+        "weight": 0,
+        "temperature": 88,
+        "sensor": "coffee",
+        "flow": 4.5,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 88,
+        "sensor": "coffee",
+        "pressure": 8.7,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 32,
+        "weight": 0,
+        "temperature": 88,
+        "sensor": "coffee",
+        "pressure": 8.7,
+        "limiter": null
+       }
+      ],
+      "target_volume": 36,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "ef7387d03651b210ceb5e9b87a11ca0d128b0cd8b81a86b8b401bf5f6861a2a5",
+     "compoundHash": "6ede349015bbffeffe4ae036e75f098d7ab790f6217059e9d1f6b18998cb1a63",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.711048",
+     "updatedAt": "2026-11-30T02:28:58.711048",
+     "metadata": {
+      "source": "bundled",
+      "filename": "Italian_Australian_espresso.json"
+     }
+    },
+    {
+     "id": "profile:474283e3a1fe28dc288c",
+     "profile": {
+      "version": "2",
+      "title": "Innovative long preinfusion",
+      "notes": "Another approach created by a famously innovative Seattle-based espresso machine manufacturer, this technique requires you to grind your coffee very finely.  Try this with very lightly roasted coffee beans.  The resulting flavor is more like a pour-over than espresso.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 2
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 98,
+        "sensor": "coffee",
+        "flow": 1.5,
+        "limiter": null
+       },
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 2
+        },
+        "volume": 0,
+        "seconds": 35,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 1.5,
+        "limiter": null
+       },
+       {
+        "name": "hold",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 25,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 2.5,
+        "limiter": {
+         "value": 9.5,
+         "range": 0.9
+        }
+       },
+       {
+        "name": "decline",
+        "pump": "flow",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 0,
+        "seconds": 0,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 1.8,
+        "limiter": {
+         "value": 9.5,
+         "range": 0.9
+        }
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "1d37dd97bd8e30d05e442f20c9904fd4694ff1401fb46e8da7e1b81661d869dd",
+     "compoundHash": "c658c263e9cf413b50fe291f6c01125a2c2883f8c136429eb2bfea4bf1b3a1f7",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.703301",
+     "updatedAt": "2026-11-30T02:28:58.703301",
+     "metadata": {
+      "source": "bundled",
+      "filename": "Innovative_long_preinfusion.json"
      }
     },
     {
@@ -6584,11 +8237,355 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.113908",
-     "updatedAt": "2026-11-27T01:28:17.113908",
+     "createdAt": "2026-11-30T02:28:58.697237",
+     "updatedAt": "2026-11-30T02:28:58.697237",
      "metadata": {
       "source": "bundled",
       "filename": "I_got_your_back.json"
+     }
+    },
+    {
+     "id": "profile:5dcb9d71df6f51e695b8",
+     "profile": {
+      "version": "2",
+      "title": "Hybrid pour over espresso",
+      "notes": "Another approach created by a famously innovative Seattle-based espresso machine manufacturer, this technique requires you to grind your coffee very finely.  Try this with very lightly roasted coffee beans.  The resulting flavor is a blend of pour-over and espresso techniques.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 1.5
+        },
+        "volume": 0,
+        "seconds": 25,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 2,
+        "limiter": null
+       },
+       {
+        "name": "hold",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 20,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 2.2,
+        "limiter": null
+       },
+       {
+        "name": "decline",
+        "pump": "flow",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 0,
+        "seconds": 0,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 1.8,
+        "limiter": null
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 36,
+      "target_volume_count_start": 1,
+      "tank_temperature": 0
+     },
+     "metadataHash": "cf26b7fba509805d866b180ad3bc993d8ee09103341f6803657e078597595ff9",
+     "compoundHash": "55faf60b4d185758d714282a0614204982453077ada0b9eb0da1fbb9cd333e3a",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.692191",
+     "updatedAt": "2026-11-30T02:28:58.692191",
+     "metadata": {
+      "source": "bundled",
+      "filename": "Hybrid_pour_over_espresso.json"
+     }
+    },
+    {
+     "id": "profile:a258c0df3be3b337299f",
+     "profile": {
+      "version": "2",
+      "title": "Gentler but still traditional 8.4 bar",
+      "notes": "Professional baristas worldwide have found that slightly lowering the pressure from 9 bar down to 8.4 produces great espresso more often.  The gentler pressure still produces traditional flavors but requires less perfect preparation skills from the barista.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion temp boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 89.5,
+        "sensor": "coffee",
+        "flow": 4,
+        "limiter": null
+       },
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 8,
+        "weight": 0,
+        "temperature": 89.5,
+        "sensor": "coffee",
+        "flow": 4,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 89.5,
+        "sensor": "coffee",
+        "pressure": 8.4,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 28,
+        "weight": 0,
+        "temperature": 89.5,
+        "sensor": "coffee",
+        "pressure": 8.4,
+        "limiter": null
+       },
+       {
+        "name": "decline",
+        "pump": "pressure",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 89.5,
+        "sensor": "coffee",
+        "pressure": 6,
+        "limiter": null
+       }
+      ],
+      "target_volume": 37,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "06cff18f289b192dc7a416304400abe88114db9df0e0c9015f56622f3fee2640",
+     "compoundHash": "befddabffab05772e82556263c21002183ee2a69fedebc6240975f7425e9f01f",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.686834",
+     "updatedAt": "2026-11-30T02:28:58.686834",
+     "metadata": {
+      "source": "bundled",
+      "filename": "Gentler_but_still_traditional_8.4_bar.json"
+     }
+    },
+    {
+     "id": "profile:676679ab3b3a0aff25c6",
+     "profile": {
+      "version": "2",
+      "title": "Gentle preinfusion flow profile",
+      "notes": "Created by a famously innovative Seattle-based espresso machine manufacturer, this technique works well with aromatic, lightly roasted coffee beans.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 3.5,
+        "limiter": null
+       },
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 28,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 3.5,
+        "limiter": null
+       },
+       {
+        "name": "hold",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 21,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 2.2,
+        "limiter": null
+       },
+       {
+        "name": "decline",
+        "pump": "flow",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 0,
+        "seconds": 0,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 1.8,
+        "limiter": null
+       }
+      ],
+      "target_volume": 37,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "b8e7762cc5b39a4127fe17ef9da8e69ca52cf76bd36969a5ba30c36f496ed4fe",
+     "compoundHash": "b96b0d42c50df2bb54e2ab79cc08bcac475f4313bd180175ef292e0e8bc0c8f5",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.679271",
+     "updatedAt": "2026-11-30T02:28:58.679271",
+     "metadata": {
+      "source": "bundled",
+      "filename": "Gentle_preinfusion_flow_profile.json"
+     }
+    },
+    {
+     "id": "profile:0ef8e395628904bd569a",
+     "profile": {
+      "version": "2",
+      "title": "Gentle flat 2.5 ml per second",
+      "notes": "Created by French barista Adrien Sénac of Cafeism, this innovative technique allowed Adrien to produce excellent shots from very aromatic, lightly roasted beans that he had never before managed to successfully pull.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 2.5,
+        "limiter": null
+       },
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 8,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 2.5,
+        "limiter": null
+       },
+       {
+        "name": "hold",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 45,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 2.5,
+        "limiter": null
+       },
+       {
+        "name": "decline",
+        "pump": "flow",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 0,
+        "seconds": 0,
+        "weight": 0,
+        "temperature": 92,
+        "sensor": "coffee",
+        "flow": 1,
+        "limiter": null
+       }
+      ],
+      "target_volume": 0,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "dfb0c4338e6a9f8a29bcedcc4ddc19a2b76be43f9f262ffc4597e58a8e86e74b",
+     "compoundHash": "01d9e57ffeb8b41b0214f4dcdf14785f85887e18f8ca30d5659a7465bdd2c3a8",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.672202",
+     "updatedAt": "2026-11-30T02:28:58.672202",
+     "metadata": {
+      "source": "bundled",
+      "filename": "Gentle_flat_2.5_ml_per_second.json"
      }
     },
     {
@@ -6690,8 +8687,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.108717",
-     "updatedAt": "2026-11-27T01:28:17.108717",
+     "createdAt": "2026-11-30T02:28:58.666960",
+     "updatedAt": "2026-11-30T02:28:58.666960",
      "metadata": {
       "source": "bundled",
       "filename": "Gentle_and_sweet1.json"
@@ -6783,8 +8780,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.102934",
-     "updatedAt": "2026-11-27T01:28:17.102934",
+     "createdAt": "2026-11-30T02:28:58.661717",
+     "updatedAt": "2026-11-30T02:28:58.661717",
      "metadata": {
       "source": "bundled",
       "filename": "Flow_profile_for_straight_espresso.json"
@@ -6876,8 +8873,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.097479",
-     "updatedAt": "2026-11-27T01:28:17.097479",
+     "createdAt": "2026-11-30T02:28:58.655131",
+     "updatedAt": "2026-11-30T02:28:58.655131",
      "metadata": {
       "source": "bundled",
       "filename": "Flow_profile_for_milky_drinks.json"
@@ -7003,8 +9000,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.091930",
-     "updatedAt": "2026-11-27T01:28:17.091930",
+     "createdAt": "2026-11-30T02:28:58.648149",
+     "updatedAt": "2026-11-30T02:28:58.648149",
      "metadata": {
       "source": "bundled",
       "filename": "Filter_21.json"
@@ -7094,8 +9091,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.085737",
-     "updatedAt": "2026-11-27T01:28:17.085737",
+     "createdAt": "2026-11-30T02:28:58.641469",
+     "updatedAt": "2026-11-30T02:28:58.641469",
      "metadata": {
       "source": "bundled",
       "filename": "Filter_20.json"
@@ -7197,8 +9194,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.080345",
-     "updatedAt": "2026-11-27T01:28:17.080345",
+     "createdAt": "2026-11-30T02:28:58.636124",
+     "updatedAt": "2026-11-30T02:28:58.636124",
      "metadata": {
       "source": "bundled",
       "filename": "Extractamundo_Dos.json"
@@ -7297,8 +9294,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.074076",
-     "updatedAt": "2026-11-27T01:28:17.074076",
+     "createdAt": "2026-11-30T02:28:58.628403",
+     "updatedAt": "2026-11-30T02:28:58.628403",
      "metadata": {
       "source": "bundled",
       "filename": "EspressoForge_Light.json"
@@ -7380,8 +9377,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.068736",
-     "updatedAt": "2026-11-27T01:28:17.068736",
+     "createdAt": "2026-11-30T02:28:58.622310",
+     "updatedAt": "2026-11-30T02:28:58.622310",
      "metadata": {
       "source": "bundled",
       "filename": "EspressoForge_Dark.json"
@@ -7493,8 +9490,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.061824",
-     "updatedAt": "2026-11-27T01:28:17.061824",
+     "createdAt": "2026-11-30T02:28:58.615414",
+     "updatedAt": "2026-11-30T02:28:58.615414",
      "metadata": {
       "source": "bundled",
       "filename": "Default1.json"
@@ -7572,8 +9569,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.056748",
-     "updatedAt": "2026-11-27T01:28:17.056748",
+     "createdAt": "2026-11-30T02:28:58.609014",
+     "updatedAt": "2026-11-30T02:28:58.609014",
      "metadata": {
       "source": "bundled",
       "filename": "Damians_Q.json"
@@ -7722,8 +9719,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.050345",
-     "updatedAt": "2026-11-27T01:28:17.050345",
+     "createdAt": "2026-11-30T02:28:58.601932",
+     "updatedAt": "2026-11-30T02:28:58.601932",
      "metadata": {
       "source": "bundled",
       "filename": "Damian_s_LRv3.json"
@@ -7855,8 +9852,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.045312",
-     "updatedAt": "2026-11-27T01:28:17.045312",
+     "createdAt": "2026-11-30T02:28:58.595087",
+     "updatedAt": "2026-11-30T02:28:58.595087",
      "metadata": {
       "source": "bundled",
       "filename": "Damian_s_LRv2.json"
@@ -7979,8 +9976,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.039909",
-     "updatedAt": "2026-11-27T01:28:17.039909",
+     "createdAt": "2026-11-30T02:28:58.587454",
+     "updatedAt": "2026-11-30T02:28:58.587454",
      "metadata": {
       "source": "bundled",
       "filename": "Damian_s_LM_Leva.json"
@@ -8058,8 +10055,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.033310",
-     "updatedAt": "2026-11-27T01:28:17.033310",
+     "createdAt": "2026-11-30T02:28:58.582078",
+     "updatedAt": "2026-11-30T02:28:58.582078",
      "metadata": {
       "source": "bundled",
       "filename": "D-Flow____default.json"
@@ -8229,8 +10226,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.027974",
-     "updatedAt": "2026-11-27T01:28:17.027974",
+     "createdAt": "2026-11-30T02:28:58.576438",
+     "updatedAt": "2026-11-30T02:28:58.576438",
      "metadata": {
       "source": "bundled",
       "filename": "Cleaning__Forward_Flush_x5_2.json"
@@ -8319,8 +10316,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.022400",
-     "updatedAt": "2026-11-27T01:28:17.022400",
+     "createdAt": "2026-11-30T02:28:58.571100",
+     "updatedAt": "2026-11-30T02:28:58.571100",
      "metadata": {
       "source": "bundled",
       "filename": "Classic_Italian_espresso.json"
@@ -8434,8 +10431,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.016619",
-     "updatedAt": "2026-11-27T01:28:17.016619",
+     "createdAt": "2026-11-30T02:28:58.561147",
+     "updatedAt": "2026-11-30T02:28:58.561147",
      "metadata": {
       "source": "bundled",
       "filename": "Blooming_espresso.json"
@@ -8556,11 +10553,117 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.010410",
-     "updatedAt": "2026-11-27T01:28:17.010410",
+     "createdAt": "2026-11-30T02:28:58.555927",
+     "updatedAt": "2026-11-30T02:28:58.555927",
      "metadata": {
       "source": "bundled",
       "filename": "Blooming_allonge.json"
+     }
+    },
+    {
+     "id": "profile:f1b836e535b0b57f44a2",
+     "profile": {
+      "version": "2",
+      "title": "Best overall pressure profile",
+      "notes": "We recommend this pressure profile as the most likely to produce a good espresso in the most varied number of cases.  The decreasing pressure will help reduce acidity.",
+      "author": "Decent",
+      "beverage_type": "espresso",
+      "steps": [
+       {
+        "name": "preinfusion temp boost",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 2,
+        "weight": 0,
+        "temperature": 88,
+        "sensor": "coffee",
+        "flow": 8,
+        "limiter": null
+       },
+       {
+        "name": "preinfusion",
+        "pump": "flow",
+        "transition": "fast",
+        "exit": {
+         "type": "pressure",
+         "condition": "over",
+         "value": 4
+        },
+        "volume": 0,
+        "seconds": 18,
+        "weight": 0,
+        "temperature": 88,
+        "sensor": "coffee",
+        "flow": 8,
+        "limiter": null
+       },
+       {
+        "name": "forced rise without limit",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 3,
+        "weight": 0,
+        "temperature": 88,
+        "sensor": "coffee",
+        "pressure": 8.4,
+        "limiter": null
+       },
+       {
+        "name": "rise and hold",
+        "pump": "pressure",
+        "transition": "fast",
+        "exit": null,
+        "volume": 0,
+        "seconds": 7,
+        "weight": 0,
+        "temperature": 88,
+        "sensor": "coffee",
+        "pressure": 8.4,
+        "limiter": {
+         "value": 3.5,
+         "range": 1
+        }
+       },
+       {
+        "name": "decline",
+        "pump": "pressure",
+        "transition": "smooth",
+        "exit": null,
+        "volume": 0,
+        "seconds": 30,
+        "weight": 0,
+        "temperature": 88,
+        "sensor": "coffee",
+        "pressure": 6,
+        "limiter": {
+         "value": 3.5,
+         "range": 1
+        }
+       }
+      ],
+      "target_volume": 36,
+      "target_weight": 36,
+      "target_volume_count_start": 2,
+      "tank_temperature": 0
+     },
+     "metadataHash": "35282ad36baa117d4a69abc143035bfcf01bb7b2c9ba05ec2d30f7575ee3f5cd",
+     "compoundHash": "38b66cd00b0024cd62855b2a033b0a498eed111bc8e7d07cbc51c1f8fac97af5",
+     "parentId": null,
+     "visibility": "visible",
+     "isDefault": true,
+     "createdAt": "2026-11-30T02:28:58.550888",
+     "updatedAt": "2026-11-30T02:28:58.550888",
+     "metadata": {
+      "source": "bundled",
+      "filename": "Best_overall_pressure_profile.json"
      }
     },
     {
@@ -8747,8 +10850,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:17.004241",
-     "updatedAt": "2026-11-27T01:28:17.004241",
+     "createdAt": "2026-11-30T02:28:58.543616",
+     "updatedAt": "2026-11-30T02:28:58.543616",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-very-dark.json"
@@ -8938,8 +11041,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:16.998351",
-     "updatedAt": "2026-11-27T01:28:16.998351",
+     "createdAt": "2026-11-30T02:28:58.538296",
+     "updatedAt": "2026-11-30T02:28:58.538296",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-medium.json"
@@ -9133,8 +11236,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:16.992915",
-     "updatedAt": "2026-11-27T01:28:16.992915",
+     "createdAt": "2026-11-30T02:28:58.532431",
+     "updatedAt": "2026-11-30T02:28:58.532431",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-like-dflow.json"
@@ -9324,8 +11427,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:16.987958",
-     "updatedAt": "2026-11-27T01:28:16.987958",
+     "createdAt": "2026-11-30T02:28:58.526394",
+     "updatedAt": "2026-11-30T02:28:58.526394",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-light.json"
@@ -9515,8 +11618,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:16.983087",
-     "updatedAt": "2026-11-27T01:28:16.983087",
+     "createdAt": "2026-11-30T02:28:58.521101",
+     "updatedAt": "2026-11-30T02:28:58.521101",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-dark.json"
@@ -9610,8 +11713,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:16.977756",
-     "updatedAt": "2026-11-27T01:28:16.977756",
+     "createdAt": "2026-11-30T02:28:58.515438",
+     "updatedAt": "2026-11-30T02:28:58.515438",
      "metadata": {
       "source": "bundled",
       "filename": "80s_Espresso.json"
@@ -9716,8 +11819,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-27T01:28:16.971740",
-     "updatedAt": "2026-11-27T01:28:16.971740",
+     "createdAt": "2026-11-30T02:28:58.509377",
+     "updatedAt": "2026-11-30T02:28:58.509377",
      "metadata": {
       "source": "bundled",
       "filename": "7g_basket.json"
@@ -9772,37 +11875,8 @@
      "path": "/root/.local/share/decaid/web-ui/insight",
      "description": "Faithful web port of the classic de1app Insight skin for Decent.app",
      "version": "0.2.7",
-     "isBundled": true,
-     "reaMetadata": {
-      "skinId": "insight",
-      "sourceUrl": "github_release:decentespresso/insight-js@v0.2.7",
-      "lastModified": "2026-09-05T15:38:01Z",
-      "etag": null,
-      "commitHash": "v0.2.7",
-      "releaseAssetName": null,
-      "includePrerelease": false,
-      "installedAt": "2026-11-27T01:28:42.333250",
-      "lastChecked": "2026-11-27T01:28:42.333250"
-     }
-    },
-    {
-     "id": "NSX-skin",
-     "name": "NSX",
-     "path": "/root/.local/share/decaid/web-ui/NSX-skin",
-     "description": "Skin for Decent.app",
-     "version": "v0.4.4",
-     "isBundled": true,
-     "reaMetadata": {
-      "skinId": "NSX-skin",
-      "sourceUrl": "github_release:NilsBruch/NSX@v0.4.4",
-      "lastModified": "2026-11-05T21:51:37Z",
-      "etag": null,
-      "commitHash": "v0.4.4",
-      "releaseAssetName": null,
-      "includePrerelease": false,
-      "installedAt": "2026-11-27T01:28:28.486485",
-      "lastChecked": "2026-11-27T01:28:28.486485"
-     }
+     "isBundled": false,
+     "reaMetadata": null
     },
     {
      "id": "overdose",
@@ -9810,25 +11884,15 @@
      "path": "/root/.local/share/decaid/web-ui/overdose",
      "description": "Recipe-driven espresso UI for Decent Espresso machines.",
      "version": "0.0.13",
-     "isBundled": true,
-     "reaMetadata": {
-      "skinId": "overdose",
-      "sourceUrl": "github_release:rotium/OverDose@v0.0.13",
-      "lastModified": "2026-08-29T21:18:47Z",
-      "etag": null,
-      "commitHash": "v0.0.13",
-      "releaseAssetName": null,
-      "includePrerelease": false,
-      "installedAt": "2026-11-27T01:28:25.050864",
-      "lastChecked": "2026-11-27T01:28:25.050864"
-     }
+     "isBundled": false,
+     "reaMetadata": null
     },
     {
      "id": "Nova-skin",
      "name": "Nova",
      "path": "/root/.local/share/decaid/web-ui/Nova-skin",
      "description": "Skin for Decent.app",
-     "version": "0.1",
+     "version": "0.1.3",
      "isBundled": false,
      "reaMetadata": null
     },
@@ -9837,19 +11901,9 @@
      "name": "Beanie",
      "path": "/root/.local/share/decaid/web-ui/beanie",
      "description": "Bean-first dial-in workflow for Decent.app.",
-     "version": "0.3.13",
-     "isBundled": true,
-     "reaMetadata": {
-      "skinId": "beanie",
-      "sourceUrl": "github_release:giladger/Beanie@v0.3.13",
-      "lastModified": "2026-11-24T07:41:19Z",
-      "etag": null,
-      "commitHash": "v0.3.13",
-      "releaseAssetName": null,
-      "includePrerelease": false,
-      "installedAt": "2026-11-27T01:28:26.059718",
-      "lastChecked": "2026-11-27T01:28:26.059718"
-     }
+     "version": "0.3.12",
+     "isBundled": false,
+     "reaMetadata": null
     },
     {
      "id": "passione",
@@ -9857,56 +11911,26 @@
      "path": "/root/.local/share/decaid/web-ui/passione",
      "description": "A work of passion — a modern web interface for the DE1 espresso machine via Streamline-Bridge",
      "version": "0.9.6",
-     "isBundled": true,
-     "reaMetadata": {
-      "skinId": "passione",
-      "sourceUrl": "github_release:tadelv/passione@v0.9.6",
-      "lastModified": "2026-09-11T10:47:47Z",
-      "etag": null,
-      "commitHash": "v0.9.6",
-      "releaseAssetName": null,
-      "includePrerelease": false,
-      "installedAt": "2026-11-27T01:28:24.005822",
-      "lastChecked": "2026-11-27T01:28:24.005822"
-     }
+     "isBundled": false,
+     "reaMetadata": null
     },
     {
      "id": "workflow-skin",
      "name": "WorkFlow",
      "path": "/root/.local/share/decaid/web-ui/workflow-skin",
      "description": "Profile presets, bag history, recommendations, post-shot review, TDS/EY, and Visualizer workflow for ReaPrime.",
-     "version": "0.5.5",
-     "isBundled": true,
-     "reaMetadata": {
-      "skinId": "workflow-skin",
-      "sourceUrl": "github_release:Sabotage1/WorkFlow-Skin@v0.5.5",
-      "lastModified": "2026-11-26T07:53:43Z",
-      "etag": null,
-      "commitHash": "v0.5.5",
-      "releaseAssetName": null,
-      "includePrerelease": false,
-      "installedAt": "2026-11-27T01:28:29.557973",
-      "lastChecked": "2026-11-27T01:28:29.557973"
-     }
+     "version": "0.4.9",
+     "isBundled": false,
+     "reaMetadata": null
     },
     {
      "id": "streamline.js",
      "name": "Streamline.js",
      "path": "/root/.local/share/decaid/web-ui/streamline.js",
      "description": "Modern, feature-complete WebUI skin for Streamline-Bridge",
-     "version": "0.2.34",
-     "isBundled": true,
-     "reaMetadata": {
-      "skinId": "streamline.js",
-      "sourceUrl": "github_release:allofmeng/streamline_project@v0.2.34",
-      "lastModified": "2026-11-26T08:50:49Z",
-      "etag": null,
-      "commitHash": "v0.2.34",
-      "releaseAssetName": null,
-      "includePrerelease": false,
-      "installedAt": "2026-11-27T01:28:22.884598",
-      "lastChecked": "2026-11-27T01:28:22.884598"
-     }
+     "version": "0.2.31",
+     "isBundled": false,
+     "reaMetadata": null
     }
    ],
    "requestBody": null
@@ -9936,7 +11960,7 @@
   "/ws/v1/devices": {
    "frames": [
     {
-     "timestamp": "2026-11-27T01:28:19.861628Z",
+     "timestamp": "2026-11-30T02:29:01.435205Z",
      "devices": [
       {
        "name": "Mock Scale",
@@ -10025,7 +12049,7 @@
      "message": "Target temperature reached",
      "currentTemp": 90,
      "targetTemp": 90,
-     "timestamp": 1795743102461
+     "timestamp": 1796005946597
     }
    ]
   }

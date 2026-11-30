@@ -382,10 +382,10 @@ test.describe('a finished batch', { tag: '@finished' }, () => {
     }
 });
 
-// From Decent Sync's next release (loganfuller/decent-sync#717), the plugin
+// From Decent Sync v1.15.0 (loganfuller/decent-sync#717), the plugin
 // pushes `{ what: 'batch', batch }` on its `changes` socket each time it
-// archives a batch's record on the tablet or brings it back. The pinned
-// plugin (1.11.1) sends no such push, so the model makes none: the test
+// archives a batch's record on the tablet or brings it back. No scenario
+// records it from the pinned plugin yet, so the model makes none: the test
 // changes the batch in the fake, as the plugin would, and sends the push
 // itself with `fake.decentSync.push(frame)`.
 test.describe('a batch Decent Sync\'s plugin archived or brought back', { tag: '@finished' }, () => {

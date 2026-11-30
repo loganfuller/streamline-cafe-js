@@ -20,9 +20,10 @@
 // `sharing`, `saveSoon`), plugin/src/loaded-recipe-rules.ts (`loadable`),
 // plugin/src/dye2.ts (`recordIntoRecipe`) and protocol/src/index.ts
 // (`dye2GlobalIdOf`, `dye2Fingerprint`) for the save into the Loaded Recipe.
-// Recorded: recordings/decent-sync.json (the state a served Machine starts
-// from) and recordings/decent-sync-*.json; the save, in
-// recordings/decent-sync-saves.json.
+// Recorded against the pins (fake-decaid/pins.json, Decent Sync v1.16.0):
+// recordings/decent-sync.json (the state a served Machine starts from, its
+// status naming `scan` and `questions`) and recordings/decent-sync-*.json;
+// the save, in recordings/decent-sync-saves.json.
 //
 // - **status:** 200 `{ connected, served: true, machine, location }` when
 //   served; any other state answers its refusal's HTTP status with `code` and
@@ -55,8 +56,8 @@
 //   naming each field wrong, and any other method 405. `loadedAt` is an ISO
 //   8601 instant at most a minute ahead of the fake's clock. Read from
 //   loganfuller/decent-sync main at bdf23d36 (plugin/src/skin-page.ts, #661),
-//   in no release yet, so no recording backs it: the pinned v1.11.1 answers
-//   404 `{ error: 'Not found' }`, as a test makes it with `fake.refuse`. The
+//   recorded by no scenario; a plugin from before it answers 404 `{ error:
+//   'Not found' }`, as a test makes it with `fake.refuse`. The
 //   plugin keeps a report only from a `Host` of localhost, 127.0.0.1 or
 //   [::1]; the model keeps every one, as the page tests' page is at
 //   127.0.0.1.
@@ -65,12 +66,12 @@
 //   find the Bean Batch and bring it to the Machine's Location. Read from
 //   loganfuller/decent-sync main at 55856c22 (plugin/src/skin-api.ts
 //   `answerScan` and `readScan`, server/src/library/batch-scans.service.ts,
-//   scanned-text.ts, #708), in no release yet, so no recording backs it. The
-//   pinned v1.11.1 has no such endpoint and says nothing of `scan` in its
-//   status, and so does the model until a test calls `canScan(batches)`, which
-//   makes it the later plugin, with those batches the server's. From then the
-//   status carries `scan`: true while the plugin is connected to a server
-//   that can be asked to, in every state, served or not. The request is
+//   scanned-text.ts, #708), recorded by no scenario but the status. The
+//   pinned plugin has it, its status carrying `scan`, and so does the model,
+//   with no batches of the server's until a test calls `canScan(batches)`; a
+//   plugin from before it (a recording whose status names no `scan`) has no
+//   such endpoint. The status carries `scan`: true while the plugin is
+//   connected to a server that can be asked to, in every state, served or not. The request is
 //   `invalidRequest` (400) for a body with neither or both, text over 2,048
 //   characters or with a NUL or an unpaired surrogate, or a `match` that is no
 //   id; `unreachable` while not connected and `serverTooOld` while the server
@@ -96,13 +97,16 @@
 //   skin-requests.service.ts `ask` and `ownsQuestions`, server/src/questions/
 //   questions.service.ts `store`, protocol/src/index.ts `QuestionPiece` and
 //   `SkinConversation`, and the site's page for a Skin's author, #771 and
-//   #772), in no release yet, so no recording backs it. The pinned v1.11.1
-//   has none of the three endpoints, no `answers` socket, and says nothing of
-//   `questions` in its status, and so does the model until a test calls
-//   `canAsk()`, which makes it the later plugin, the one that scans too. From
-//   then the status carries `questions`: true while the plugin is connected
-//   to a server of that release, the Machine is served, and Questions are
-//   offered to it (the server has its key and the Location answers them).
+//   #772), recorded by no scenario but the status. The pinned plugin has
+//   them, its status carrying `questions`, false as the stack's Location
+//   answers none, and so does the model until a test calls `canAsk()`, which
+//   offers them; a plugin from before them (a recording whose status names no
+//   `questions`) has none of the three endpoints and no `answers` socket. The
+//   status carries `questions`: true while the plugin is connected to a server
+//   of that release, the Machine is served, and Questions are offered to it
+//   (the server has its key and the Location answers them). The real journey
+//   `@real-sync-ask` asks the pinned plugin and server, its answers scripted
+//   on Decent Sync's fake model provider.
 //   - **ask:** a POST `{ question, language, barista?, shot?, conversation? }`.
 //     `invalidRequest` (400) for a body that is not one, a `language` that is
 //     no tag, a `shot` that is no record id or a `conversation` that is no id;
@@ -155,7 +159,8 @@
 // (`stopServer`, `startServer`), sharing off and on (`setSharing`), any other
 // state (`setState`), the plugin never connected yet (`firstStart`), the plugin
 // and server of the release that match scanned text (`canScan`) and of the one
-// that answers Questions (`canAsk`), an answer written piece by piece
+// that answers Questions (`canAsk`), or of one from before both
+// (`olderPlugin`), an answer written piece by piece
 // (`answerStep`, `answerText`, `answerEnd`), a Conversation the server holds
 // from before the page loaded (`heldConversation`), a Reference
 // Shot chosen or cleared on the server, a Recipe renamed there, a Shot rated
@@ -444,23 +449,25 @@ export function createDecentSync({ recording, decaid, announce, announceAnswer =
     };
     decided();
     /**
-     * The release that matches scanned text, once a test says so (`canScan`):
-     * whether its server can be asked to, and the server's batches, each
-     * `{ id, batchCode, roastDate, roaster, name, at, weight, archived,
-     * beanArchived, beanId, batchId }`, where `at` is `here`, `one` (one other
-     * Location), `several` or `none`, and `beanId` and `batchId` are the
-     * tablet's own ids for its records.
+     * The release that matches scanned text, where the recorded status says
+     * `scan` or a test says so (`canScan`): whether its server can be asked
+     * to, and the server's batches, each `{ id, batchCode, roastDate, roaster,
+     * name, at, weight, archived, beanArchived, beanId, batchId }`, where `at`
+     * is `here`, `one` (one other Location), `several` or `none`, and `beanId`
+     * and `batchId` are the tablet's own ids for its records.
      */
-    let scans = null;
+    const recordedStatus = recording.status || {};
+    let scans = 'scan' in recordedStatus ? { server: true, batches: [] } : null;
     /**
      * The plugin and server of the release that answers Questions (#771 and
      * #772), set by `canAsk`: whether the `server` is of that release, whether
      * Questions are `offered` to the Machine, how many it may ask an hour
      * (`perHour`), whether an answer's pieces are `lost` on their way to the
      * tablet, and the server's `questions`, oldest first. Null for a plugin
-     * from before Questions.
+     * from before Questions. Where the recorded status says `questions`, the
+     * plugin is of that release, offered Questions as it says.
      */
-    let asks = null;
+    let asks = 'questions' in recordedStatus ? { server: true, offered: recordedStatus.questions === true, perHour: DEFAULT_QUESTIONS_PER_HOUR, lost: false, questions: [] } : null;
     const servedNow = () => state === 'served' && sharing;
     const connected = () => state !== 'unreachable';
     const notServed = () => (state === 'served' ? (sharing ? null : 'captureOnly') : state);
@@ -935,6 +942,15 @@ export function createDecentSync({ recording, decaid, announce, announceAnswer =
                 copies.clear();
             },
             /**
+             * The plugin of a release from before the scan and Questions:
+             * its status names neither, and it has neither's endpoints nor
+             * the `answers` socket.
+             */
+            olderPlugin() {
+                scans = null;
+                asks = null;
+            },
+            /**
              * The plugin, and its server, of the release that matches scanned
              * text (#708, after v1.14.0), with these the server's batches (see
              * `scans`). `server: false` is that plugin connected to a server
@@ -950,7 +966,7 @@ export function createDecentSync({ recording, decaid, announce, announceAnswer =
             },
             /**
              * The plugin, and its server, of the release that answers
-             * Questions (#771 and #772, after v1.15.2), which is one that
+             * Questions (#771 and #772, v1.16.0), which is one that
              * matches scanned text too. `server: false` is that plugin
              * connected to a server from before Questions, as during an
              * upgrade; `offered: false` a Location that answers none, or a

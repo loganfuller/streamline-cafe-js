@@ -5,7 +5,7 @@
 // `changes` loads the page again, the main page from Settings too, which
 // reports again, unless a firmware flash runs or a hold on Sleep's return is
 // pending, and any other push leaves it; a plugin without the report
-// (v1.11.1, the pinned one, answers 404 "Not found"), or none, answered once
+// (one from before it, such as v1.11.1, answers 404 "Not found"), or none, answered once
 // on load and once a socket open, with no retry and nothing else on the page
 // changed.
 //
