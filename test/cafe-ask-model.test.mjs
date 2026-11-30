@@ -137,7 +137,7 @@ test('a refused follow-up keeps the Conversation, and a Question typed in its pl
 
 test('pieces that arrive before the answer to ask are kept for it, and another Question\'s are dropped', () => {
     let state = asking(initialAsk(), 'Why?');
-    state = fold(state, step(1, 'shots'), text(2, 'Both'), text(1, 'Someone else\'s', 'another-question'));
+    state = fold(state, step(1, 'shots'), text(2, 'Both'), text(3, ' someone else\'s', 'another-question'));
     assert.equal(last(state).answer, '', 'not shown until ask has named the Question');
     state = asked(state, { questionId: Q, conversationId: C });
     assert.deepEqual([last(state).answer, state.turns[0].lastPiece, state.early], ['Both', 2, []]);
