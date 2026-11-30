@@ -835,11 +835,16 @@ test.describe('Ask', { tag: '@ask' }, () => {
         }
     });
 
-    test('the dialog closes by Close and Escape, not by a tap outside it, and leaves the page behind it as it was', async ({ cafe, fake }) => {
+    test('the dialog closes by Close, Escape and a tap outside it, keeps a Question being typed, and leaves the page behind it as it was', async ({ cafe, fake }) => {
         const page = await openPage(cafe, fake);
         await openAsk(cafe);
+        await field(page).fill(FAST);
         await page.mouse.click(20, 20);
-        await expect(dialog(page), 'a tap outside leaves a Question being typed').toBeVisible();
+        await expect(closed(page), 'a tap outside closes it').toBeAttached();
+        expect(asks(cafe), 'and sends nothing').toEqual([]);
+        await openAsk(cafe);
+        await expect(field(page), 'the Question being typed is still there').toHaveValue(FAST);
+        await field(page).fill('');
         await page.keyboard.press('Escape');
         await expect(closed(page)).toBeAttached();
         await openAsk(cafe);
