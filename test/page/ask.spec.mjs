@@ -24,7 +24,7 @@ import { load, paint } from './support/page-reads.mjs';
 import { recording } from './support/adapter.mjs';
 import { RECIPES } from './support/sample-data.mjs';
 import { REREAD_MS } from '../../src/cafe/ask-model.js';
-import { ASK_NARROW_PX } from '../../src/cafe/ask-width.js';
+import { ASK_NARROW_PX, ASK_WIDE_PX, WORD_FLOOR_PX } from '../../src/cafe/ask-width.js';
 import { hold } from './support/faults.mjs';
 
 const [house, single] = RECIPES;
@@ -252,6 +252,22 @@ test.describe('Ask', { tag: '@ask' }, () => {
         for (const [word, size] of await wordSizes(page)) expect(size, `"${word}" at ${size} px`).toBeGreaterThanOrEqual(14);
         await setLanguage(page, 'en');
         await expect.poll(async () => (await widths(page))[0], 'wide again in English').toBe(wide);
+    });
+
+    test('in Italian, whose words need part of its room, the icon gives them what keeps each at 15 px, at each size', async ({ cafe, fake }) => {
+        fake.store.set(SETTINGS, 'language', 'it');
+        const page = await openPage(cafe, fake);
+        for (const size of SIZES) {
+            await resize(cafe, size);
+            await expect(button(page)).toHaveAttribute('aria-label', 'Chiedi');
+            const ask = (await widths(page))[0];
+            expect(ask, 'between its narrow and its wide width').toBeGreaterThan(ASK_NARROW_PX);
+            expect(ask).toBeLessThan(ASK_WIDE_PX);
+            for (const [word, size, fits] of await wordSizes(page)) {
+                expect(size, `"${word}" at ${size} px`).toBeGreaterThanOrEqual(WORD_FLOOR_PX);
+                expect(fits, `"${word}" fits its button`).toBe(true);
+            }
+        }
     });
 
     test('in German the three words keep 14 px or more beside the icon, at each size', async ({ cafe, fake }) => {
