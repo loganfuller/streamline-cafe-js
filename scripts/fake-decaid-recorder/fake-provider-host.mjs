@@ -1,6 +1,6 @@
 // Runs in a container of its own beside Decent Sync's server (decent-sync.mjs):
 // Decent Sync's scripted fake model provider, copied in beside this file as
-// fake-provider.mjs from the pinned commit or release, and a forward to it from
+// fake-provider.mjs from the pinned release, and a forward to it from
 // every address on port 8080. The provider listens on its container's loopback
 // only, where the server's container can't reach it. Nothing here is the
 // provider's own: how it is scripted is in its file.

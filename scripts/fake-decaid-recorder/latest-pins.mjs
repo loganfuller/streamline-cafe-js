@@ -41,9 +41,23 @@ const sync = await latest(pins.decentSync.repo);
 const image = pins.decentSync.image.replace(/:[^:/]+$/, `:${sync.version}`);
 const { fakeProvider: _pinnedProvider, ...decentSync } = pins.decentSync;
 
-/** The fake model provider's checksum at Decent Sync's newest release, or nothing where that release has none (one from before Questions). */
+const atOrAfter = (a, b) => {
+    const [x, y] = [a, b].map(version => version.split('.').map(Number));
+    const differs = x.findIndex((part, i) => part !== y[i]);
+    return differs === -1 || x[differs] > y[differs];
+};
+
+/**
+ * The fake model provider's checksum at Decent Sync's newest release, or
+ * nothing where that release has none (one from before Questions). A release
+ * at or after the pinned one, which has the file, must have it too: without
+ * it the Ask journey would skip unseen.
+ */
 async function fakeProvider(version) {
     const res = await fetch(`https://raw.githubusercontent.com/${pins.decentSync.repo}/v${version}/server/test/support/fake-provider.mjs`);
+    if (res.status === 404 && pins.decentSync.fakeProvider && atOrAfter(version, pins.decentSync.version)) {
+        throw new Error(`Decent Sync v${version} has no server/test/support/fake-provider.mjs, which v${pins.decentSync.version} has: the Ask journey would skip`);
+    }
     if (res.status === 404) return {};
     if (!res.ok) throw new Error(`Decent Sync v${version}'s fake model provider: ${res.status}`);
     return { fakeProvider: { sha256: createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex') } };

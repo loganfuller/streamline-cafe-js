@@ -532,8 +532,9 @@ test.describe('a batch\'s QR code scanned with Decent Sync', { tag: '@real-sync-
     test('a label scanned brings its batch from the one other Location with its weight, to the server and the second tablet, and writes nothing until it is used', async ({ stacks, tablet }) => {
         const sync = stacks.sync;
         const status = await maybe(() => sync.decaid('GET', PLUGIN_STATUS));
-        // The pinned plugin is from before the request: its status says nothing of `scan`, and the page shows no button.
-        test.skip(status?.scan !== true, 'this stack\'s Decent Sync plugin can\'t match scanned text (loganfuller/decent-sync#708 is in no release the pins reach)');
+        // A plugin from before v1.15.0 (loganfuller/decent-sync#708) says nothing of `scan`, and the page shows no button.
+        test.skip(!!status && !('scan' in status), 'this stack\'s Decent Sync plugin is from before matching scanned text (loganfuller/decent-sync#708, v1.15.0)');
+        expect(status?.scan, 'the plugin can match scanned text').toBe(true);
         expect(status.served, 'the Machine is served').toBe(true);
 
         // A bucket at the roastery, with the label's code, which the cafe's tablets have never held.
@@ -639,8 +640,9 @@ test.describe('a batch\'s weight entered with Decent Sync', { tag: '@real-sync-w
     test('a weight entered on the tablet is the server\'s weight entered at the Machine\'s Location, and "Finish batch" finishes the batch there', async ({ stacks, tablet }) => {
         const sync = stacks.sync;
         const status = await maybe(() => sync.decaid('GET', PLUGIN_STATUS));
-        // A Location's remaining weight, which tablets hold and report, came with the release that matches scanned text.
-        test.skip(status?.scan !== true, 'this stack\'s Decent Sync keeps no remaining weight per Location (loganfuller/decent-sync#705 is in no release the pins reach)');
+        // A Location's remaining weight, which tablets hold and report, came with the release that matches scanned text, v1.15.0.
+        test.skip(!!status && !('scan' in status), 'this stack\'s Decent Sync is from before a remaining weight per Location (loganfuller/decent-sync#705, v1.15.0)');
+        expect(status?.scan, 'the plugin is of the release that keeps a remaining weight per Location').toBe(true);
         expect(status.served, 'the Machine is served').toBe(true);
 
         // A bucket at the cafe, weighed there before, which both tablets hold.
@@ -745,9 +747,9 @@ test.describe('Ask with Decent Sync', { tag: '@real-sync-ask' }, () => {
         const sync = stacks.sync;
         test.skip(!sync.provider, 'this stack\'s Decent Sync has no fake model provider: its release is from before Questions');
         await start(sync);
-        const { locations, questionsAvailable } = await sync.server('GET', '/locations');
+        const { questionsAvailable } = await sync.server('GET', '/locations');
         expect(questionsAvailable, 'the server has a key for the model provider').toBe(true);
-        const answeredBefore = named(locations, LOCATION).answersQuestions;
+        let passed = false;
         await sync.provider.reset();
         await sync.decaid('POST', ASK_CONVERSATION, '');
         await sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: true });
@@ -792,14 +794,17 @@ test.describe('Ask with Decent Sync', { tag: '@real-sync-ask' }, () => {
             expect(followUp[0].text).toContain(FAST);
             expect(followUp[1].text).toContain(FAST_ANSWER);
             expect(followUp[2].text, 'the follow-up\'s own words were sent last').toContain(FOLLOW_UP);
+            passed = true;
         } finally {
+            // Off, as the stand-up leaves it, whatever an earlier run cut short left.
             const putBack = await Promise.allSettled([
-                sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: answeredBefore }),
+                sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: false }),
                 sync.decaid('POST', ASK_CONVERSATION, ''),
                 sync.provider.reset(),
             ]);
             const failed = putBack.find(result => result.status === 'rejected');
-            if (failed) throw failed.reason;
+            if (failed && passed) throw failed.reason;
+            if (failed) console.warn(`@real-sync-ask could not put the stack back: ${failed.reason}`);
         }
     });
 });
