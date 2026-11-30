@@ -749,6 +749,7 @@ test.describe('Ask with Decent Sync', { tag: '@real-sync-ask' }, () => {
         expect(questionsAvailable, 'the server has a key for the model provider').toBe(true);
         const answeredBefore = named(locations, LOCATION).answersQuestions;
         await sync.provider.reset();
+        await sync.decaid('POST', ASK_CONVERSATION, '');
         await sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: true });
         try {
             await expect.poll(async () => (await maybe(() => sync.decaid('GET', PLUGIN_STATUS)))?.questions ?? null, { message: 'the plugin says Questions are offered', timeout: 60_000 }).toBe(true);
@@ -784,15 +785,21 @@ test.describe('Ask with Decent Sync', { tag: '@real-sync-ask' }, () => {
             ]);
             const asked = (await sync.provider.requests()).map(request => request.body.messages);
             expect(asked, 'the provider was asked three times: the first Question, after its tool call, and the follow-up').toHaveLength(3);
+            const toolResults = asked[1].at(-1).content.filter(block => block.type === 'tool_result');
+            expect(toolResults.map(block => block.is_error ?? false), 'the find_shots read was run and answered without an error').toEqual([false]);
             const followUp = asked[2].map(message => ({ role: message.role, text: JSON.stringify(message.content) }));
             expect(followUp.map(message => message.role), 'the follow-up was sent after the first Question and its answer').toEqual(['user', 'assistant', 'user']);
             expect(followUp[0].text).toContain(FAST);
             expect(followUp[1].text).toContain(FAST_ANSWER);
             expect(followUp[2].text, 'the follow-up\'s own words were sent last').toContain(FOLLOW_UP);
         } finally {
-            await sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: answeredBefore });
-            await sync.decaid('POST', ASK_CONVERSATION, '');
-            await sync.provider.reset();
+            const putBack = await Promise.allSettled([
+                sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: answeredBefore }),
+                sync.decaid('POST', ASK_CONVERSATION, ''),
+                sync.provider.reset(),
+            ]);
+            const failed = putBack.find(result => result.status === 'rejected');
+            if (failed) throw failed.reason;
         }
     });
 });

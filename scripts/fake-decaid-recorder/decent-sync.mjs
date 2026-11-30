@@ -26,6 +26,8 @@ export const EMAIL = 'admin@sample.invalid';
 export const PASSWORD = 'sample-admin-password-1';
 // Any key: the fake provider takes every one, and the server asks it nothing without one.
 const PROVIDER_KEY = 'fake-provider-key-for-the-cafe-stack';
+// Past the server's 30 an hour for each Machine, so a kept stack can run the journeys again and again.
+const QUESTIONS_PER_HOUR = '10000';
 const PROVIDER_IMAGE = 'node:26-bookworm-slim';
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -103,7 +105,7 @@ export async function standUpSync({ first, port = 18159, secondPort = 18158, pro
         made.containers.push(docker('run', '-d', '--name', serverName, '--label', `${LABEL}=recorder`, '--network', network,
             '-e', `DATABASE_URL=postgresql://decent_sync:${dbPassword}@${dbName}:5432/decent_sync`,
             '-e', `PUBLIC_URL=${url}`, '-e', 'DRAIN_GRACE_SECONDS=0',
-            ...(provider ? ['-e', `ANTHROPIC_BASE_URL=${provider.forServer}`, '-e', `ANTHROPIC_API_KEY=${PROVIDER_KEY}`] : []),
+            ...(provider ? ['-e', `ANTHROPIC_BASE_URL=${provider.forServer}`, '-e', `ANTHROPIC_API_KEY=${PROVIDER_KEY}`, '-e', `QUESTIONS_PER_HOUR=${QUESTIONS_PER_HOUR}`] : []),
             '-p', `127.0.0.1:${port}:3000`, PINS.decentSync.image));
         const server = serverClient(url);
         if (!await until(async () => (await fetch(`${url}/api/setup`)).ok, { timeout: 120_000, every: 1000 })) {

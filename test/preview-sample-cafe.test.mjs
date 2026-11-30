@@ -187,6 +187,9 @@ test('served by Decent Sync: the Location\'s Shots name both Machines and the re
     const reference = fake.request({ method: 'GET', url: `/api/v1/plugins/decent-sync.reaplugin/reference?recipe=${guest.id}` });
     assert.equal(reference.body.reference.profileDiffers, true, 'the guest roast\'s reads "Different profile"');
     assert.equal(fake.store.get('streamlineCafe', 'references') ?? null, null, 'nothing kept on the tablet');
+    const status = fake.request({ method: 'GET', url: '/api/v1/plugins/decent-sync.reaplugin/status' }).body;
+    assert.equal('scan' in status, false, 'no scan button, as the server holds none of the sample batches');
+    assert.equal(status.questions, false, 'no Ask, as the Location answers none');
 
     const alone = createFakeDecaid({ ...tablet(), now: NOW, timeZone: 'America/Toronto' });
     assert.equal(alone.request({ method: 'GET', url: '/api/v1/plugins/decent-sync.reaplugin/status' }).status, 404);

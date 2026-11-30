@@ -25,7 +25,7 @@ export { PINS, PINS_FILE };
 /** Where the stacks' addresses, tokens and containers are written. Never printed: it holds the extensions tokens. */
 export const STATE = process.env.REAL_STACK || join(CACHE, 'journeys-stack.json');
 
-// Ports of their own, so the journeys and the recorder (18157–18159) can run at
+// Ports of their own, so the journeys and the recorder (18157–18160) can run at
 // once; REAL_STACK_PORT moves all five, for a second set kept beside the first.
 const BASE = Number(process.env.REAL_STACK_PORT || 18257);
 const PORTS = { decaid: BASE, sync: BASE + 1, server: BASE + 2, second: BASE + 3, provider: BASE + 4 };

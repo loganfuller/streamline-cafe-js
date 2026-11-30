@@ -344,6 +344,8 @@ export function sampleCafe({ sampleData, boot, simulated, real, decentSync = nul
     let shapedSync = null;
     if (decentSync) {
         shapedSync = copy(decentSync);
+        // No scan: the server holds none of the sample cafe's batches, so a scan could only find no match.
+        delete shapedSync.status.scan;
         const syncRecords = shape(decentSync.store[DYE2].recipes);
         shapedSync.store[DYE2].recipes = syncRecords;
         const server = shapedSync.server;
