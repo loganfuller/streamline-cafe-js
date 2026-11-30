@@ -514,6 +514,25 @@ test.describe('Ask', { tag: '@ask' }, () => {
         expect(kept(fake) ?? null).toBeNull();
     });
 
+    test('a follow-up sent while a page loaded again is still reading its Conversation keeps the Questions before it', async ({ cafe, fake }) => {
+        fake.decentSync.canAsk();
+        fake.store.set(CAFE, KEPT, fake.decentSync.heldConversation([{ question: FAST, answer: 'Grind finer.' }]));
+        const page = await openPage(cafe, fake);
+        const opening = hold(cafe, { method: 'GET', path: /\/plugins\/decent-sync\.reaplugin\/conversation/ });
+        const asked = hold(cafe, { method: 'POST', path: /\/plugins\/decent-sync\.reaplugin\/ask$/ });
+        await button(page).click();
+        await opening.reached;
+        await field(page).fill(SOUR);
+        await page.locator('#cafe-ask-send').click();
+        await asked.reached;
+        opening.release();
+        await expect.poll(() => shown(page)).toEqual([turn(SOUR, { step: 'Thinking…' })]);
+        asked.release();
+        await cafe.settle();
+        await answers(cafe, ['Better.']);
+        expect(await shown(page)).toEqual([turn(FAST, { answer: 'Grind finer.' }), turn(SOUR, { answer: 'Better.' })]);
+    });
+
     test('a page opened on a sleeping machine forgets a Conversation kept before it slept', async ({ cafe, fake }) => {
         fake.decentSync.canAsk();
         fake.store.set(CAFE, KEPT, fake.decentSync.heldConversation([{ question: FAST, answer: 'Grind finer.' }]));
@@ -538,6 +557,24 @@ test.describe('Ask', { tag: '@ask' }, () => {
     });
 
     // ── Reading the Conversation again ───────────────────────────────────────
+
+    test('a gap a read leaves open, the server not having written the piece down yet, is read again a second later, not at every piece', async ({ cafe, fake }) => {
+        await openPage(cafe, fake);
+        await openAsk(cafe);
+        await ask(cafe, FAST);
+        await writes(cafe, plugin => plugin.answerText('Both '));
+        const mark = fake.log.length;
+        await writes(cafe, plugin => plugin.answerText('of today\'s Shots ', { pushed: false, written: false }));
+        for (const words of ['ran ', 'fast ', 'this ']) await writes(cafe, plugin => plugin.answerText(words, { written: false }));
+        expect(reads(cafe, mark), 'the first piece past the gap reads it').toHaveLength(1);
+        await cafe.advance(1000);
+        expect(reads(cafe, mark), 'and one more a second later').toHaveLength(2);
+        expect((await shown(cafe.page))[0].answer, 'nothing added out of place meanwhile').toBe('Both');
+        await writes(cafe, plugin => plugin.answerText('morning.'));
+        await cafe.advance(1000);
+        expect(reads(cafe, mark)).toHaveLength(3);
+        expect((await shown(cafe.page))[0].answer).toBe('Both of today\'s Shots ran fast this morning.');
+    });
 
     test('a piece missed is caught up on: a gap in the numbers, and a silence, each read the Conversation again', async ({ cafe, fake }) => {
         const page = await openPage(cafe, fake);

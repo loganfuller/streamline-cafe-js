@@ -258,7 +258,10 @@ test('a Conversation is full at ten Questions, or when the server says so', () =
 test('a Conversation the server no longer holds is not asked into again', () => {
     const state = refused(asking(answered(), 'Still sour.'), 'noSuchConversation');
     assert.equal(state.conversationId, null);
-    assert.deepEqual([last(state).failure, last(state).again], ['The question couldn\'t be answered.', true]);
+    assert.deepEqual(askView(state).turns.map(turn => [turn.question, turn.failure, turn.again]), [['Still sour.', 'The question couldn\'t be answered.', true]], 'its Questions go with it');
+    const full = refused(asking(read(resume(C), { conversationId: C, questions: Array.from({ length: 9 }, (unused, index) => ({ questionId: `q-${index}`, question: `Question ${index}`, answer: 'Answer', ended: 'finished', lastPiece: 2 })) }), 'Question 9'), 'noSuchConversation');
+    const again = fold(asked(asking(full, 'Question 9'), { questionId: Q, conversationId: 'conversation-2' }), text(1, 'Answer'), end(2));
+    assert.deepEqual([again.turns.length, isFull(again)], [1, false], 'nor are they counted in the one that starts after it');
 });
 
 test('only the last Question is asked again, and only when nothing runs', () => {

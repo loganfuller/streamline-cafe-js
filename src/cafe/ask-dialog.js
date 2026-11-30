@@ -12,7 +12,7 @@ import { onStatus, onAnswers, askQuestion, readConversation, stopQuestion } from
 import { questionsOffered } from './sync-status.js';
 import { readCafe, writeCafe, CONVERSATION_KEY } from './cafe-store.js';
 import { cafeText, setText, cafeDateLocale } from './text.js';
-import { REREAD_MS, initialAsk, resume, asking, asked, refused, piece, read, askView, askBody, questionToSend, againQuestion, isRunning, isFull, runningId, countLine } from './ask-model.js';
+import { REREAD_MS, CATCH_UP_MS, initialAsk, resume, asking, asked, refused, piece, read, askView, askBody, questionToSend, againQuestion, isAsking, isRunning, isFull, runningId, countLine } from './ask-model.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const el = id => document.getElementById(id);
@@ -29,6 +29,9 @@ let forgetting = false;   // the store is being asked what it holds, to forget i
 let offered = false;      // the status says Questions are offered
 let reading = false;      // a read of the Conversation is on its way
 let readAgain = false;    // and another was asked for meanwhile
+let readWhileAsking = false; // a read came back before `ask` answered, so it left out Questions it could not place
+let caughtUpAt = -Infinity; // when a gap in the pieces last had the Conversation read
+let catchUp = null;
 let stopping = null;      // the Question a Stop was sent for
 let timer = null;
 const drawn = new Map();  // a Question's key to its elements, and the answer drawn in them
@@ -223,9 +226,16 @@ function apply(next) {
     arm();
 }
 
+function forgetReads() {
+    readWhileAsking = false;
+    clearTimeout(catchUp);
+    catchUp = null;
+}
+
 function startOver() {
     epoch += 1;
     stopping = null;
+    forgetReads();
     apply(initialAsk());
 }
 
@@ -242,7 +252,10 @@ async function reread() {
     const mine = epoch;
     try {
         const conversation = await readConversation(id);
-        if (mine === epoch) apply(read(state, conversation));
+        if (mine === epoch) {
+            if (isAsking(state)) readWhileAsking = true;
+            apply(read(state, conversation));
+        }
     } catch (error) {
         // A Conversation the server no longer holds for this Machine is not
         // asked into again. Any other refusal leaves what is shown.
@@ -254,6 +267,23 @@ async function reread() {
             reread();
         }
     }
+}
+
+// A gap that a read leaves open, as the server has not written the missed
+// piece down yet, is read again a second later, not at every piece after it.
+function catchUpSoon() {
+    if (catchUp !== null) return;
+    const wait = caughtUpAt + CATCH_UP_MS - Date.now();
+    if (wait > 0) {
+        catchUp = setTimeout(() => {
+            catchUp = null;
+            caughtUpAt = Date.now();
+            reread();
+        }, wait);
+        return;
+    }
+    caughtUpAt = Date.now();
+    reread();
 }
 
 // A Question is asked now or not at all: one refused is shown with its line
@@ -271,6 +301,10 @@ async function send(question) {
     } catch (error) {
         // Decaid answering in the plugin's place, or nothing answering, is the server out of reach.
         if (mine === epoch) apply(refused(state, typeof error.code === 'string' ? error.code : 'unreachable'));
+    }
+    if (mine === epoch && readWhileAsking) {
+        readWhileAsking = false;
+        reread();
     }
 }
 
@@ -371,6 +405,7 @@ export function askAsleep() {
     close();
     epoch += 1;
     stopping = null;
+    forgetReads();
     restored = true;
     state = initialAsk();
     const field = el('cafe-ask-text');
@@ -405,7 +440,7 @@ export function initAsk({ barista = () => '', shot = () => null, isShotRunning =
         const step = piece(state, push);
         if (step.state === state) return;
         apply(step.state);
-        if (step.gap) reread();
+        if (step.gap) catchUpSoon();
     });
     // A shot that starts takes the screen back, as from the page's other
     // dialogs, and the button takes no taps while it runs. The Conversation

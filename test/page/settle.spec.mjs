@@ -34,7 +34,7 @@ test('settle waits for a setting\'s write the page has sent but its route has no
         await page.evaluate(key => localStorage.setItem(key, 'false'), DYE2_ENABLED);
         await atRoute;
         // Other requests may be in `inflight` meanwhile, as the page's clock runs on.
-        expect([...cafe.routes.inflight].filter(request => request.includes(DYE2_ENABLED)), 'the adapter has not received the write').toEqual([]);
+        expect([...cafe.routes.inflight].filter(request => String(request).includes(DYE2_ENABLED)), 'the adapter has not received the write').toEqual([]);
         expect(await page.evaluate(() => window.__cafeFetchesOpen()), 'the page lists the write as sent').toContainEqual(expect.stringContaining(`POST http://127.0.0.1:8080/api/v1/store/${SETTINGS}/${DYE2_ENABLED}`));
 
         let settled = false;

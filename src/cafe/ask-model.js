@@ -14,6 +14,8 @@ export const MAX_QUESTION_LENGTH = 1000;
 export const MAX_CONVERSATION_QUESTIONS = 10;
 /** How long a running Question may send no piece before its Conversation is read again. */
 export const REREAD_MS = 5000;
+/** How often a gap in the pieces may have the Conversation read again, as the server writes an answer down about once a second. */
+export const CATCH_UP_MS = 1000;
 
 const STEPS = {
     locations: 'Looking at the locations…',
@@ -108,6 +110,11 @@ const turnOf = (serial, question) => ({ key: serial, id: null, question, answer:
 const running = turn => turn.asking || (turn.id !== null && turn.ended === null && turn.refused === null);
 const replaceTurn = (state, turn) => ({ ...state, turns: state.turns.map(other => (other.key === turn.key ? turn : other)) });
 
+/** Is a Question sent that `ask` has not answered yet? */
+export function isAsking(state) {
+    return state.turns.some(turn => turn.asking);
+}
+
 /** Is a Question being asked or answered? */
 export function isRunning(state) {
     return state.turns.some(running);
@@ -166,15 +173,15 @@ export function asked(state, { questionId, conversationId }) {
 
 /**
  * `ask` refused, for `code`: the Question is shown with its line. A
- * Conversation the server says is full, or no longer holds, is not asked into
- * again.
+ * Conversation the server says is full is not asked into again; one it no
+ * longer holds is dropped, and the Question refused is all that is shown.
  */
 export function refused(state, code) {
     const waiting = state.turns.find(turn => turn.asking);
     if (!waiting) return state;
     const next = replaceTurn(state, { ...waiting, asking: false, refused: code });
     if (code === 'conversationFull') return { ...next, early: [], full: true };
-    if (code === 'noSuchConversation') return { ...next, early: [], conversationId: null };
+    if (code === 'noSuchConversation') return { ...next, turns: next.turns.filter(turn => turn.key === waiting.key), early: [], full: false, conversationId: null };
     return { ...next, early: [] };
 }
 
