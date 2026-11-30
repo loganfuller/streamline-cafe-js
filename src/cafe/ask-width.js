@@ -5,6 +5,9 @@
 /** Ask's width where a language's words need the whole row but it. */
 export const ASK_NARROW_PX = 44;
 
+/** Ask's width where the words leave room: that of the dial-in's + and − buttons. */
+export const ASK_WIDE_PX = 58;
+
 /**
  * The size each word must keep beside Ask, in px. A px over the 14 the page
  * holds every fitted label to: Streamline's fit measures on a canvas, where
@@ -26,17 +29,15 @@ export function wordButtonWidth({ atStart, atFloor, start, chrome }) {
 }
 
 /**
- * Ask's width in px: a fourth of the row, as wide as each word's button,
- * where the three words keep `WORD_FLOOR_PX` beside it; otherwise what they
- * leave, and never under `ASK_NARROW_PX`.
+ * Ask's width in px: `ASK_WIDE_PX` where the three words keep
+ * `WORD_FLOOR_PX` beside it; otherwise what they leave, and never under
+ * `ASK_NARROW_PX`.
  *
  * @param {{ row: number, gap: number, needed: number[] }} widths the row's
  *   width, the gap between its four buttons, and the width each word's
  *   button needs to hold its word at `WORD_FLOOR_PX`
  */
 export function askWidth({ row, gap, needed }) {
-    const words = row - 3 * gap;
-    const fourth = words / 4;
-    const left = words - 3 * Math.max(0, ...needed);
-    return Math.floor(Math.max(ASK_NARROW_PX, Math.min(fourth, left)));
+    const left = row - 3 * gap - 3 * Math.max(0, ...needed);
+    return Math.floor(Math.max(ASK_NARROW_PX, Math.min(ASK_WIDE_PX, left)));
 }

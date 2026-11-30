@@ -185,9 +185,8 @@ test.describe('Ask', { tag: '@ask' }, () => {
         expect(row.map(each => each.id), 'left to right, with Sleep at the far end').toEqual([...row].sort((a, b) => a.left - b.left).map(each => each.id));
         await cafe.screenshot('ask-button-row-1920x1200-light');
         await resize(cafe, SIZES[1]);
-        const [ask, ...words] = await widths(page);
-        expect(ask, 'in English as wide as the words\' buttons, for a finger').toBeGreaterThanOrEqual(words[0] - 1);
-        expect(ask).toBeGreaterThan(ASK_NARROW_PX);
+        const [ask] = await widths(page);
+        expect(ask, 'in English as wide as the dial-in\'s + and − buttons, for a finger').toBe(await page.locator('#dose-in-minus').evaluate(minus => minus.offsetWidth));
         for (const [word, size] of await wordSizes(page)) expect(size, `"${word}" at ${size} px`).toBeGreaterThanOrEqual(14);
         await cafe.screenshot('ask-button-row-1340x800-light');
         await paint(page, 'dark');
