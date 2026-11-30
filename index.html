@@ -691,7 +691,7 @@
 
     <!-- Ask: a barista's Questions to Decent Sync's built-in assistant, and their answers
          (src/cafe/ask-dialog.js). It fits itself above the soft keyboard, as the note's does,
-         and a tap outside it does not close it. -->
+         and a tap outside it closes it, keeping a Question being typed. -->
     <dialog id="cafe-ask-dialog" class="modal" aria-labelledby="cafe-ask-title" data-keyboard-fit="1">
         <div class="cafe-dialog-canvas">
             <div class="modal-box cafe-dialog cafe-ask-box">
@@ -727,6 +727,7 @@
                     <button id="cafe-ask-full-new" type="button" class="cafe-btn cafe-btn-primary" data-cafe-text="New question">New question</button>
                 </div>
             </div>
+            <form method="dialog" class="modal-backdrop"><button aria-label="Close"></button></form>
         </div>
     </dialog>
 
