@@ -1,4 +1,4 @@
-// Ask: the button beside Settings, Shots and Sleep, and the dialog a barista
+// Ask: the button with Settings, Shots and Sleep, and the dialog a barista
 // asks Decent Sync's built-in assistant a Question in (docs/cafe/DESIGN.md,
 // "Ask"). The markup is in index.html; this module shows the button while
 // Questions are offered, sends a Question, and draws the Conversation as
@@ -25,6 +25,7 @@ let epoch = 0;            // New question and the machine sleeping each begin an
 let kept;                 // the Conversation's id as Decaid's store holds it; undefined until read or written
 let restored = false;     // the store has been asked for a Conversation kept before the page loaded
 let restoring = null;
+let forgetting = false;   // the store is being asked what it holds, to forget it
 let offered = false;      // the status says Questions are offered
 let reading = false;      // a read of the Conversation is on its way
 let readAgain = false;    // and another was asked for meanwhile
@@ -72,6 +73,21 @@ function restore() {
         // Decaid could not be asked: asked again at the next opening.
     }).finally(() => { restoring = null; });
     return restoring;
+}
+
+// The machine slept before the store was read: an id kept by a page before
+// this one is forgotten too. A tablet that never asked a Question holds none,
+// and nothing is written there.
+function forgetKept() {
+    if (forgetting) return;
+    forgetting = true;
+    readCafe(CONVERSATION_KEY).then(id => {
+        if (kept !== undefined) return;
+        if (typeof id === 'string' && id) write(null);
+        else kept = null;
+    }).catch(() => {
+        // Decaid could not be asked: asked again the next time the machine is seen asleep.
+    }).finally(() => { forgetting = false; });
 }
 
 // ── Drawing ──────────────────────────────────────────────────────────────────
@@ -359,8 +375,8 @@ export function askAsleep() {
     state = initialAsk();
     const field = el('cafe-ask-text');
     if (field) field.value = '';
-    // Whatever the store holds, where it has not been read yet.
-    if (kept !== null) write(null);
+    if (kept === undefined) forgetKept();
+    else if (kept !== null) write(null);
     arm();
 }
 

@@ -158,10 +158,10 @@ test.describe('Ask, on a tablet without Decent Sync', { tag: '@ask' }, () => {
 test.describe('Ask', { tag: '@ask' }, () => {
     test.use({ decentSync: true });
 
-    test('the button sits after Sleep, an icon under the dial-in column and the word in the machine-button column', async ({ cafe, fake }) => {
+    test('the button sits before Settings, an icon under the dial-in column, as far from Sleep as the row allows', async ({ cafe, fake }) => {
         const page = await openPage(cafe, fake);
         await expect(button(page)).toBeVisible();
-        expect(await page.locator('#cafe-system > button').evaluateAll(buttons => buttons.filter(each => each.offsetParent !== null).map(each => each.id)), 'to the right of Sleep').toEqual(['settings-btn', 'cafe-shots-btn', 'sleep-button', 'cafe-ask-btn']);
+        expect(await page.locator('#cafe-system > button').evaluateAll(buttons => buttons.filter(each => each.offsetParent !== null).map(each => each.id)), 'to the left of Settings').toEqual(['cafe-ask-btn', 'settings-btn', 'cafe-shots-btn', 'sleep-button']);
         expect(await page.locator('#cafe-system').evaluate(system => system.parentElement.id)).toBe('shot-settings');
         await expect(page.locator('#cafe-ask-btn svg'), 'an icon alone').toBeVisible();
         await expect(page.locator('#cafe-ask-btn-word')).toBeHidden();
@@ -170,7 +170,9 @@ test.describe('Ask', { tag: '@ask' }, () => {
         expect(new Set(row.map(each => each.top)).size, 'one row').toBe(1);
         expect(new Set(row.map(each => each.height)).size, 'the same height').toBe(1);
         const column = await boxOf(page.locator('#shot-settings'));
-        expect(row.at(-1).right, 'inside the column').toBeLessThanOrEqual(column.right);
+        expect(row[0].left, 'inside the column').toBeGreaterThanOrEqual(column.left);
+        expect(row.at(-1).right).toBeLessThanOrEqual(column.right);
+        expect(row.map(each => each.id), 'left to right, with Sleep at the far end').toEqual([...row].sort((a, b) => a.left - b.left).map(each => each.id));
         await cafe.screenshot('ask-button-row-1920x1200-light');
         await resize(cafe, SIZES[1]);
         await cafe.screenshot('ask-button-row-1340x800-light');
@@ -178,14 +180,14 @@ test.describe('Ask', { tag: '@ask' }, () => {
         await cafe.screenshot('ask-button-row-1340x800-dark');
     });
 
-    test('with the machine buttons showing it moves with Settings, Shots and Sleep, under them, and carries its word', async ({ cafe, fake }) => {
+    test('with the machine buttons showing it moves with Settings, Shots and Sleep, above them, and carries its word', async ({ cafe, fake }) => {
         const page = await openPage(cafe, fake, { column: true });
         await expect(button(page)).toBeVisible();
         expect(await page.locator('#cafe-system').evaluate(system => system.parentElement.id)).toBe('ghc-controls');
         await expect(page.locator('#cafe-ask-btn-word')).toHaveText('Ask');
         await expect(page.locator('#cafe-ask-btn svg')).toBeHidden();
         const tops = await page.locator('#cafe-system > button').evaluateAll(buttons => buttons.map(each => [each.id, Math.round(each.getBoundingClientRect().top)]));
-        expect(tops.map(([id]) => id), 'under Sleep').toEqual(['settings-btn', 'cafe-shots-btn', 'sleep-button', 'cafe-ask-btn']);
+        expect(tops.map(([id]) => id), 'above Settings').toEqual(['cafe-ask-btn', 'settings-btn', 'cafe-shots-btn', 'sleep-button']);
         expect([...tops].sort((a, b) => a[1] - b[1]).map(([id]) => id)).toEqual(tops.map(([id]) => id));
         const [ask, sleep] = [await boxOf(button(page)), await boxOf(page.locator('#sleep-button'))];
         expect(Math.round(ask.height), 'the same size as the others').toBe(Math.round(sleep.height));
@@ -502,6 +504,19 @@ test.describe('Ask', { tag: '@ask' }, () => {
         await cafe.open();
         await cafe.advance(1000);
         expect(kept(fake)).toBe('');
+    });
+
+    test('a machine that sleeps with no Conversation kept writes nothing to the store', async ({ cafe, fake }) => {
+        await openPage(cafe, fake);
+        const mark = fake.log.length;
+        await machineTo(cafe, 'sleeping');
+        await cafe.advance(1000);
+        await machineTo(cafe, 'idle');
+        await machineTo(cafe, 'sleeping');
+        await cafe.advance(1000);
+        const store = cafe.since(mark, entry => entry.path === `/api/v1/store/${CAFE}/${KEPT}`).map(entry => entry.method);
+        expect(store, 'the store is asked once what it holds, and holds nothing to forget').toEqual(['GET']);
+        expect(kept(fake) ?? null).toBeNull();
     });
 
     // ── Reading the Conversation again ───────────────────────────────────────

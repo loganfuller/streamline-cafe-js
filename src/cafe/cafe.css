@@ -644,11 +644,11 @@ button.cafe-card {
     gap: 10px;
 }
 
-/* With Ask, a fourth: an icon alone, as a fourth word would shrink the others'
-   labels below what can be read (German's "Einstellungen"). The narrower gap
-   keeps those at 14px or more. */
+/* With Ask, a fourth, first in the row: an icon alone, as a fourth word would
+   shrink the others' labels below what can be read (German's "Einstellungen").
+   The narrower gap keeps those at 14px or more. */
 #shot-settings > #cafe-system.cafe-system-ask {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) 52px;
+    grid-template-columns: 52px repeat(3, minmax(0, 1fr));
     gap: 8px;
 }
 

@@ -397,7 +397,7 @@ function paintBattery() {
     if (battery && battery.textContent !== shown) battery.textContent = shown;
 }
 
-// ── Settings, Shots, Sleep and Ask ───────────────────────────────────────────
+// ── Ask, Settings, Shots and Sleep ───────────────────────────────────────────
 
 // At the bottom of the dial-in column, or at the top of the machine-button
 // column while ui.js shows it (a machine with no buttons of its own).
