@@ -8,7 +8,7 @@
  "about": "Decaid's beans and a bean's batches: bare lists, the most recently changed first, the archived left out unless asked for; no batches for a bean it doesn't have.",
  "given": {
   "workflow": {
-   "id": "cdcb7a2d-0f88-4ce0-b53d-895134faabf5",
+   "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
    "name": "Workflow",
    "description": "Description",
    "profile": {
@@ -113,11 +113,11 @@
    "context": {
     "targetDoseWeight": 18,
     "targetYield": 36,
-    "grinderId": "ef29b5e2-e276-470c-84fa-5c6c5501acfe",
+    "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
     "grinderModel": "Sample Grinder 38",
     "grinderSetting": "11.5",
     "grinderRpm": 900,
-    "beanBatchId": "58c7f95f-310f-46f5-bcd8-2e7103af016b",
+    "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
     "coffeeName": "Sample Single Origin",
     "coffeeRoaster": "Sample Roasters",
     "baristaName": "Sample Barista",
@@ -165,31 +165,31 @@
     "status": 200,
     "body": [
      {
-      "id": "1e466903-7392-4be0-b611-b92c0647da6a",
+      "id": "5616c5c0-f0d9-48fe-8cc4-4467d5840900",
       "roaster": "Example Coffee Co",
       "name": "Example Decaf",
       "decaf": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.413264",
-      "updatedAt": "2026-11-30T02:02:29.413264"
+      "createdAt": "2026-11-30T02:29:02.155264",
+      "updatedAt": "2026-11-30T02:29:02.155264"
      },
      {
-      "id": "6d645c71-04c4-4255-b474-9aa1fc37378e",
+      "id": "75c4ea1f-25a8-44a9-964f-9f81c56e2999",
       "roaster": "Sample Roasters",
       "name": "Sample Single Origin",
       "decaf": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.396676",
-      "updatedAt": "2026-11-30T02:02:29.396676"
+      "createdAt": "2026-11-30T02:29:02.142532",
+      "updatedAt": "2026-11-30T02:29:02.142532"
      },
      {
-      "id": "407babcb-006b-40e9-acb5-bd53e375043b",
+      "id": "a3409220-e35b-424f-ad53-289537d78ddf",
       "roaster": "Sample Roasters",
       "name": "Sample Blend",
       "decaf": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.369124",
-      "updatedAt": "2026-11-30T02:02:29.369124"
+      "createdAt": "2026-11-30T02:29:02.124519",
+      "updatedAt": "2026-11-30T02:29:02.124519"
      }
     ]
    }
@@ -203,31 +203,31 @@
     "status": 200,
     "body": [
      {
-      "id": "1e466903-7392-4be0-b611-b92c0647da6a",
+      "id": "5616c5c0-f0d9-48fe-8cc4-4467d5840900",
       "roaster": "Example Coffee Co",
       "name": "Example Decaf",
       "decaf": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.413264",
-      "updatedAt": "2026-11-30T02:02:29.413264"
+      "createdAt": "2026-11-30T02:29:02.155264",
+      "updatedAt": "2026-11-30T02:29:02.155264"
      },
      {
-      "id": "6d645c71-04c4-4255-b474-9aa1fc37378e",
+      "id": "75c4ea1f-25a8-44a9-964f-9f81c56e2999",
       "roaster": "Sample Roasters",
       "name": "Sample Single Origin",
       "decaf": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.396676",
-      "updatedAt": "2026-11-30T02:02:29.396676"
+      "createdAt": "2026-11-30T02:29:02.142532",
+      "updatedAt": "2026-11-30T02:29:02.142532"
      },
      {
-      "id": "407babcb-006b-40e9-acb5-bd53e375043b",
+      "id": "a3409220-e35b-424f-ad53-289537d78ddf",
       "roaster": "Sample Roasters",
       "name": "Sample Blend",
       "decaf": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.369124",
-      "updatedAt": "2026-11-30T02:02:29.369124"
+      "createdAt": "2026-11-30T02:29:02.124519",
+      "updatedAt": "2026-11-30T02:29:02.124519"
      }
     ]
    }
@@ -241,31 +241,31 @@
     "status": 200,
     "body": [
      {
-      "id": "1e466903-7392-4be0-b611-b92c0647da6a",
+      "id": "5616c5c0-f0d9-48fe-8cc4-4467d5840900",
       "roaster": "Example Coffee Co",
       "name": "Example Decaf",
       "decaf": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.413264",
-      "updatedAt": "2026-11-30T02:02:29.413264"
+      "createdAt": "2026-11-30T02:29:02.155264",
+      "updatedAt": "2026-11-30T02:29:02.155264"
      },
      {
-      "id": "6d645c71-04c4-4255-b474-9aa1fc37378e",
+      "id": "75c4ea1f-25a8-44a9-964f-9f81c56e2999",
       "roaster": "Sample Roasters",
       "name": "Sample Single Origin",
       "decaf": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.396676",
-      "updatedAt": "2026-11-30T02:02:29.396676"
+      "createdAt": "2026-11-30T02:29:02.142532",
+      "updatedAt": "2026-11-30T02:29:02.142532"
      },
      {
-      "id": "407babcb-006b-40e9-acb5-bd53e375043b",
+      "id": "a3409220-e35b-424f-ad53-289537d78ddf",
       "roaster": "Sample Roasters",
       "name": "Sample Blend",
       "decaf": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.369124",
-      "updatedAt": "2026-11-30T02:02:29.369124"
+      "createdAt": "2026-11-30T02:29:02.124519",
+      "updatedAt": "2026-11-30T02:29:02.124519"
      }
     ]
    }
@@ -273,28 +273,28 @@
   {
    "request": {
     "method": "GET",
-    "path": "/beans/407babcb-006b-40e9-acb5-bd53e375043b/batches"
+    "path": "/beans/a3409220-e35b-424f-ad53-289537d78ddf/batches"
    },
    "answer": {
     "status": 200,
     "body": [
      {
-      "id": "e933296f-7f3c-4200-aac2-bb3a2d5a4f67",
-      "beanId": "407babcb-006b-40e9-acb5-bd53e375043b",
+      "id": "ba3e8c5b-4432-4c17-b73a-27fb0ce792cc",
+      "beanId": "a3409220-e35b-424f-ad53-289537d78ddf",
       "roastDate": "2026-10-15T00:00:00.000Z",
       "frozen": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.445674",
-      "updatedAt": "2026-11-30T02:02:29.445674"
+      "createdAt": "2026-11-30T02:29:02.170228",
+      "updatedAt": "2026-11-30T02:29:02.170228"
      },
      {
-      "id": "de3ce324-8e72-4389-afa7-03aefe9a2d0e",
-      "beanId": "407babcb-006b-40e9-acb5-bd53e375043b",
+      "id": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanId": "a3409220-e35b-424f-ad53-289537d78ddf",
       "roastDate": "2026-11-02T00:00:00.000Z",
       "frozen": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.387978",
-      "updatedAt": "2026-11-30T02:02:29.387978"
+      "createdAt": "2026-11-30T02:29:02.136123",
+      "updatedAt": "2026-11-30T02:29:02.136123"
      }
     ]
    }
@@ -302,37 +302,37 @@
   {
    "request": {
     "method": "GET",
-    "path": "/beans/407babcb-006b-40e9-acb5-bd53e375043b/batches?includeArchived=true"
+    "path": "/beans/a3409220-e35b-424f-ad53-289537d78ddf/batches?includeArchived=true"
    },
    "answer": {
     "status": 200,
     "body": [
      {
-      "id": "cb6a4a4e-6b67-48da-9013-a9cfb249b8ba",
-      "beanId": "407babcb-006b-40e9-acb5-bd53e375043b",
+      "id": "0a23f692-f391-4194-813d-4ca026e18fde",
+      "beanId": "a3409220-e35b-424f-ad53-289537d78ddf",
       "roastDate": "2026-09-20T00:00:00.000Z",
       "frozen": false,
       "archived": true,
-      "createdAt": "2026-11-30T02:02:29.455865",
-      "updatedAt": "2026-11-30T02:02:29.470686"
+      "createdAt": "2026-11-30T02:29:02.177597",
+      "updatedAt": "2026-11-30T02:29:02.188812"
      },
      {
-      "id": "e933296f-7f3c-4200-aac2-bb3a2d5a4f67",
-      "beanId": "407babcb-006b-40e9-acb5-bd53e375043b",
+      "id": "ba3e8c5b-4432-4c17-b73a-27fb0ce792cc",
+      "beanId": "a3409220-e35b-424f-ad53-289537d78ddf",
       "roastDate": "2026-10-15T00:00:00.000Z",
       "frozen": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.445674",
-      "updatedAt": "2026-11-30T02:02:29.445674"
+      "createdAt": "2026-11-30T02:29:02.170228",
+      "updatedAt": "2026-11-30T02:29:02.170228"
      },
      {
-      "id": "de3ce324-8e72-4389-afa7-03aefe9a2d0e",
-      "beanId": "407babcb-006b-40e9-acb5-bd53e375043b",
+      "id": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanId": "a3409220-e35b-424f-ad53-289537d78ddf",
       "roastDate": "2026-11-02T00:00:00.000Z",
       "frozen": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.387978",
-      "updatedAt": "2026-11-30T02:02:29.387978"
+      "createdAt": "2026-11-30T02:29:02.136123",
+      "updatedAt": "2026-11-30T02:29:02.136123"
      }
     ]
    }
@@ -340,19 +340,19 @@
   {
    "request": {
     "method": "GET",
-    "path": "/beans/1e466903-7392-4be0-b611-b92c0647da6a/batches?includeArchived=false"
+    "path": "/beans/5616c5c0-f0d9-48fe-8cc4-4467d5840900/batches?includeArchived=false"
    },
    "answer": {
     "status": 200,
     "body": [
      {
-      "id": "85d74e3a-351b-430a-9199-00ff75fa4fc1",
-      "beanId": "1e466903-7392-4be0-b611-b92c0647da6a",
+      "id": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanId": "5616c5c0-f0d9-48fe-8cc4-4467d5840900",
       "roastDate": "2026-10-20T00:00:00.000Z",
       "frozen": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:02:29.424389",
-      "updatedAt": "2026-11-30T02:02:29.424389"
+      "createdAt": "2026-11-30T02:29:02.162889",
+      "updatedAt": "2026-11-30T02:29:02.162889"
      }
     ]
    }

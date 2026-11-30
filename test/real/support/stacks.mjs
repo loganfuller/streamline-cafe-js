@@ -4,7 +4,8 @@
 // machine and the pinned DYE2, seeded with the sample data; and `sync`, another
 // such Decaid with Decent Sync's second setup on it (the server's pinned image,
 // its PostgreSQL and its fake model provider, the pinned plugin, and a second
-// Decaid, a simulated Bengle, as the Location's second Machine). How to run them is in docs/cafe/TESTING.md.
+// Decaid, a simulated Bengle, as the Location's second Machine). How to run
+// them is in docs/cafe/TESTING.md.
 //
 // The two are stood up at once and written to a state file, which the journeys'
 // fixtures (journey.mjs) read: a worker started again after a failure finds the
@@ -16,7 +17,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { standUp, CACHE, PINS, PINS_FILE } from '../../../scripts/fake-decaid-recorder/stack.mjs';
-import { standUpSync, prepareSync, decaidClient, serverClient, pull, until, EMAIL, PASSWORD } from '../../../scripts/fake-decaid-recorder/decent-sync.mjs';
+import { standUpSync, decaidClient, serverClient, pull, until, EMAIL, PASSWORD } from '../../../scripts/fake-decaid-recorder/decent-sync.mjs';
 import { seed } from '../../../scripts/fake-decaid-recorder/seed.mjs';
 
 export { PINS, PINS_FILE };
@@ -52,11 +53,10 @@ export async function standUpStacks() {
     const made = [];
     const stop = () => { for (const stack of made.reverse()) stack.stop(); };
     try {
-        // Both at once, with Decent Sync's image and files made ready meanwhile;
-        // each that stood up is kept to remove, whichever failed.
-        const [ready, ...started] = await Promise.allSettled([prepareSync(), seeded(PORTS.decaid), seeded(PORTS.sync)]);
+        // Both at once; each that stood up is kept to remove, whichever failed.
+        const started = await Promise.allSettled([seeded(PORTS.decaid), seeded(PORTS.sync)]);
         for (const result of started) if (result.status === 'fulfilled') made.push(result.value);
-        const failed = [ready, ...started].find(result => result.status === 'rejected');
+        const failed = started.find(result => result.status === 'rejected');
         if (failed) throw failed.reason;
         const [decaid, syncFirst] = started.map(result => result.value);
         const stage = await standUpSync({ first: { id: syncFirst.id, api: syncFirst.api, token: syncFirst.token }, port: PORTS.server, secondPort: PORTS.second, providerPort: PORTS.provider });

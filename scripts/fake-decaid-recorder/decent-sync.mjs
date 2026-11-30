@@ -1,22 +1,20 @@
 // The second setup of the pinned real stack: Decent Sync's server
-// (fake-decaid/pins.json: its published image, or an image built from the
-// pinned commit) with its PostgreSQL and its scripted fake model provider, on a
-// Docker network of its own, the pinned plugin installed on the recorder's
-// Decaid and connected as a Machine at a Location, and a second Decaid (a
-// simulated Bengle, with the pinned DYE2) connected as a second Machine there.
+// (fake-decaid/pins.json, its published image) with its PostgreSQL and its
+// scripted fake model provider, on a Docker network of its own, the pinned
+// plugin installed on the recorder's Decaid and connected as a Machine at a
+// Location, and a second Decaid (a simulated Bengle, with the pinned DYE2)
+// connected as a second Machine there.
 // The fake plugin (fake-decaid/decent-sync.js) is recorded against it. How to
 // run it is in docs/cafe/TESTING.md.
 
-import { execFile, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
 
-import { asset, fetched, standUp, CACHE, LABEL, PINS } from './stack.mjs';
+import { asset, fetched, standUp, LABEL, PINS } from './stack.mjs';
 
 export const PLUGIN = 'decent-sync.reaplugin';
 export const LOCATION = 'Sample Cafe';
@@ -99,14 +97,14 @@ export async function standUpSync({ first, port = 18159, secondPort = 18158, pro
         // The server exits at start if its database isn't accepting connections yet.
         if (!await until(() => { docker('exec', dbName, 'pg_isready', '-U', 'decent_sync', '-d', 'decent_sync'); return true; }, { timeout: 60_000 })) throw new Error('PostgreSQL did not start in 60 s');
         await sleep(1500);
-        const { image, pluginFiles, providerFile } = await prepareSync();
+        const providerFile = await providerSource();
         const provider = providerFile ? await startProvider({ name: providerName, network, port: providerPort, file: providerFile, made }) : null;
         const url = `http://127.0.0.1:${port}`;
         made.containers.push(docker('run', '-d', '--name', serverName, '--label', `${LABEL}=recorder`, '--network', network,
             '-e', `DATABASE_URL=postgresql://decent_sync:${dbPassword}@${dbName}:5432/decent_sync`,
             '-e', `PUBLIC_URL=${url}`, '-e', 'DRAIN_GRACE_SECONDS=0',
             ...(provider ? ['-e', `ANTHROPIC_BASE_URL=${provider.forServer}`, '-e', `ANTHROPIC_API_KEY=${PROVIDER_KEY}`] : []),
-            '-p', `127.0.0.1:${port}:3000`, image));
+            '-p', `127.0.0.1:${port}:3000`, PINS.decentSync.image));
         const server = serverClient(url);
         if (!await until(async () => (await fetch(`${url}/api/setup`)).ok, { timeout: 120_000, every: 1000 })) {
             throw new Error(`the server did not answer in 120 s:\n${docker('logs', '--tail', '40', serverName)}`);
@@ -115,6 +113,7 @@ export async function standUpSync({ first, port = 18159, secondPort = 18158, pro
         if (running?.version && running.version !== PINS.decentSync.version) throw new Error(`Decent Sync ${running.version} is running, pinned ${PINS.decentSync.version}`);
         await server('POST', '/setup', { name: 'Sample Admin', email: EMAIL, password: PASSWORD });
         const { location } = await server('POST', '/locations', { name: LOCATION, timeZone: 'UTC' });
+        const pluginFiles = await pluginSource();
         const forTablet = `http://${serverName}:3000`;
 
         docker('network', 'connect', network, first.id);
@@ -168,103 +167,26 @@ export function serverClient(url) {
     };
 }
 
-let prepared = null;
-
-/**
- * What the second setup needs from Decent Sync's pin, made ready once: the
- * server's image, the plugin's files and the fake model provider's (null where
- * the pins name none). The stack calls it again as it stands the server up; a
- * caller with other work first calls it early, as building an image from a
- * commit takes minutes.
- */
-export function prepareSync() {
-    prepared ||= Promise.all([serverImage(), pluginSource(), providerSource()])
-        .then(([image, pluginFiles, providerFile]) => ({ image, pluginFiles, providerFile }));
-    return prepared;
-}
-
-let tree = null;
-
-/**
- * The pinned commit's files, downloaded once into the cache and unpacked: the
- * directory they are in. Only a pin at a commit (`commit`, for a release still
- * being built) has one; a release's server and plugin are its published files.
- */
-function commitTree() {
-    tree ||= unpackCommit();
-    return tree;
-}
-
-async function unpackCommit() {
-    const { repo, commit } = PINS.decentSync;
-    const dir = join(CACHE, `decent-sync-${commit}`);
-    if (existsSync(join(dir, 'Dockerfile'))) return dir;
-    const url = `https://codeload.github.com/${repo}/tar.gz/${commit}`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`${url} answered ${res.status}`);
-    await mkdir(CACHE, { recursive: true });
-    const part = `${dir}.${randomBytes(4).toString('hex')}.part`;
-    try {
-        await mkdir(part);
-        await writeFile(`${part}.tar.gz`, Buffer.from(await res.arrayBuffer()));
-        execFileSync('tar', ['-xzf', `${part}.tar.gz`, '-C', part, '--strip-components=1']);
-        await rename(part, dir);
-    } finally {
-        await rm(part, { recursive: true, force: true });
-        await rm(`${part}.tar.gz`, { force: true });
-    }
-    return dir;
-}
-
-/**
- * The server's image: the release's published one, or for a pin at a commit
- * one built from it once and kept under the commit's name. It is built for
- * this computer's own platform, which Decent Sync's Dockerfile names for its
- * build stage only to cross-build, and which Docker's builder before BuildKit
- * can't read.
- */
-async function serverImage() {
-    const { commit, image } = PINS.decentSync;
-    if (!commit) return image;
-    const tag = `streamline-cafe-decent-sync:${commit.slice(0, 12)}`;
-    if (docker('images', '-q', tag)) return tag;
-    const dir = await commitTree();
-    const dockerfile = join(dir, 'Dockerfile.cafe-stack');
-    await writeFile(dockerfile, (await readFile(join(dir, 'Dockerfile'), 'utf8')).replaceAll('--platform=$BUILDPLATFORM ', ''));
-    console.log(`building Decent Sync's server at ${commit.slice(0, 12)} (once; a few minutes)`);
-    await promisify(execFile)('docker', ['build', '-q', '--label', `${LABEL}=image`, '-f', dockerfile, '-t', tag, dir], { maxBuffer: 64 * 1024 * 1024 })
-        .catch(error => { throw new Error(`Decent Sync's server did not build at ${commit.slice(0, 12)}:\n${String(error.stderr).slice(-2000)}`); });
-    return tag;
-}
-
-/** The pinned plugin's manifest and code: from its release asset, checked against its sum, or from the pinned commit's tree. */
+/** The pinned plugin's manifest and code, from its release asset, checked against its sum. */
 async function pluginSource() {
-    if (PINS.decentSync.commit) {
-        const dir = join(await commitTree(), PLUGIN);
-        return checked(JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8')), await readFile(join(dir, 'plugin.js'), 'utf8'));
-    }
     const zip = await asset(PINS.decentSync.repo, `v${PINS.decentSync.version}`, PINS.decentSync.asset);
     const dir = await mkdtemp(join(tmpdir(), 'cafe-decent-sync-plugin-'));
     try {
         execFileSync('unzip', ['-q', '-o', zip, '-d', dir]);
-        return checked(JSON.parse(await readFile(join(dir, PLUGIN, 'manifest.json'), 'utf8')), await readFile(join(dir, PLUGIN, 'plugin.js'), 'utf8'));
+        const manifest = JSON.parse(await readFile(join(dir, PLUGIN, 'manifest.json'), 'utf8'));
+        if (manifest.version !== undefined && manifest.version !== PINS.decentSync.version) throw new Error(`the plugin asset says ${manifest.version}, pinned ${PINS.decentSync.version}`);
+        return { manifest, plugin: await readFile(join(dir, PLUGIN, 'plugin.js'), 'utf8') };
     } finally {
         await rm(dir, { recursive: true, force: true });
     }
 }
 
-function checked(manifest, plugin) {
-    if (manifest.version !== undefined && manifest.version !== PINS.decentSync.version) throw new Error(`the plugin says ${manifest.version}, pinned ${PINS.decentSync.version}`);
-    return { manifest, plugin };
-}
-
-/** Decent Sync's fake model provider, its server/test/support/fake-provider.mjs at the pinned commit or release, checked against its pinned sum; null where the pins name none. */
+/** Decent Sync's fake model provider, its server/test/support/fake-provider.mjs at the pinned release, checked against its pinned sum; null where the pins name none. */
 function providerSource() {
-    const { repo, commit, version, fakeProvider } = PINS.decentSync;
+    const { repo, version, fakeProvider } = PINS.decentSync;
     if (!fakeProvider) return null;
-    const ref = commit || `v${version}`;
-    return fetched(`https://raw.githubusercontent.com/${repo}/${ref}/server/test/support/fake-provider.mjs`,
-        { name: `decent-sync-fake-provider-${ref.slice(0, 12)}.mjs`, sha256: fakeProvider.sha256 });
+    return fetched(`https://raw.githubusercontent.com/${repo}/v${version}/server/test/support/fake-provider.mjs`,
+        { name: `decent-sync-fake-provider-v${version}.mjs`, sha256: fakeProvider.sha256 });
 }
 
 /**

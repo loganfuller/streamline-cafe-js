@@ -20,11 +20,10 @@
 // `sharing`, `saveSoon`), plugin/src/loaded-recipe-rules.ts (`loadable`),
 // plugin/src/dye2.ts (`recordIntoRecipe`) and protocol/src/index.ts
 // (`dye2GlobalIdOf`, `dye2Fingerprint`) for the save into the Loaded Recipe.
-// Recorded against the pins (fake-decaid/pins.json: Decent Sync at main
-// eba5cf87, the v1.16.0 release being built): recordings/decent-sync.json (the
-// state a served Machine starts from, its status naming `scan` and
-// `questions`) and recordings/decent-sync-*.json; the save, in
-// recordings/decent-sync-saves.json.
+// Recorded against the pins (fake-decaid/pins.json, Decent Sync v1.16.0):
+// recordings/decent-sync.json (the state a served Machine starts from, its
+// status naming `scan` and `questions`) and recordings/decent-sync-*.json;
+// the save, in recordings/decent-sync-saves.json.
 //
 // - **status:** 200 `{ connected, served: true, machine, location }` when
 //   served; any other state answers its refusal's HTTP status with `code` and
@@ -967,7 +966,7 @@ export function createDecentSync({ recording, decaid, announce, announceAnswer =
             },
             /**
              * The plugin, and its server, of the release that answers
-             * Questions (#771 and #772, after v1.15.2), which is one that
+             * Questions (#771 and #772, v1.16.0), which is one that
              * matches scanned text too. `server: false` is that plugin
              * connected to a server from before Questions, as during an
              * upgrade; `offered: false` a Location that answers none, or a

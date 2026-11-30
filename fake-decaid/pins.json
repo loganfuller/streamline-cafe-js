@@ -14,9 +14,10 @@
     "asset": { "name": "dye2.reaplugin-v0.1.43.zip", "sha256": "6fa2ef911d8fccd427c2a28ab20a4f658533824dab2d2fbbe9f7596f78d0f22b" }
   },
   "decentSync": {
-    "version": "1.15.2",
-    "commit": "eba5cf8794be4a1cf995ceeda533cbfdd78ce9f0",
+    "version": "1.16.0",
+    "image": "ghcr.io/loganfuller/decent-sync:1.16.0",
     "repo": "loganfuller/decent-sync",
+    "asset": { "name": "decent-sync.reaplugin-v1.16.0.zip", "sha256": "11032630ea089ef4dbfa8907400586fc6e5cc940044e9d58a59451e9261d56aa" },
     "fakeProvider": { "sha256": "2da6e10afab1359fe8bc8336334304a1ee07e33e7eb423ff34b67402ee8406de" }
   },
   "streamline": {

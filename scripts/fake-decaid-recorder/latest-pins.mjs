@@ -2,10 +2,9 @@
 // Sync moved to their newest stable releases (GitHub's "latest", which is never
 // a pre-release or a draft), each release file with the checksum GitHub gives
 // it, and Decent Sync's fake model provider at its release with the checksum of
-// the file downloaded here, where the release has one. A Decent Sync pin at a
-// commit becomes its newest release. Streamline stays at its pin: the skin is
-// built on it. Writes the file named, for FAKE_DECAID_PINS (docs/cafe/TESTING.md,
-// "The weekly run").
+// the file downloaded here, where the release has one. Streamline stays at its
+// pin: the skin is built on it. Writes the file named, for FAKE_DECAID_PINS
+// (docs/cafe/TESTING.md, "The weekly run").
 //
 //   node scripts/fake-decaid-recorder/latest-pins.mjs <out.json>
 //
@@ -39,9 +38,8 @@ async function latest(repo) {
 const decaid = await latest(pins.decaid.repo);
 const dye2 = await latest(pins.dye2.repo);
 const sync = await latest(pins.decentSync.repo);
-const image = `ghcr.io/${pins.decentSync.repo}:${sync.version}`;
-// What a pin at a commit, or the pinned release's provider, carries is not the newest release's.
-const { commit, fakeProvider: pinnedProvider, ...decentSync } = pins.decentSync;
+const image = pins.decentSync.image.replace(/:[^:/]+$/, `:${sync.version}`);
+const { fakeProvider: _pinnedProvider, ...decentSync } = pins.decentSync;
 
 /** The fake model provider's checksum at Decent Sync's newest release, or nothing where that release has none (one from before Questions). */
 async function fakeProvider(version) {

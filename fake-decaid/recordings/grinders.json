@@ -8,7 +8,7 @@
  "about": "Decaid's grinders: the archived left out unless asked for, the most recently changed first; one by its id, or 404; a bean batch by its id.",
  "given": {
   "workflow": {
-   "id": "cdcb7a2d-0f88-4ce0-b53d-895134faabf5",
+   "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
    "name": "Workflow",
    "description": "Description",
    "profile": {
@@ -113,11 +113,11 @@
    "context": {
     "targetDoseWeight": 18,
     "targetYield": 36,
-    "grinderId": "ef29b5e2-e276-470c-84fa-5c6c5501acfe",
+    "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
     "grinderModel": "Sample Grinder 38",
     "grinderSetting": "11.5",
     "grinderRpm": 900,
-    "beanBatchId": "58c7f95f-310f-46f5-bcd8-2e7103af016b",
+    "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
     "coffeeName": "Sample Single Origin",
     "coffeeRoaster": "Sample Roasters",
     "baristaName": "Sample Barista",
@@ -165,23 +165,23 @@
     "status": 200,
     "body": [
      {
-      "id": "ef29b5e2-e276-470c-84fa-5c6c5501acfe",
+      "id": "15051c6e-087b-412e-802f-3513e4b1e4c4",
       "model": "Sample Grinder 38",
       "burrType": "conical",
       "archived": false,
       "settingType": "numeric",
       "settingSmallStep": 0.5,
       "settingBigStep": 2,
-      "createdAt": "2026-11-30T02:02:29.497319",
-      "updatedAt": "2026-11-30T02:02:29.497319"
+      "createdAt": "2026-11-30T02:29:02.210807",
+      "updatedAt": "2026-11-30T02:29:02.210807"
      },
      {
-      "id": "de1ecae5-e6aa-4367-a754-d14cca68df65",
+      "id": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
       "model": "Sample Grinder 64",
       "archived": false,
       "settingType": "numeric",
-      "createdAt": "2026-11-30T02:02:29.488564",
-      "updatedAt": "2026-11-30T02:02:29.488564"
+      "createdAt": "2026-11-30T02:29:02.200652",
+      "updatedAt": "2026-11-30T02:29:02.200652"
      }
     ]
    }
@@ -195,23 +195,23 @@
     "status": 200,
     "body": [
      {
-      "id": "ef29b5e2-e276-470c-84fa-5c6c5501acfe",
+      "id": "15051c6e-087b-412e-802f-3513e4b1e4c4",
       "model": "Sample Grinder 38",
       "burrType": "conical",
       "archived": false,
       "settingType": "numeric",
       "settingSmallStep": 0.5,
       "settingBigStep": 2,
-      "createdAt": "2026-11-30T02:02:29.497319",
-      "updatedAt": "2026-11-30T02:02:29.497319"
+      "createdAt": "2026-11-30T02:29:02.210807",
+      "updatedAt": "2026-11-30T02:29:02.210807"
      },
      {
-      "id": "de1ecae5-e6aa-4367-a754-d14cca68df65",
+      "id": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
       "model": "Sample Grinder 64",
       "archived": false,
       "settingType": "numeric",
-      "createdAt": "2026-11-30T02:02:29.488564",
-      "updatedAt": "2026-11-30T02:02:29.488564"
+      "createdAt": "2026-11-30T02:29:02.200652",
+      "updatedAt": "2026-11-30T02:29:02.200652"
      }
     ]
    }
@@ -225,17 +225,17 @@
     "status": 200,
     "body": [
      {
-      "id": "72aa92d8-9a54-4119-8a4b-4259dea2f02b",
+      "id": "e963112d-4c2a-4909-90c9-87c3cf2b3b83",
       "model": "Sample Grinder 0.25",
       "archived": true,
       "settingType": "numeric",
       "settingSmallStep": 0.25,
       "settingBigStep": 1,
-      "createdAt": "2026-11-30T02:02:29.554948",
-      "updatedAt": "2026-11-30T02:02:29.568801"
+      "createdAt": "2026-11-30T02:29:02.269229",
+      "updatedAt": "2026-11-30T02:29:02.277048"
      },
      {
-      "id": "eee94e16-7802-4e26-a5c2-9347bc88cd66",
+      "id": "262b7dc4-272b-4664-9802-335906103993",
       "model": "Sample Preset Grinder",
       "archived": true,
       "settingType": "preset",
@@ -244,35 +244,35 @@
        "Medium",
        "Coarse"
       ],
-      "createdAt": "2026-11-30T02:02:29.532711",
-      "updatedAt": "2026-11-30T02:02:29.544377"
+      "createdAt": "2026-11-30T02:29:02.252214",
+      "updatedAt": "2026-11-30T02:29:02.263769"
      },
      {
-      "id": "b9501607-5092-475b-a174-ce497b24babd",
+      "id": "afd1fc6a-bdbc-4828-b135-a184018f9275",
       "model": "Sample Retired Grinder",
       "archived": true,
       "settingType": "numeric",
-      "createdAt": "2026-11-30T02:02:29.509537",
-      "updatedAt": "2026-11-30T02:02:29.523113"
+      "createdAt": "2026-11-30T02:29:02.218324",
+      "updatedAt": "2026-11-30T02:29:02.231227"
      },
      {
-      "id": "ef29b5e2-e276-470c-84fa-5c6c5501acfe",
+      "id": "15051c6e-087b-412e-802f-3513e4b1e4c4",
       "model": "Sample Grinder 38",
       "burrType": "conical",
       "archived": false,
       "settingType": "numeric",
       "settingSmallStep": 0.5,
       "settingBigStep": 2,
-      "createdAt": "2026-11-30T02:02:29.497319",
-      "updatedAt": "2026-11-30T02:02:29.497319"
+      "createdAt": "2026-11-30T02:29:02.210807",
+      "updatedAt": "2026-11-30T02:29:02.210807"
      },
      {
-      "id": "de1ecae5-e6aa-4367-a754-d14cca68df65",
+      "id": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
       "model": "Sample Grinder 64",
       "archived": false,
       "settingType": "numeric",
-      "createdAt": "2026-11-30T02:02:29.488564",
-      "updatedAt": "2026-11-30T02:02:29.488564"
+      "createdAt": "2026-11-30T02:29:02.200652",
+      "updatedAt": "2026-11-30T02:29:02.200652"
      }
     ]
    }
@@ -280,20 +280,20 @@
   {
    "request": {
     "method": "GET",
-    "path": "/grinders/ef29b5e2-e276-470c-84fa-5c6c5501acfe"
+    "path": "/grinders/15051c6e-087b-412e-802f-3513e4b1e4c4"
    },
    "answer": {
     "status": 200,
     "body": {
-     "id": "ef29b5e2-e276-470c-84fa-5c6c5501acfe",
+     "id": "15051c6e-087b-412e-802f-3513e4b1e4c4",
      "model": "Sample Grinder 38",
      "burrType": "conical",
      "archived": false,
      "settingType": "numeric",
      "settingSmallStep": 0.5,
      "settingBigStep": 2,
-     "createdAt": "2026-11-30T02:02:29.497319",
-     "updatedAt": "2026-11-30T02:02:29.497319"
+     "createdAt": "2026-11-30T02:29:02.210807",
+     "updatedAt": "2026-11-30T02:29:02.210807"
     }
    }
   },
@@ -312,18 +312,18 @@
   {
    "request": {
     "method": "GET",
-    "path": "/bean-batches/58c7f95f-310f-46f5-bcd8-2e7103af016b"
+    "path": "/bean-batches/7be21488-2bf5-414a-b10e-933a6a7c80b1"
    },
    "answer": {
     "status": 200,
     "body": {
-     "id": "58c7f95f-310f-46f5-bcd8-2e7103af016b",
-     "beanId": "6d645c71-04c4-4255-b474-9aa1fc37378e",
+     "id": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+     "beanId": "75c4ea1f-25a8-44a9-964f-9f81c56e2999",
      "roastDate": "2026-10-28T00:00:00.000Z",
      "frozen": false,
      "archived": false,
-     "createdAt": "2026-11-30T02:02:29.405422",
-     "updatedAt": "2026-11-30T02:02:29.405422"
+     "createdAt": "2026-11-30T02:29:02.149802",
+     "updatedAt": "2026-11-30T02:29:02.149802"
     }
    }
   }

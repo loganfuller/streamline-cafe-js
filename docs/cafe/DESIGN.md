@@ -710,11 +710,11 @@ What no layer can show stays a check on a real tablet: its WebView, a real soft 
   - a firmware flash from Settings, which leaving the page cancels, and during which the DE1 says it is asleep;
   - a hold on Sleep that closed Decaid, whose return is still pending: a fresh page takes its own load for that return and wakes the Machine, with no one there.
 
-At a Location on Decent Sync, the skin needs Decaid v0.9.2 or later, DYE2 v0.1.40 or later, and a Decent Sync release that follows the Streamline version the skin is built on.
+At a Location on Decent Sync, the skin needs Decaid v0.9.2 or later (v0.9.3 or later beside Decent Sync v1.13.0 or later, whose server refuses an older tablet), DYE2 v0.1.40 or later, and a Decent Sync release that follows the Streamline version the skin is built on.
 
 **Scanning a batch's QR code** ([Scanning a batch's QR code](#scanning-a-batchs-qr-code)) needs more: Decent Sync's plugin and server of the release after v1.14.0, the first with the `scan` request (loganfuller/decent-sync#708), and "Live camera access" turned on for the skin in Decaid. On anything older the dialog has no scan button, and nothing else changes.
 
-**Ask** ([Ask](#ask)) needs Decent Sync's plugin and server v1.16.0 or later, the first release to answer Questions (loganfuller/decent-sync#770, #771 and #772), and with it Decaid v0.9.3 or later, the oldest a Decent Sync server takes since v1.13.0. A person running the server sets a key for the model provider, and an Admin switches Questions on for the Location. On anything older, or with either missing, there is no Ask button, and nothing else changes. Until v1.16.0 is tagged, the real stack pins the commit of Decent Sync's `main` it is being built from (`TESTING.md`, "The real stack").
+**Ask** ([Ask](#ask)) needs Decent Sync's plugin and server v1.16.0 or later, the first release to answer Questions (loganfuller/decent-sync#770, #771 and #772), and with it Decaid v0.9.3 or later, the oldest a Decent Sync server takes since v1.13.0. A person running the server sets a key for the model provider, and an Admin switches Questions on for the Location. On anything older, or with either missing, there is no Ask button, and nothing else changes.
 
 ## Order of work
 

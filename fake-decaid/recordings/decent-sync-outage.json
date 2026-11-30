@@ -3,8 +3,7 @@
   "decaid": "0.9.3",
   "dye2": "0.1.43",
   "streamline": "0.2.34",
-  "decentSync": "1.15.2",
-  "decentSyncCommit": "eba5cf8794be4a1cf995ceeda533cbfdd78ce9f0"
+  "decentSync": "1.16.0"
  },
  "rule": "fake-decaid/decent-sync.js",
  "about": "The server out of reach: a push as the connection goes; status refused unreachable, not connected; a slotted Recipe's reference answered from the tablet's copy; the list, a Shot, a choice and another Machine's edit refused; the tablet's own Shot still edited through Decaid; a push as it comes back, and one for the copy that changed meanwhile.",
@@ -12,7 +11,7 @@
  "socket": "/ws/v1/plugins/decent-sync.reaplugin/changes",
  "given": {
   "workflow": {
-   "id": "cdcb7a2d-0f88-4ce0-b53d-895134faabf5",
+   "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
    "name": "Workflow",
    "description": "Description",
    "profile": {
@@ -159,11 +158,11 @@
    "context": {
     "targetDoseWeight": 18,
     "targetYield": 40,
-    "grinderId": "de1ecae5-e6aa-4367-a754-d14cca68df65",
+    "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
     "grinderModel": "Sample Grinder 64",
     "grinderSetting": "2.1",
     "grinderRpm": 900,
-    "beanBatchId": "58c7f95f-310f-46f5-bcd8-2e7103af016b",
+    "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
     "coffeeName": "Sample Single Origin",
     "coffeeRoaster": "Sample Roasters",
     "baristaName": "Sample Barista",
@@ -204,15 +203,15 @@
  "steps": [
   {
    "event": "sync-choose-reference",
-   "recipe": "recipe-mx2mhyzr2ubu",
-   "shot": "ac8374d7-f1e3-4f56-a6da-ac34568c9807",
+   "recipe": "recipe-mx2ng3y12v77",
+   "shot": "fef19b85-32fe-4630-805e-8037e227dae9",
    "pushes": [
     {
      "what": "reference",
      "recipe": {
-      "id": "ca2b0a16-ea78-45ab-8e8f-9a51cd184685",
+      "id": "28057d54-6d10-4c57-8678-6468989ace4c",
       "name": "House espresso",
-      "recordId": "recipe-mx2mhyzr2ubu"
+      "recordId": "recipe-mx2ng3y12v77"
      }
     }
    ]
@@ -249,27 +248,27 @@
   {
    "request": {
     "method": "GET",
-    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2mhyzr2ubu"
+    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2ng3y12v77"
    },
    "answer": {
     "status": 200,
     "body": {
      "recipe": {
-      "id": "ca2b0a16-ea78-45ab-8e8f-9a51cd184685",
+      "id": "28057d54-6d10-4c57-8678-6468989ace4c",
       "name": "House espresso",
-      "recordId": "recipe-mx2mhyzr2ubu"
+      "recordId": "recipe-mx2ng3y12v77"
      },
      "reference": {
       "shot": {
-       "id": "ac8374d7-f1e3-4f56-a6da-ac34568c9807",
+       "id": "fef19b85-32fe-4630-805e-8037e227dae9",
        "workflow": {
-        "id": "cdcb7a2d-0f88-4ce0-b53d-895134faabf5",
+        "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
         "name": "Workflow",
         "context": {
          "extras": {
           "dye": {
            "v": 1,
-           "recipeId": "recipe-mx2mhz15ww4e",
+           "recipeId": "recipe-mx2ng3z6bz39",
            "selection": null
           },
           "rpm": null,
@@ -280,11 +279,11 @@
           "feedRate": null,
           "basketName": "18 g sample basket"
          },
-         "grinderId": "de1ecae5-e6aa-4367-a754-d14cca68df65",
+         "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
          "coffeeName": "Sample Single Origin",
          "grinderRpm": 900,
          "baristaName": "Sample Barista",
-         "beanBatchId": "58c7f95f-310f-46f5-bcd8-2e7103af016b",
+         "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
          "targetYield": 40,
          "grinderModel": "Sample Grinder 64",
          "coffeeRoaster": "Sample Roasters",
@@ -458,9 +457,9 @@
          "targetTemperature": 150
         }
        },
-       "createdAt": "2026-11-30T02:07:11.811674Z",
-       "timestamp": "2026-11-30T02:07:05.908221",
-       "updatedAt": "2026-11-30T02:07:11.811674Z",
+       "createdAt": "2026-11-30T02:33:45.334837Z",
+       "timestamp": "2026-11-30T02:33:39.434971",
+       "updatedAt": "2026-11-30T02:33:45.334837Z",
        "stopReason": "apiStop",
        "annotations": {
         "actualDoseWeight": 18
@@ -470,8 +469,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:05.801925",
-          "timerValue": 18200,
+          "timestamp": "2026-11-30T02:33:39.332316",
+          "timerValue": 18782,
           "weightFlow": 0
          },
          "volume": 0,
@@ -482,7 +481,7 @@
            "substate": "preparingForShot"
           },
           "pressure": 0.2491186328365433,
-          "timestamp": "2026-11-30T02:07:05.907986",
+          "timestamp": "2026-11-30T02:33:39.434742",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 92,
@@ -497,8 +496,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:05.801925",
-          "timerValue": 18200,
+          "timestamp": "2026-11-30T02:33:39.332316",
+          "timerValue": 18782,
           "weightFlow": 0
          },
          "volume": 0,
@@ -509,7 +508,7 @@
            "substate": "preparingForShot"
           },
           "pressure": 0.38651637932906047,
-          "timestamp": "2026-11-30T02:07:06.004487",
+          "timestamp": "2026-11-30T02:33:39.534002",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 92,
@@ -524,7 +523,7 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.004480",
+          "timestamp": "2026-11-30T02:33:39.533994",
           "timerValue": null,
           "weightFlow": 0
          },
@@ -536,7 +535,7 @@
            "substate": "preparingForShot"
           },
           "pressure": 0.505808173142,
-          "timestamp": "2026-11-30T02:07:06.106384",
+          "timestamp": "2026-11-30T02:33:39.634750",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 92,
@@ -551,7 +550,7 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.202290",
+          "timestamp": "2026-11-30T02:33:39.729046",
           "timerValue": null,
           "weightFlow": 0
          },
@@ -563,7 +562,7 @@
            "substate": "preparingForShot"
           },
           "pressure": 0.603104755016371,
-          "timestamp": "2026-11-30T02:07:06.207616",
+          "timestamp": "2026-11-30T02:33:39.731967",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 92,
@@ -578,7 +577,7 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.202290",
+          "timestamp": "2026-11-30T02:33:39.729046",
           "timerValue": null,
           "weightFlow": 0
          },
@@ -590,7 +589,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.6795680936113293,
-          "timestamp": "2026-11-30T02:07:06.315298",
+          "timestamp": "2026-11-30T02:33:39.836786",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 76.52454239228791,
@@ -605,8 +604,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.397925",
-          "timerValue": 82,
+          "timestamp": "2026-11-30T02:33:39.729046",
+          "timerValue": null,
           "weightFlow": 0
          },
          "volume": 0,
@@ -617,7 +616,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.7383654315483063,
-          "timestamp": "2026-11-30T02:07:06.408060",
+          "timestamp": "2026-11-30T02:33:39.932179",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 77.03188823949412,
@@ -632,8 +631,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.397925",
-          "timerValue": 82,
+          "timestamp": "2026-11-30T02:33:39.932171",
+          "timerValue": 95,
           "weightFlow": 0
          },
          "volume": 0,
@@ -644,7 +643,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.783137060532783,
-          "timestamp": "2026-11-30T02:07:06.511637",
+          "timestamp": "2026-11-30T02:33:40.034627",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 77.52260131142465,
@@ -659,8 +658,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.397925",
-          "timerValue": 82,
+          "timestamp": "2026-11-30T02:33:39.932171",
+          "timerValue": 95,
           "weightFlow": 0
          },
          "volume": 0,
@@ -671,7 +670,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8172914896652638,
-          "timestamp": "2026-11-30T02:07:06.605291",
+          "timestamp": "2026-11-30T02:33:40.134100",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 77.99722689531283,
@@ -686,8 +685,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.605284",
-          "timerValue": 289,
+          "timestamp": "2026-11-30T02:33:40.134092",
+          "timerValue": 296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -698,7 +697,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8437364816861622,
-          "timestamp": "2026-11-30T02:07:06.706721",
+          "timestamp": "2026-11-30T02:33:40.236359",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 78.45629240175018,
@@ -713,8 +712,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.797477",
-          "timerValue": 481,
+          "timestamp": "2026-11-30T02:33:40.134092",
+          "timerValue": 296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -725,7 +724,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8648270857823744,
-          "timestamp": "2026-11-30T02:07:06.806231",
+          "timestamp": "2026-11-30T02:33:40.334105",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 78.90030795075229,
@@ -740,8 +739,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.797477",
-          "timerValue": 481,
+          "timestamp": "2026-11-30T02:33:40.334096",
+          "timerValue": 496,
           "weightFlow": 0
          },
          "volume": 0,
@@ -752,7 +751,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8824116114519285,
-          "timestamp": "2026-11-30T02:07:06.915294",
+          "timestamp": "2026-11-30T02:33:40.434790",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 79.3297669386115,
@@ -767,8 +766,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.995619",
-          "timerValue": 679,
+          "timestamp": "2026-11-30T02:33:40.334096",
+          "timerValue": 496,
           "weightFlow": 0
          },
          "volume": 0,
@@ -779,7 +778,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8979132649361311,
-          "timestamp": "2026-11-30T02:07:07.009224",
+          "timestamp": "2026-11-30T02:33:40.534116",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 79.74514658616562,
@@ -794,8 +793,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.995619",
-          "timerValue": 679,
+          "timestamp": "2026-11-30T02:33:40.534106",
+          "timerValue": 696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -806,7 +805,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9124167907374098,
-          "timestamp": "2026-11-30T02:07:07.107636",
+          "timestamp": "2026-11-30T02:33:40.634825",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 80.14690846909251,
@@ -821,8 +820,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.199250",
-          "timerValue": 883,
+          "timestamp": "2026-11-30T02:33:40.534106",
+          "timerValue": 696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -833,7 +832,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9267465730840303,
-          "timestamp": "2026-11-30T02:07:07.205705",
+          "timestamp": "2026-11-30T02:33:40.734162",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 80.53549903081937,
@@ -848,8 +847,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.199250",
-          "timerValue": 883,
+          "timestamp": "2026-11-30T02:33:40.734151",
+          "timerValue": 897,
           "weightFlow": 0
          },
          "volume": 0,
@@ -860,7 +859,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9415315365137102,
-          "timestamp": "2026-11-30T02:07:07.304677",
+          "timestamp": "2026-11-30T02:33:40.832589",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 80.91135007861693,
@@ -875,8 +874,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.397197",
-          "timerValue": 1081,
+          "timestamp": "2026-11-30T02:33:40.734151",
+          "timerValue": 897,
           "weightFlow": 0
          },
          "volume": 0,
@@ -887,7 +886,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9572565045878922,
-          "timestamp": "2026-11-30T02:07:07.405629",
+          "timestamp": "2026-11-30T02:33:40.933035",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 81.27487926342977,
@@ -902,8 +901,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.397197",
-          "timerValue": 1081,
+          "timestamp": "2026-11-30T02:33:40.933023",
+          "timerValue": 1095,
           "weightFlow": 0
          },
          "volume": 0,
@@ -914,7 +913,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9743015388313097,
-          "timestamp": "2026-11-30T02:07:07.512641",
+          "timestamp": "2026-11-30T02:33:41.037059",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 81.62649054397585,
@@ -929,8 +928,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.595033",
-          "timerValue": 1279,
+          "timestamp": "2026-11-30T02:33:40.933023",
+          "timerValue": 1095,
           "weightFlow": 0
          },
          "volume": 0,
@@ -941,7 +940,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9929713778816791,
-          "timestamp": "2026-11-30T02:07:07.605904",
+          "timestamp": "2026-11-30T02:33:41.134057",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 81.9665746356311,
@@ -956,8 +955,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.595033",
-          "timerValue": 1279,
+          "timestamp": "2026-11-30T02:33:41.134045",
+          "timerValue": 1296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -968,7 +967,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.0135170878163202,
-          "timestamp": "2026-11-30T02:07:07.715235",
+          "timestamp": "2026-11-30T02:33:41.233616",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 82.29550944459787,
@@ -983,8 +982,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.795456",
-          "timerValue": 1479,
+          "timestamp": "2026-11-30T02:33:41.134045",
+          "timerValue": 1296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -995,7 +994,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.0361517709654253,
-          "timestamp": "2026-11-30T02:07:07.807206",
+          "timestamp": "2026-11-30T02:33:41.333389",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 82.6136604878395,
@@ -1010,8 +1009,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.795456",
-          "timerValue": 1479,
+          "timestamp": "2026-11-30T02:33:41.333378",
+          "timerValue": 1496,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1022,7 +1021,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.0610618420606255,
-          "timestamp": "2026-11-30T02:07:07.908089",
+          "timestamp": "2026-11-30T02:33:41.436350",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 82.92138129924794,
@@ -1037,8 +1036,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.003072",
-          "timerValue": 1687,
+          "timestamp": "2026-11-30T02:33:41.333378",
+          "timerValue": 1496,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1049,7 +1048,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.0884150522904463,
-          "timestamp": "2026-11-30T02:07:08.005465",
+          "timestamp": "2026-11-30T02:33:41.534126",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 83.21901382249558,
@@ -1064,8 +1063,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.003072",
-          "timerValue": 1687,
+          "timestamp": "2026-11-30T02:33:41.534112",
+          "timerValue": 1696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1076,7 +1075,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.118366158285152,
-          "timestamp": "2026-11-30T02:07:08.105731",
+          "timestamp": "2026-11-30T02:33:41.632022",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 83.50688879100778,
@@ -1091,8 +1090,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.201298",
-          "timerValue": 1885,
+          "timestamp": "2026-11-30T02:33:41.534112",
+          "timerValue": 1696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1103,7 +1102,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.1510609032665413,
-          "timestamp": "2026-11-30T02:07:08.206138",
+          "timestamp": "2026-11-30T02:33:41.734008",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 83.78532609547852,
@@ -1118,8 +1117,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.201298",
-          "timerValue": 1885,
+          "timestamp": "2026-11-30T02:33:41.733999",
+          "timerValue": 1896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1130,7 +1129,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.186638798750016,
-          "timestamp": "2026-11-30T02:07:08.311302",
+          "timestamp": "2026-11-30T02:33:41.834691",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 84.05463513933745,
@@ -1145,8 +1144,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.398144",
-          "timerValue": 2082,
+          "timestamp": "2026-11-30T02:33:41.733999",
+          "timerValue": 1896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1157,7 +1156,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.2252350598087474,
-          "timestamp": "2026-11-30T02:07:08.407945",
+          "timestamp": "2026-11-30T02:33:41.934066",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 84.3151151825632,
@@ -1172,8 +1171,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.398144",
-          "timerValue": 2082,
+          "timestamp": "2026-11-30T02:33:41.934058",
+          "timerValue": 2096,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1184,7 +1183,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.2669819465010999,
-          "timestamp": "2026-11-30T02:07:08.510139",
+          "timestamp": "2026-11-30T02:33:42.037061",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 84.56705567422541,
@@ -1199,8 +1198,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.398144",
-          "timerValue": 2082,
+          "timestamp": "2026-11-30T02:33:41.934058",
+          "timerValue": 2096,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1211,7 +1210,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.312009690734367,
-          "timestamp": "2026-11-30T02:07:08.605313",
+          "timestamp": "2026-11-30T02:33:42.134080",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 84.81073657412445,
@@ -1226,8 +1225,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.605305",
-          "timerValue": 2289,
+          "timestamp": "2026-11-30T02:33:42.134058",
+          "timerValue": 2296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1238,7 +1237,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.360447134933301,
-          "timestamp": "2026-11-30T02:07:08.707475",
+          "timestamp": "2026-11-30T02:33:42.237066",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.04642866388674,
@@ -1253,8 +1252,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.802870",
-          "timerValue": 2487,
+          "timestamp": "2026-11-30T02:33:42.329128",
+          "timerValue": 2491,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1265,7 +1264,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.4124221710831693,
-          "timestamp": "2026-11-30T02:07:08.805574",
+          "timestamp": "2026-11-30T02:33:42.331958",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.27439384786109,
@@ -1280,8 +1279,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.802870",
-          "timerValue": 2487,
+          "timestamp": "2026-11-30T02:33:42.329128",
+          "timerValue": 2491,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1292,7 +1291,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.4680620419256618,
-          "timestamp": "2026-11-30T02:07:08.915311",
+          "timestamp": "2026-11-30T02:33:42.432085",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.49488544415041,
@@ -1307,8 +1306,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.994927",
-          "timerValue": 2679,
+          "timestamp": "2026-11-30T02:33:42.329128",
+          "timerValue": 2491,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1319,7 +1318,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.5274935472218483,
-          "timestamp": "2026-11-30T02:07:09.005037",
+          "timestamp": "2026-11-30T02:33:42.534024",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.70814846610243,
@@ -1334,8 +1333,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.994927",
-          "timerValue": 2679,
+          "timestamp": "2026-11-30T02:33:42.534016",
+          "timerValue": 2696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1346,7 +1345,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.5908431847875895,
-          "timestamp": "2026-11-30T02:07:09.107262",
+          "timestamp": "2026-11-30T02:33:42.635072",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.91441989457186,
@@ -1361,8 +1360,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.994927",
-          "timerValue": 2679,
+          "timestamp": "2026-11-30T02:33:42.728986",
+          "timerValue": 2891,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1373,7 +1372,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.6582372468013418,
-          "timestamp": "2026-11-30T02:07:09.205321",
+          "timestamp": "2026-11-30T02:33:42.732036",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.11392894125692,
@@ -1388,8 +1387,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.205312",
-          "timerValue": 2889,
+          "timestamp": "2026-11-30T02:33:42.728986",
+          "timerValue": 2891,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1400,7 +1399,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.7298018854945607,
-          "timestamp": "2026-11-30T02:07:09.315337",
+          "timestamp": "2026-11-30T02:33:42.835429",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.30689730340254,
@@ -1415,8 +1414,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.205312",
-          "timerValue": 2889,
+          "timestamp": "2026-11-30T02:33:42.728986",
+          "timerValue": 2891,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1427,7 +1426,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.8056631579148725,
-          "timestamp": "2026-11-30T02:07:09.405273",
+          "timestamp": "2026-11-30T02:33:42.931976",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.4935394101534,
@@ -1442,8 +1441,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.405266",
-          "timerValue": 3089,
+          "timestamp": "2026-11-30T02:33:42.931968",
+          "timerValue": 3094,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1454,7 +1453,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.8859470564037255,
-          "timestamp": "2026-11-30T02:07:09.506648",
+          "timestamp": "2026-11-30T02:33:43.037076",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.67406266083073,
@@ -1469,8 +1468,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.601526",
-          "timerValue": 3285,
+          "timestamp": "2026-11-30T02:33:42.931968",
+          "timerValue": 3094,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1481,7 +1480,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.9707795293331078,
-          "timestamp": "2026-11-30T02:07:09.606252",
+          "timestamp": "2026-11-30T02:33:43.134014",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.84866765539718,
@@ -1496,8 +1495,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.601526",
-          "timerValue": 3285,
+          "timestamp": "2026-11-30T02:33:43.134005",
+          "timerValue": 3296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1508,7 +1507,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.0602864952064253,
-          "timestamp": "2026-11-30T02:07:09.706565",
+          "timestamp": "2026-11-30T02:33:43.234735",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.01754841736644,
@@ -1523,8 +1522,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.798645",
-          "timerValue": 3482,
+          "timestamp": "2026-11-30T02:33:43.330562",
+          "timerValue": 3493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1535,7 +1534,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.154593852242449,
-          "timestamp": "2026-11-30T02:07:09.807698",
+          "timestamp": "2026-11-30T02:33:43.332009",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.18089260940476,
@@ -1550,8 +1549,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.798645",
-          "timerValue": 3482,
+          "timestamp": "2026-11-30T02:33:43.330562",
+          "timerValue": 3493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1562,7 +1561,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.253827484886705,
-          "timestamp": "2026-11-30T02:07:09.909776",
+          "timestamp": "2026-11-30T02:33:43.437094",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.33888174186447,
@@ -1577,8 +1576,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.998274",
-          "timerValue": 3682,
+          "timestamp": "2026-11-30T02:33:43.330562",
+          "timerValue": 3493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1589,7 +1588,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.3581132682339865,
-          "timestamp": "2026-11-30T02:07:10.009623",
+          "timestamp": "2026-11-30T02:33:43.534130",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.49169137448067,
@@ -1604,8 +1603,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.998274",
-          "timerValue": 3682,
+          "timestamp": "2026-11-30T02:33:43.534117",
+          "timerValue": 3696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1616,7 +1615,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.4675770710313922,
-          "timestamp": "2026-11-30T02:07:10.105622",
+          "timestamp": "2026-11-30T02:33:43.634083",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.6394913114558,
@@ -1631,8 +1630,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.197566",
-          "timerValue": 3881,
+          "timestamp": "2026-11-30T02:33:43.534117",
+          "timerValue": 3696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1643,7 +1642,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.5823447577171335,
-          "timestamp": "2026-11-30T02:07:10.208250",
+          "timestamp": "2026-11-30T02:33:43.733953",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.78244579014837,
@@ -1658,8 +1657,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.197566",
-          "timerValue": 3881,
+          "timestamp": "2026-11-30T02:33:43.733941",
+          "timerValue": 3896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1670,7 +1669,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.7025421898045394,
-          "timestamp": "2026-11-30T02:07:10.305711",
+          "timestamp": "2026-11-30T02:33:43.837037",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.92071366357584,
@@ -1685,8 +1684,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.398487",
-          "timerValue": 4082,
+          "timestamp": "2026-11-30T02:33:43.733941",
+          "timerValue": 3896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1697,7 +1696,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.828295226821496,
-          "timestamp": "2026-11-30T02:07:10.405650",
+          "timestamp": "2026-11-30T02:33:43.934036",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 88.05444857693429,
@@ -1712,8 +1711,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.398487",
-          "timerValue": 4082,
+          "timestamp": "2026-11-30T02:33:43.934028",
+          "timerValue": 4096,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1724,7 +1723,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.9597297269480918,
-          "timestamp": "2026-11-30T02:07:10.506207",
+          "timestamp": "2026-11-30T02:33:44.034797",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 88.18379913833117,
@@ -1739,8 +1738,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.595642",
-          "timerValue": 4279,
+          "timestamp": "2026-11-30T02:33:44.130343",
+          "timerValue": 4293,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1751,7 +1750,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3.0969715474494257,
-          "timestamp": "2026-11-30T02:07:10.606102",
+          "timestamp": "2026-11-30T02:33:44.132028",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 88.3089090839206,
@@ -1766,8 +1765,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.595642",
-          "timerValue": 4279,
+          "timestamp": "2026-11-30T02:33:44.130343",
+          "timerValue": 4293,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1778,7 +1777,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3.2401465449693836,
-          "timestamp": "2026-11-30T02:07:10.715298",
+          "timestamp": "2026-11-30T02:33:44.237073",
           "targetFlow": 8,
           "profileFrame": 1,
           "mixTemperature": 88.42991743762512,
@@ -1793,8 +1792,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.595642",
-          "timerValue": 4279,
+          "timestamp": "2026-11-30T02:33:44.130343",
+          "timerValue": 4293,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1805,7 +1804,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3.389380575730058,
-          "timestamp": "2026-11-30T02:07:10.803684",
+          "timestamp": "2026-11-30T02:33:44.330688",
           "targetFlow": 8,
           "profileFrame": 2,
           "mixTemperature": 88.54695866562096,
@@ -1820,8 +1819,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.803673",
-          "timerValue": 4488,
+          "timestamp": "2026-11-30T02:33:44.330668",
+          "timerValue": 4493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1832,7 +1831,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:10.906494",
+          "timestamp": "2026-11-30T02:33:44.437168",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 83.66016282575873,
@@ -1847,8 +1846,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.996063",
-          "timerValue": 4680,
+          "timestamp": "2026-11-30T02:33:44.330668",
+          "timerValue": 4493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1859,7 +1858,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.008999",
+          "timestamp": "2026-11-30T02:33:44.532354",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 83.76965571208551,
@@ -1874,8 +1873,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.996063",
-          "timerValue": 4680,
+          "timestamp": "2026-11-30T02:33:44.532337",
+          "timerValue": 4695,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1886,7 +1885,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.109549",
+          "timestamp": "2026-11-30T02:33:44.634545",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 83.87555899462903,
@@ -1901,8 +1900,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.195426",
-          "timerValue": 4879,
+          "timestamp": "2026-11-30T02:33:44.532337",
+          "timerValue": 4695,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1913,7 +1912,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.208013",
+          "timestamp": "2026-11-30T02:33:44.733948",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 83.97799035459902,
@@ -1928,8 +1927,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.195426",
-          "timerValue": 4879,
+          "timestamp": "2026-11-30T02:33:44.733934",
+          "timerValue": 4896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1940,7 +1939,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.307057",
+          "timestamp": "2026-11-30T02:33:44.837310",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.07706361515625,
@@ -1955,8 +1954,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.195426",
-          "timerValue": 4879,
+          "timestamp": "2026-11-30T02:33:44.928886",
+          "timerValue": 5091,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1967,7 +1966,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.405278",
+          "timestamp": "2026-11-30T02:33:44.931941",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.17288886789446,
@@ -1982,8 +1981,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.405271",
-          "timerValue": 5089,
+          "timestamp": "2026-11-30T02:33:44.928886",
+          "timerValue": 5091,
           "weightFlow": 0
          },
          "volume": 0,
@@ -1994,7 +1993,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.511679",
+          "timestamp": "2026-11-30T02:33:45.036540",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.2655725951756,
@@ -2009,8 +2008,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.405271",
-          "timerValue": 5089,
+          "timestamp": "2026-11-30T02:33:44.928886",
+          "timerValue": 5091,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2021,7 +2020,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.605295",
+          "timestamp": "2026-11-30T02:33:45.134119",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.35521778845461,
@@ -2036,8 +2035,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.605288",
-          "timerValue": 5289,
+          "timestamp": "2026-11-30T02:33:45.134104",
+          "timerValue": 5296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2048,7 +2047,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.707112",
+          "timestamp": "2026-11-30T02:33:45.237094",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.4419240627249,
@@ -2062,15 +2061,15 @@
        ]
       },
       "recipe": {
-       "id": "741c5dcd-99e6-4479-91d4-711b92a9f4eb",
+       "id": "f0bac353-a955-4fd5-8df2-4462cd484f7f",
        "name": "Single origin",
-       "recordId": "recipe-mx2mhz15ww4e"
+       "recordId": "recipe-mx2ng3z6bz39"
       },
       "referenceOf": [
        {
-        "id": "ca2b0a16-ea78-45ab-8e8f-9a51cd184685",
+        "id": "28057d54-6d10-4c57-8678-6468989ace4c",
         "name": "House espresso",
-        "recordId": "recipe-mx2mhyzr2ubu"
+        "recordId": "recipe-mx2ng3y12v77"
        }
       ],
       "rating": null,
@@ -2085,15 +2084,15 @@
   {
    "request": {
     "method": "GET",
-    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2mhz26avox"
+    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2ng40oqi5o"
    },
    "answer": {
     "status": 200,
     "body": {
      "recipe": {
-      "id": "5a94aa72-c94c-46ea-93c8-9945c0f0a9cd",
+      "id": "f4b57e10-631b-43ed-a89e-4def3a1a3f66",
       "name": "Decaf",
-      "recordId": "recipe-mx2mhz26avox"
+      "recordId": "recipe-mx2ng40oqi5o"
      },
      "reference": null,
      "source": "tablet"
@@ -2132,7 +2131,7 @@
   {
    "request": {
     "method": "GET",
-    "path": "/plugins/decent-sync.reaplugin/shot?id=11e0624b-9525-48fa-a8a6-f6701691de19"
+    "path": "/plugins/decent-sync.reaplugin/shot?id=45b25f71-b187-41ed-9015-3120de448563"
    },
    "answer": {
     "status": 503,
@@ -2146,9 +2145,9 @@
   {
    "request": {
     "method": "PUT",
-    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2mhyzr2ubu",
+    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2ng3y12v77",
     "body": {
-     "shotId": "53e46ef1-61e0-422e-bc5e-2cb87aea2352"
+     "shotId": "ec881262-6c3b-477f-a5d5-c60af54d4492"
     }
    },
    "answer": {
@@ -2163,7 +2162,7 @@
   {
    "request": {
     "method": "PUT",
-    "path": "/plugins/decent-sync.reaplugin/shot?id=ac8374d7-f1e3-4f56-a6da-ac34568c9807",
+    "path": "/plugins/decent-sync.reaplugin/shot?id=fef19b85-32fe-4630-805e-8037e227dae9",
     "body": {
      "rating": 6
     }
@@ -2180,7 +2179,7 @@
   {
    "request": {
     "method": "PUT",
-    "path": "/plugins/decent-sync.reaplugin/shot?id=11e0624b-9525-48fa-a8a6-f6701691de19",
+    "path": "/plugins/decent-sync.reaplugin/shot?id=45b25f71-b187-41ed-9015-3120de448563",
     "body": {
      "rating": 5
     }
@@ -2204,9 +2203,9 @@
     {
      "what": "reference",
      "recipe": {
-      "id": "ca2b0a16-ea78-45ab-8e8f-9a51cd184685",
+      "id": "28057d54-6d10-4c57-8678-6468989ace4c",
       "name": "House espresso",
-      "recordId": "recipe-mx2mhyzr2ubu"
+      "recordId": "recipe-mx2ng3y12v77"
      }
     }
    ]
@@ -2222,11 +2221,11 @@
      "connected": true,
      "served": true,
      "machine": {
-      "id": "01a22a34-2c84-72ac-ac06-063727861c06",
+      "id": "01a22a4c-8357-71f1-a2c9-1edb04ab1ffe",
       "name": "Sample Machine"
      },
      "location": {
-      "id": "01a22a34-2c40-77cd-9a65-c02730558bce",
+      "id": "01a22a4c-811a-71fe-b242-8f9ced8f7af6",
       "name": "Sample Cafe"
      },
      "scan": true,
@@ -2238,27 +2237,27 @@
   {
    "request": {
     "method": "GET",
-    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2mhyzr2ubu"
+    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2ng3y12v77"
    },
    "answer": {
     "status": 200,
     "body": {
      "recipe": {
-      "id": "ca2b0a16-ea78-45ab-8e8f-9a51cd184685",
+      "id": "28057d54-6d10-4c57-8678-6468989ace4c",
       "name": "House espresso",
-      "recordId": "recipe-mx2mhyzr2ubu"
+      "recordId": "recipe-mx2ng3y12v77"
      },
      "reference": {
       "shot": {
-       "id": "ac8374d7-f1e3-4f56-a6da-ac34568c9807",
+       "id": "fef19b85-32fe-4630-805e-8037e227dae9",
        "workflow": {
-        "id": "cdcb7a2d-0f88-4ce0-b53d-895134faabf5",
+        "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
         "name": "Workflow",
         "context": {
          "extras": {
           "dye": {
            "v": 1,
-           "recipeId": "recipe-mx2mhz15ww4e",
+           "recipeId": "recipe-mx2ng3z6bz39",
            "selection": null
           },
           "rpm": null,
@@ -2269,11 +2268,11 @@
           "feedRate": null,
           "basketName": "18 g sample basket"
          },
-         "grinderId": "de1ecae5-e6aa-4367-a754-d14cca68df65",
+         "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
          "coffeeName": "Sample Single Origin",
          "grinderRpm": 900,
          "baristaName": "Sample Barista",
-         "beanBatchId": "58c7f95f-310f-46f5-bcd8-2e7103af016b",
+         "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
          "targetYield": 40,
          "grinderModel": "Sample Grinder 64",
          "coffeeRoaster": "Sample Roasters",
@@ -2447,9 +2446,9 @@
          "targetTemperature": 150
         }
        },
-       "createdAt": "2026-11-30T02:07:11.811674Z",
-       "timestamp": "2026-11-30T02:07:05.908221",
-       "updatedAt": "2026-11-30T02:09:48.204494Z",
+       "createdAt": "2026-11-30T02:33:45.334837Z",
+       "timestamp": "2026-11-30T02:33:39.434971",
+       "updatedAt": "2026-11-30T02:36:21.646250Z",
        "stopReason": "apiStop",
        "annotations": {
         "enjoyment": 6,
@@ -2460,8 +2459,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:05.801925",
-          "timerValue": 18200,
+          "timestamp": "2026-11-30T02:33:39.332316",
+          "timerValue": 18782,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2472,7 +2471,7 @@
            "substate": "preparingForShot"
           },
           "pressure": 0.2491186328365433,
-          "timestamp": "2026-11-30T02:07:05.907986",
+          "timestamp": "2026-11-30T02:33:39.434742",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 92,
@@ -2487,8 +2486,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:05.801925",
-          "timerValue": 18200,
+          "timestamp": "2026-11-30T02:33:39.332316",
+          "timerValue": 18782,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2499,7 +2498,7 @@
            "substate": "preparingForShot"
           },
           "pressure": 0.38651637932906047,
-          "timestamp": "2026-11-30T02:07:06.004487",
+          "timestamp": "2026-11-30T02:33:39.534002",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 92,
@@ -2514,7 +2513,7 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.004480",
+          "timestamp": "2026-11-30T02:33:39.533994",
           "timerValue": null,
           "weightFlow": 0
          },
@@ -2526,7 +2525,7 @@
            "substate": "preparingForShot"
           },
           "pressure": 0.505808173142,
-          "timestamp": "2026-11-30T02:07:06.106384",
+          "timestamp": "2026-11-30T02:33:39.634750",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 92,
@@ -2541,7 +2540,7 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.202290",
+          "timestamp": "2026-11-30T02:33:39.729046",
           "timerValue": null,
           "weightFlow": 0
          },
@@ -2553,7 +2552,7 @@
            "substate": "preparingForShot"
           },
           "pressure": 0.603104755016371,
-          "timestamp": "2026-11-30T02:07:06.207616",
+          "timestamp": "2026-11-30T02:33:39.731967",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 92,
@@ -2568,7 +2567,7 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.202290",
+          "timestamp": "2026-11-30T02:33:39.729046",
           "timerValue": null,
           "weightFlow": 0
          },
@@ -2580,7 +2579,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.6795680936113293,
-          "timestamp": "2026-11-30T02:07:06.315298",
+          "timestamp": "2026-11-30T02:33:39.836786",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 76.52454239228791,
@@ -2595,8 +2594,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.397925",
-          "timerValue": 82,
+          "timestamp": "2026-11-30T02:33:39.729046",
+          "timerValue": null,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2607,7 +2606,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.7383654315483063,
-          "timestamp": "2026-11-30T02:07:06.408060",
+          "timestamp": "2026-11-30T02:33:39.932179",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 77.03188823949412,
@@ -2622,8 +2621,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.397925",
-          "timerValue": 82,
+          "timestamp": "2026-11-30T02:33:39.932171",
+          "timerValue": 95,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2634,7 +2633,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.783137060532783,
-          "timestamp": "2026-11-30T02:07:06.511637",
+          "timestamp": "2026-11-30T02:33:40.034627",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 77.52260131142465,
@@ -2649,8 +2648,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.397925",
-          "timerValue": 82,
+          "timestamp": "2026-11-30T02:33:39.932171",
+          "timerValue": 95,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2661,7 +2660,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8172914896652638,
-          "timestamp": "2026-11-30T02:07:06.605291",
+          "timestamp": "2026-11-30T02:33:40.134100",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 77.99722689531283,
@@ -2676,8 +2675,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.605284",
-          "timerValue": 289,
+          "timestamp": "2026-11-30T02:33:40.134092",
+          "timerValue": 296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2688,7 +2687,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8437364816861622,
-          "timestamp": "2026-11-30T02:07:06.706721",
+          "timestamp": "2026-11-30T02:33:40.236359",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 78.45629240175018,
@@ -2703,8 +2702,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.797477",
-          "timerValue": 481,
+          "timestamp": "2026-11-30T02:33:40.134092",
+          "timerValue": 296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2715,7 +2714,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8648270857823744,
-          "timestamp": "2026-11-30T02:07:06.806231",
+          "timestamp": "2026-11-30T02:33:40.334105",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 78.90030795075229,
@@ -2730,8 +2729,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.797477",
-          "timerValue": 481,
+          "timestamp": "2026-11-30T02:33:40.334096",
+          "timerValue": 496,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2742,7 +2741,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8824116114519285,
-          "timestamp": "2026-11-30T02:07:06.915294",
+          "timestamp": "2026-11-30T02:33:40.434790",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 79.3297669386115,
@@ -2757,8 +2756,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.995619",
-          "timerValue": 679,
+          "timestamp": "2026-11-30T02:33:40.334096",
+          "timerValue": 496,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2769,7 +2768,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.8979132649361311,
-          "timestamp": "2026-11-30T02:07:07.009224",
+          "timestamp": "2026-11-30T02:33:40.534116",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 79.74514658616562,
@@ -2784,8 +2783,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:06.995619",
-          "timerValue": 679,
+          "timestamp": "2026-11-30T02:33:40.534106",
+          "timerValue": 696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2796,7 +2795,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9124167907374098,
-          "timestamp": "2026-11-30T02:07:07.107636",
+          "timestamp": "2026-11-30T02:33:40.634825",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 80.14690846909251,
@@ -2811,8 +2810,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.199250",
-          "timerValue": 883,
+          "timestamp": "2026-11-30T02:33:40.534106",
+          "timerValue": 696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2823,7 +2822,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9267465730840303,
-          "timestamp": "2026-11-30T02:07:07.205705",
+          "timestamp": "2026-11-30T02:33:40.734162",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 80.53549903081937,
@@ -2838,8 +2837,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.199250",
-          "timerValue": 883,
+          "timestamp": "2026-11-30T02:33:40.734151",
+          "timerValue": 897,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2850,7 +2849,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9415315365137102,
-          "timestamp": "2026-11-30T02:07:07.304677",
+          "timestamp": "2026-11-30T02:33:40.832589",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 80.91135007861693,
@@ -2865,8 +2864,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.397197",
-          "timerValue": 1081,
+          "timestamp": "2026-11-30T02:33:40.734151",
+          "timerValue": 897,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2877,7 +2876,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9572565045878922,
-          "timestamp": "2026-11-30T02:07:07.405629",
+          "timestamp": "2026-11-30T02:33:40.933035",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 81.27487926342977,
@@ -2892,8 +2891,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.397197",
-          "timerValue": 1081,
+          "timestamp": "2026-11-30T02:33:40.933023",
+          "timerValue": 1095,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2904,7 +2903,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9743015388313097,
-          "timestamp": "2026-11-30T02:07:07.512641",
+          "timestamp": "2026-11-30T02:33:41.037059",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 81.62649054397585,
@@ -2919,8 +2918,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.595033",
-          "timerValue": 1279,
+          "timestamp": "2026-11-30T02:33:40.933023",
+          "timerValue": 1095,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2931,7 +2930,7 @@
            "substate": "preinfusion"
           },
           "pressure": 0.9929713778816791,
-          "timestamp": "2026-11-30T02:07:07.605904",
+          "timestamp": "2026-11-30T02:33:41.134057",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 81.9665746356311,
@@ -2946,8 +2945,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.595033",
-          "timerValue": 1279,
+          "timestamp": "2026-11-30T02:33:41.134045",
+          "timerValue": 1296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2958,7 +2957,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.0135170878163202,
-          "timestamp": "2026-11-30T02:07:07.715235",
+          "timestamp": "2026-11-30T02:33:41.233616",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 82.29550944459787,
@@ -2973,8 +2972,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.795456",
-          "timerValue": 1479,
+          "timestamp": "2026-11-30T02:33:41.134045",
+          "timerValue": 1296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -2985,7 +2984,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.0361517709654253,
-          "timestamp": "2026-11-30T02:07:07.807206",
+          "timestamp": "2026-11-30T02:33:41.333389",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 82.6136604878395,
@@ -3000,8 +2999,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:07.795456",
-          "timerValue": 1479,
+          "timestamp": "2026-11-30T02:33:41.333378",
+          "timerValue": 1496,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3012,7 +3011,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.0610618420606255,
-          "timestamp": "2026-11-30T02:07:07.908089",
+          "timestamp": "2026-11-30T02:33:41.436350",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 82.92138129924794,
@@ -3027,8 +3026,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.003072",
-          "timerValue": 1687,
+          "timestamp": "2026-11-30T02:33:41.333378",
+          "timerValue": 1496,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3039,7 +3038,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.0884150522904463,
-          "timestamp": "2026-11-30T02:07:08.005465",
+          "timestamp": "2026-11-30T02:33:41.534126",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 83.21901382249558,
@@ -3054,8 +3053,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.003072",
-          "timerValue": 1687,
+          "timestamp": "2026-11-30T02:33:41.534112",
+          "timerValue": 1696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3066,7 +3065,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.118366158285152,
-          "timestamp": "2026-11-30T02:07:08.105731",
+          "timestamp": "2026-11-30T02:33:41.632022",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 83.50688879100778,
@@ -3081,8 +3080,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.201298",
-          "timerValue": 1885,
+          "timestamp": "2026-11-30T02:33:41.534112",
+          "timerValue": 1696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3093,7 +3092,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.1510609032665413,
-          "timestamp": "2026-11-30T02:07:08.206138",
+          "timestamp": "2026-11-30T02:33:41.734008",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 83.78532609547852,
@@ -3108,8 +3107,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.201298",
-          "timerValue": 1885,
+          "timestamp": "2026-11-30T02:33:41.733999",
+          "timerValue": 1896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3120,7 +3119,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.186638798750016,
-          "timestamp": "2026-11-30T02:07:08.311302",
+          "timestamp": "2026-11-30T02:33:41.834691",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 84.05463513933745,
@@ -3135,8 +3134,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.398144",
-          "timerValue": 2082,
+          "timestamp": "2026-11-30T02:33:41.733999",
+          "timerValue": 1896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3147,7 +3146,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.2252350598087474,
-          "timestamp": "2026-11-30T02:07:08.407945",
+          "timestamp": "2026-11-30T02:33:41.934066",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 84.3151151825632,
@@ -3162,8 +3161,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.398144",
-          "timerValue": 2082,
+          "timestamp": "2026-11-30T02:33:41.934058",
+          "timerValue": 2096,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3174,7 +3173,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.2669819465010999,
-          "timestamp": "2026-11-30T02:07:08.510139",
+          "timestamp": "2026-11-30T02:33:42.037061",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 84.56705567422541,
@@ -3189,8 +3188,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.398144",
-          "timerValue": 2082,
+          "timestamp": "2026-11-30T02:33:41.934058",
+          "timerValue": 2096,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3201,7 +3200,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.312009690734367,
-          "timestamp": "2026-11-30T02:07:08.605313",
+          "timestamp": "2026-11-30T02:33:42.134080",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 84.81073657412445,
@@ -3216,8 +3215,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.605305",
-          "timerValue": 2289,
+          "timestamp": "2026-11-30T02:33:42.134058",
+          "timerValue": 2296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3228,7 +3227,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.360447134933301,
-          "timestamp": "2026-11-30T02:07:08.707475",
+          "timestamp": "2026-11-30T02:33:42.237066",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.04642866388674,
@@ -3243,8 +3242,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.802870",
-          "timerValue": 2487,
+          "timestamp": "2026-11-30T02:33:42.329128",
+          "timerValue": 2491,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3255,7 +3254,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.4124221710831693,
-          "timestamp": "2026-11-30T02:07:08.805574",
+          "timestamp": "2026-11-30T02:33:42.331958",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.27439384786109,
@@ -3270,8 +3269,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.802870",
-          "timerValue": 2487,
+          "timestamp": "2026-11-30T02:33:42.329128",
+          "timerValue": 2491,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3282,7 +3281,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.4680620419256618,
-          "timestamp": "2026-11-30T02:07:08.915311",
+          "timestamp": "2026-11-30T02:33:42.432085",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.49488544415041,
@@ -3297,8 +3296,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.994927",
-          "timerValue": 2679,
+          "timestamp": "2026-11-30T02:33:42.329128",
+          "timerValue": 2491,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3309,7 +3308,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.5274935472218483,
-          "timestamp": "2026-11-30T02:07:09.005037",
+          "timestamp": "2026-11-30T02:33:42.534024",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.70814846610243,
@@ -3324,8 +3323,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.994927",
-          "timerValue": 2679,
+          "timestamp": "2026-11-30T02:33:42.534016",
+          "timerValue": 2696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3336,7 +3335,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.5908431847875895,
-          "timestamp": "2026-11-30T02:07:09.107262",
+          "timestamp": "2026-11-30T02:33:42.635072",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 85.91441989457186,
@@ -3351,8 +3350,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:08.994927",
-          "timerValue": 2679,
+          "timestamp": "2026-11-30T02:33:42.728986",
+          "timerValue": 2891,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3363,7 +3362,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.6582372468013418,
-          "timestamp": "2026-11-30T02:07:09.205321",
+          "timestamp": "2026-11-30T02:33:42.732036",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.11392894125692,
@@ -3378,8 +3377,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.205312",
-          "timerValue": 2889,
+          "timestamp": "2026-11-30T02:33:42.728986",
+          "timerValue": 2891,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3390,7 +3389,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.7298018854945607,
-          "timestamp": "2026-11-30T02:07:09.315337",
+          "timestamp": "2026-11-30T02:33:42.835429",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.30689730340254,
@@ -3405,8 +3404,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.205312",
-          "timerValue": 2889,
+          "timestamp": "2026-11-30T02:33:42.728986",
+          "timerValue": 2891,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3417,7 +3416,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.8056631579148725,
-          "timestamp": "2026-11-30T02:07:09.405273",
+          "timestamp": "2026-11-30T02:33:42.931976",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.4935394101534,
@@ -3432,8 +3431,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.405266",
-          "timerValue": 3089,
+          "timestamp": "2026-11-30T02:33:42.931968",
+          "timerValue": 3094,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3444,7 +3443,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.8859470564037255,
-          "timestamp": "2026-11-30T02:07:09.506648",
+          "timestamp": "2026-11-30T02:33:43.037076",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.67406266083073,
@@ -3459,8 +3458,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.601526",
-          "timerValue": 3285,
+          "timestamp": "2026-11-30T02:33:42.931968",
+          "timerValue": 3094,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3471,7 +3470,7 @@
            "substate": "preinfusion"
           },
           "pressure": 1.9707795293331078,
-          "timestamp": "2026-11-30T02:07:09.606252",
+          "timestamp": "2026-11-30T02:33:43.134014",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 86.84866765539718,
@@ -3486,8 +3485,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.601526",
-          "timerValue": 3285,
+          "timestamp": "2026-11-30T02:33:43.134005",
+          "timerValue": 3296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3498,7 +3497,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.0602864952064253,
-          "timestamp": "2026-11-30T02:07:09.706565",
+          "timestamp": "2026-11-30T02:33:43.234735",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.01754841736644,
@@ -3513,8 +3512,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.798645",
-          "timerValue": 3482,
+          "timestamp": "2026-11-30T02:33:43.330562",
+          "timerValue": 3493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3525,7 +3524,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.154593852242449,
-          "timestamp": "2026-11-30T02:07:09.807698",
+          "timestamp": "2026-11-30T02:33:43.332009",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.18089260940476,
@@ -3540,8 +3539,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.798645",
-          "timerValue": 3482,
+          "timestamp": "2026-11-30T02:33:43.330562",
+          "timerValue": 3493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3552,7 +3551,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.253827484886705,
-          "timestamp": "2026-11-30T02:07:09.909776",
+          "timestamp": "2026-11-30T02:33:43.437094",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.33888174186447,
@@ -3567,8 +3566,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.998274",
-          "timerValue": 3682,
+          "timestamp": "2026-11-30T02:33:43.330562",
+          "timerValue": 3493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3579,7 +3578,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.3581132682339865,
-          "timestamp": "2026-11-30T02:07:10.009623",
+          "timestamp": "2026-11-30T02:33:43.534130",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.49169137448067,
@@ -3594,8 +3593,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:09.998274",
-          "timerValue": 3682,
+          "timestamp": "2026-11-30T02:33:43.534117",
+          "timerValue": 3696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3606,7 +3605,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.4675770710313922,
-          "timestamp": "2026-11-30T02:07:10.105622",
+          "timestamp": "2026-11-30T02:33:43.634083",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.6394913114558,
@@ -3621,8 +3620,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.197566",
-          "timerValue": 3881,
+          "timestamp": "2026-11-30T02:33:43.534117",
+          "timerValue": 3696,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3633,7 +3632,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.5823447577171335,
-          "timestamp": "2026-11-30T02:07:10.208250",
+          "timestamp": "2026-11-30T02:33:43.733953",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.78244579014837,
@@ -3648,8 +3647,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.197566",
-          "timerValue": 3881,
+          "timestamp": "2026-11-30T02:33:43.733941",
+          "timerValue": 3896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3660,7 +3659,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.7025421898045394,
-          "timestamp": "2026-11-30T02:07:10.305711",
+          "timestamp": "2026-11-30T02:33:43.837037",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 87.92071366357584,
@@ -3675,8 +3674,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.398487",
-          "timerValue": 4082,
+          "timestamp": "2026-11-30T02:33:43.733941",
+          "timerValue": 3896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3687,7 +3686,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.828295226821496,
-          "timestamp": "2026-11-30T02:07:10.405650",
+          "timestamp": "2026-11-30T02:33:43.934036",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 88.05444857693429,
@@ -3702,8 +3701,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.398487",
-          "timerValue": 4082,
+          "timestamp": "2026-11-30T02:33:43.934028",
+          "timerValue": 4096,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3714,7 +3713,7 @@
            "substate": "preinfusion"
           },
           "pressure": 2.9597297269480918,
-          "timestamp": "2026-11-30T02:07:10.506207",
+          "timestamp": "2026-11-30T02:33:44.034797",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 88.18379913833117,
@@ -3729,8 +3728,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.595642",
-          "timerValue": 4279,
+          "timestamp": "2026-11-30T02:33:44.130343",
+          "timerValue": 4293,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3741,7 +3740,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3.0969715474494257,
-          "timestamp": "2026-11-30T02:07:10.606102",
+          "timestamp": "2026-11-30T02:33:44.132028",
           "targetFlow": 8,
           "profileFrame": 0,
           "mixTemperature": 88.3089090839206,
@@ -3756,8 +3755,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.595642",
-          "timerValue": 4279,
+          "timestamp": "2026-11-30T02:33:44.130343",
+          "timerValue": 4293,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3768,7 +3767,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3.2401465449693836,
-          "timestamp": "2026-11-30T02:07:10.715298",
+          "timestamp": "2026-11-30T02:33:44.237073",
           "targetFlow": 8,
           "profileFrame": 1,
           "mixTemperature": 88.42991743762512,
@@ -3783,8 +3782,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.595642",
-          "timerValue": 4279,
+          "timestamp": "2026-11-30T02:33:44.130343",
+          "timerValue": 4293,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3795,7 +3794,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3.389380575730058,
-          "timestamp": "2026-11-30T02:07:10.803684",
+          "timestamp": "2026-11-30T02:33:44.330688",
           "targetFlow": 8,
           "profileFrame": 2,
           "mixTemperature": 88.54695866562096,
@@ -3810,8 +3809,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.803673",
-          "timerValue": 4488,
+          "timestamp": "2026-11-30T02:33:44.330668",
+          "timerValue": 4493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3822,7 +3821,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:10.906494",
+          "timestamp": "2026-11-30T02:33:44.437168",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 83.66016282575873,
@@ -3837,8 +3836,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.996063",
-          "timerValue": 4680,
+          "timestamp": "2026-11-30T02:33:44.330668",
+          "timerValue": 4493,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3849,7 +3848,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.008999",
+          "timestamp": "2026-11-30T02:33:44.532354",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 83.76965571208551,
@@ -3864,8 +3863,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:10.996063",
-          "timerValue": 4680,
+          "timestamp": "2026-11-30T02:33:44.532337",
+          "timerValue": 4695,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3876,7 +3875,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.109549",
+          "timestamp": "2026-11-30T02:33:44.634545",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 83.87555899462903,
@@ -3891,8 +3890,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.195426",
-          "timerValue": 4879,
+          "timestamp": "2026-11-30T02:33:44.532337",
+          "timerValue": 4695,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3903,7 +3902,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.208013",
+          "timestamp": "2026-11-30T02:33:44.733948",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 83.97799035459902,
@@ -3918,8 +3917,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.195426",
-          "timerValue": 4879,
+          "timestamp": "2026-11-30T02:33:44.733934",
+          "timerValue": 4896,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3930,7 +3929,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.307057",
+          "timestamp": "2026-11-30T02:33:44.837310",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.07706361515625,
@@ -3945,8 +3944,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.195426",
-          "timerValue": 4879,
+          "timestamp": "2026-11-30T02:33:44.928886",
+          "timerValue": 5091,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3957,7 +3956,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.405278",
+          "timestamp": "2026-11-30T02:33:44.931941",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.17288886789446,
@@ -3972,8 +3971,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.405271",
-          "timerValue": 5089,
+          "timestamp": "2026-11-30T02:33:44.928886",
+          "timerValue": 5091,
           "weightFlow": 0
          },
          "volume": 0,
@@ -3984,7 +3983,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.511679",
+          "timestamp": "2026-11-30T02:33:45.036540",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.2655725951756,
@@ -3999,8 +3998,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.405271",
-          "timerValue": 5089,
+          "timestamp": "2026-11-30T02:33:44.928886",
+          "timerValue": 5091,
           "weightFlow": 0
          },
          "volume": 0,
@@ -4011,7 +4010,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.605295",
+          "timestamp": "2026-11-30T02:33:45.134119",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.35521778845461,
@@ -4026,8 +4025,8 @@
          "scale": {
           "weight": 0,
           "battery": 100,
-          "timestamp": "2026-11-30T02:07:11.605288",
-          "timerValue": 5289,
+          "timestamp": "2026-11-30T02:33:45.134104",
+          "timerValue": 5296,
           "weightFlow": 0
          },
          "volume": 0,
@@ -4038,7 +4037,7 @@
            "substate": "preinfusion"
           },
           "pressure": 3,
-          "timestamp": "2026-11-30T02:07:11.707112",
+          "timestamp": "2026-11-30T02:33:45.237094",
           "targetFlow": 0,
           "profileFrame": 2,
           "mixTemperature": 84.4419240627249,
@@ -4052,15 +4051,15 @@
        ]
       },
       "recipe": {
-       "id": "741c5dcd-99e6-4479-91d4-711b92a9f4eb",
+       "id": "f0bac353-a955-4fd5-8df2-4462cd484f7f",
        "name": "Single origin",
-       "recordId": "recipe-mx2mhz15ww4e"
+       "recordId": "recipe-mx2ng3z6bz39"
       },
       "referenceOf": [
        {
-        "id": "ca2b0a16-ea78-45ab-8e8f-9a51cd184685",
+        "id": "28057d54-6d10-4c57-8678-6468989ace4c",
         "name": "House espresso",
-        "recordId": "recipe-mx2mhyzr2ubu"
+        "recordId": "recipe-mx2ng3y12v77"
        }
       ],
       "rating": 6,
@@ -4074,15 +4073,15 @@
   },
   {
    "event": "sync-choose-reference",
-   "recipe": "recipe-mx2mhyzr2ubu",
+   "recipe": "recipe-mx2ng3y12v77",
    "shot": null,
    "pushes": [
     {
      "what": "reference",
      "recipe": {
-      "id": "ca2b0a16-ea78-45ab-8e8f-9a51cd184685",
+      "id": "28057d54-6d10-4c57-8678-6468989ace4c",
       "name": "House espresso",
-      "recordId": "recipe-mx2mhyzr2ubu"
+      "recordId": "recipe-mx2ng3y12v77"
      }
     }
    ]

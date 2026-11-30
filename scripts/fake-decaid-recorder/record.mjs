@@ -35,9 +35,8 @@ await mkdir(OUT, { recursive: true });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const recordedWith = { decaid: PINS.decaid.version, dye2: PINS.dye2.version, streamline: PINS.streamline.version };
 const write = (name, data) => writeFile(join(OUT, `${name}.json`), `${JSON.stringify({ recordedWith, ...data }, null, 1)}\n`);
-// Decent Sync's recordings name its version too, and its commit where it is pinned at one.
-const syncVersions = { decentSync: PINS.decentSync.version, ...(PINS.decentSync.commit ? { decentSyncCommit: PINS.decentSync.commit } : {}) };
-const writeSync = (name, data) => write(name, { recordedWith: { ...recordedWith, ...syncVersions }, ...data });
+// Decent Sync's recordings name its version too.
+const writeSync = (name, data) => write(name, { recordedWith: { ...recordedWith, decentSync: PINS.decentSync.version }, ...data });
 
 // --api= and --token-file= (the file --keep names) point it at a Decaid already
 // running, the token read from the file so it is on no command line, for working on a
@@ -50,9 +49,6 @@ if (!KEEP) {
     for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { stack.stop(); process.exit(signal === 'SIGINT' ? 130 : 143); });
 }
 const PORT_USED = new URL(stack.api).port;
-// Decent Sync's image and files made ready while the rest records: building
-// one from a commit takes minutes. A failure is its stage's to report.
-if (ONLY.includes('decent-sync')) (await import('./decent-sync.mjs')).prepareSync().catch(() => {});
 
 // The versions written on each recording are the pins: the stack and the page
 // recorded must be them, a stack reached with --api= included. A check that

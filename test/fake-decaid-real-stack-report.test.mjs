@@ -65,10 +65,3 @@ test('the weekly report: a recorder job that failed after recording, naming noth
     assert.ok(text);
     assert.match(text, /recorder's job failed after recording\*\* \(failure\)/);
 });
-
-test('the weekly report: a release run against a Decent Sync pinned at a commit names the commit, even where the versions match', () => {
-    const pinned = { ...versions, decentSync: { version: '1', commit: 'eba5cf8794be4a1cf995ceeda533cbfdd78ce9f0' } };
-    const text = report({ ...clean, pinned, journeys: [{ title: 'a journey', file: 'a.spec.mjs', error: 'failed' }] });
-    assert.match(text, /- Decent Sync 1 \(pinned 1 at eba5cf87\)/);
-    assert.match(text, /- Decaid 1 \(the pin\)/);
-});
