@@ -782,10 +782,13 @@ test.describe('Ask with Decent Sync', { tag: '@real-sync-ask' }, () => {
                 { question: FAST, answer: FAST_ANSWER, ended: 'finished', machine: MACHINE, conversation },
                 { question: FOLLOW_UP, answer: FOLLOW_UP_ANSWER, ended: 'finished', machine: MACHINE, conversation },
             ]);
-            const asked = (await sync.provider.requests()).map(request => JSON.stringify(request.body.messages));
+            const asked = (await sync.provider.requests()).map(request => request.body.messages);
             expect(asked, 'the provider was asked three times: the first Question, after its tool call, and the follow-up').toHaveLength(3);
-            expect(asked[2], 'the follow-up was sent with the first Question and its answer').toContain(FAST);
-            expect(asked[2]).toContain(FAST_ANSWER);
+            const followUp = asked[2].map(message => ({ role: message.role, text: JSON.stringify(message.content) }));
+            expect(followUp.map(message => message.role), 'the follow-up was sent after the first Question and its answer').toEqual(['user', 'assistant', 'user']);
+            expect(followUp[0].text).toContain(FAST);
+            expect(followUp[1].text).toContain(FAST_ANSWER);
+            expect(followUp[2].text, 'the follow-up\'s own words were sent last').toContain(FOLLOW_UP);
         } finally {
             await sync.server('PATCH', `/locations/${sync.location.id}`, { answersQuestions: answeredBefore });
             await sync.decaid('POST', ASK_CONVERSATION, '');
