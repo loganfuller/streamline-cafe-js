@@ -5,9 +5,9 @@
 // Streamline's translation file, then English. Streamline's file is not edited:
 // it is Streamline's, and each adoption brings its newer one. So this table holds only what
 // that file lacks: a phrase Streamline already translates is left to it, and
-// `Clock`, `Last shot`, `Machine` and `Name` are here for `arb` alone, the one
-// column Streamline (from v0.2.29) has not filled in for them, each derived
-// from Streamline's own `ar`.
+// `Clock`, `Close`, `Last shot`, `Machine` and `Name` are here for `arb` alone,
+// the one column Streamline (`Close` from v0.2.36, the others from v0.2.29)
+// has not filled in for them, each derived from Streamline's own `ar`.
 //
 // The languages are Streamline's codes. Every phrase has each language
 // Streamline has finished, and test/cafe-translations.test.mjs fails when one
@@ -1414,23 +1414,7 @@ export const CAFE_TRANSLATIONS = {
     },
     "Close": {
         machine: true,
-        fr: "Fermer",
-        es: "Cerrar",
-        de: "Schließen",
-        "de-ch": "Schliessä",
-        "zh-hans": "关闭",
-        "zh-hant": "關閉",
-        kr: "닫기",
-        pt: "Fechar",
-        ar: "إغلاق",
         arb: "ﻕﻼﻏﺇ",
-        he: "סגור",
-        heb: "רוגס",
-        da: "Luk",
-        sv: "Stäng",
-        no: "Lukk",
-        it: "Chiudi",
-        nl: "Sluiten",
     },
     "How did it taste? What would you change next time?": {
         machine: true,
