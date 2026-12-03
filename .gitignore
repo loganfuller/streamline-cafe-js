@@ -134,3 +134,8 @@ meetingnots_new_pulak.txt
 test/personas/out/
 test/page/out/
 test/real/out/
+
+.playwright-mcp/
+
+Rcafe1_shots.zip
+video_shots.json

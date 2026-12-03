@@ -1,7 +1,7 @@
 import { isEcoSteamEnabled, setEcoSteamEnabled } from '../modules/eco-steam.js';
 // Streamline Cafe: the page's Save also writes the fork's own settings.
 import { cafeSettingsVisit, saveCafeSettings } from '../cafe/cafe-settings-draft.js';
-import {  getReaSettings, getDe1Settings, getDe1AdvancedSettings, setReaSettings, setDe1Settings, setDe1AdvancedSettings, resetDe1Settings, setMachineState, connectScaleDevice, connectDeviceWebSocket, sendDeviceCommand, awaitDeviceConnectResult, dimDisplay, restoreDisplay, isBlackScreenSaver, setBlackScreenSaver as apiSetBlackScreenSaver, rememberBrightness, getLastDisplayState, currentMachineState, signalHeartbeat, MachineState, getDeviceWebSocket, initDeviceWebSocketWithCallback, saveScaleDeviceId, getScaleDeviceId, connectDisplayWebSocket, sendDisplayCommand, connectUpdateWebSocket, sendUpdateCommand, enableWakeLock, disableWakeLock, isWakeLockEnabled, isWakeProfileEnabled, getWakeProfileId, getPresenceSettings, setPresenceSettings, getPresenceSchedules, createPresenceSchedule, updatePresenceSchedule, deletePresenceSchedule, getAppInfo, getMachineInfo, getWorkflow, updateWorkflow, getAllSkins, getDefaultSkin, setDefaultSkin, updateSkins, stopWebuiServer, startWebuiServer, getWebuiServerStatus, uploadFirmware, applyFirmware, cancelFirmwareUpdate, getFirmwareCatalog, setWaterLevels, API_BASE_URL, listWifiScales, addWifiScale, removeWifiScale, forgetDevice, getLedStrip, setLedStrip, commitLedStrip, previewLedStrip, clearLedStripPreview, getCupWarmer, setCupWarmer, setCupWarmerPrewarm, calibrateScale, tareScale, getSensorCalibration, setSensorCalibration, getMachineCalibration, setMachineCalibration, getLastMachineSnapshot, ensureMachineSnapshotSocket, connectScaleWebSocket, setFirmwareFlashInFlight, persistSharedValue, readSharedValue, MILK_STOP_LAST_VALUE_KEY, STEAM_DURATION_LAST_VALUE_KEY, STEAM_FLOW_LAST_VALUE_KEY, STEAM_TEMP_LAST_VALUE_KEY, HOT_WATER_VOLUME_LAST_VALUE_KEY, HOT_WATER_TEMP_LAST_VALUE_KEY, getPlugins, getDecentAccountStatus, getPluginSettings, setPluginSettings, callPluginEndpoint, enablePlugin, getScaleInfo, getDevices } from '../modules/api.js';
+import {  getReaSettings, getDe1Settings, getDe1AdvancedSettings, setReaSettings, setDe1Settings, setDe1AdvancedSettings, resetDe1Settings, setMachineState, connectScaleDevice, connectDeviceWebSocket, sendDeviceCommand, awaitDeviceConnectResult, dimDisplay, restoreDisplay, isBlackScreenSaver, setBlackScreenSaver as apiSetBlackScreenSaver, rememberBrightness, getLastDisplayState, currentMachineState, signalHeartbeat, MachineState, getDeviceWebSocket, initDeviceWebSocketWithCallback, saveScaleDeviceId, getScaleDeviceId, connectDisplayWebSocket, sendDisplayCommand, connectUpdateWebSocket, sendUpdateCommand, enableWakeLock, disableWakeLock, isWakeLockEnabled, isWakeProfileEnabled, getWakeProfileId, getPresenceSettings, setPresenceSettings, getPresenceSchedules, createPresenceSchedule, updatePresenceSchedule, deletePresenceSchedule, getAppInfo, getMachineInfo, getWorkflow, updateWorkflow, getAllSkins, getDefaultSkin, updateSkins, uploadFirmware, applyFirmware, cancelFirmwareUpdate, getFirmwareCatalog, setWaterLevels, API_BASE_URL, listWifiScales, addWifiScale, removeWifiScale, forgetDevice, getLedStrip, setLedStrip, commitLedStrip, previewLedStrip, clearLedStripPreview, getCupWarmer, setCupWarmer, setCupWarmerPrewarm, calibrateScale, tareScale, getSensorCalibration, setSensorCalibration, getMachineCalibration, setMachineCalibration, getLastMachineSnapshot, ensureMachineSnapshotSocket, connectScaleWebSocket, setFirmwareFlashInFlight, persistSharedValue, readSharedValue, MILK_STOP_LAST_VALUE_KEY, STEAM_DURATION_LAST_VALUE_KEY, STEAM_FLOW_LAST_VALUE_KEY, STEAM_TEMP_LAST_VALUE_KEY, HOT_WATER_VOLUME_LAST_VALUE_KEY, HOT_WATER_TEMP_LAST_VALUE_KEY, getPlugins, getDecentAccountStatus, getPluginSettings, setPluginSettings, callPluginEndpoint, enablePlugin, getScaleInfo, getDevices } from '../modules/api.js';
 import { isCustomSaverBrightness, setCustomSaverBrightnessEnabled, getSaverBrightness, setSaverBrightness, SAVER_BRIGHTNESS_DEFAULT } from '../modules/api.js';
 import { disablePlugin, getMachineState, probePluginManagement } from '../modules/api.js';
 import * as ui from '../modules/ui.js';
@@ -14,7 +14,7 @@ import { logger } from '../modules/logger.js';
 import { isBengleMachine, setMachineModel } from '../modules/machine.js';
 import { brightnessNotices, QUEUED_NOTICE, LOW_BATTERY_NOTICE, GO_TO_SETTING_LABEL, LOW_BATTERY_SETTING_CATEGORY, REQUESTED_APPLIED_TEMPLATE, requestedBrightnessReadout } from '../modules/brightness-notice.js';
 import { resolveSteamStopMode, applyMilkProbeGate, steamDurationIntent, steamOffPatch, steamOnPatch, isSteamOff, MIN_STEAM_DURATION_S, STEAM_ENABLED_MIN_TEMP, STEAM_ENABLED_MAX_TEMP } from '../modules/steam-mode.js';
-import { summarizeFirmwareCatalog, isFirmwareCancellationError, estimateRemainingSeconds, isUploadComplete, estimateVerifyRemainingSeconds, estimateTotalRemainingSeconds, transportFromDeviceId, firmwareEstimatedTotalSeconds, firmwareDurationNote, FIRMWARE_VERIFY_SECONDS, formatDuration } from '../modules/firmware-progress.js';
+import { summarizeFirmwareCatalog, isFirmwareCancellationError, polledPhaseAdvance, polledCancelOutcome, estimateRemainingSeconds, isUploadComplete, estimateVerifyRemainingSeconds, estimateTotalRemainingSeconds, transportFromDeviceId, firmwareEstimatedTotalSeconds, firmwareDurationNote, FIRMWARE_VERIFY_SECONDS, formatDuration } from '../modules/firmware-progress.js';
 import { setScreensaverSuppressed, isMachineAsleep } from '../modules/screensaver-policy.js';
 import { wakeProfileChoices } from '../modules/wake-profile.js';
 import { SCREENSAVER_CLOCK_FORMATS, SCREENSAVER_CLOCK_POSITIONS, SCREENSAVER_DATE_FORMATS, resolveScreensaverDateFormat, resolveScreensaverClockFormat, resolveScreensaverClockPosition } from '../modules/screensaver-clock.js';
@@ -227,6 +227,17 @@ let firmwareProgressAt = 0;
 // that has half a minute at most. Latched by firmwareNoteVerifyStart from the
 // measured rate, NOT from a 100% event — there isn't one; see isUploadComplete.
 let firmwareVerifyStartedAt = 0;
+let firmwarePollTimer = null;
+// Has a real stream event reported a percentage yet? Until one does, the phase
+// is known (from the poll) but the progress inside it is not, and a percentage
+// is the one thing the poll cannot supply — so the label says "Uploading…"
+// without a number instead of sitting on a made-up 0%.
+let firmwarePercentKnown = false;
+// A cancel has been asked for and has not resolved yet. The tracker and the
+// status line say so from the moment the button is pressed — the request is the
+// user's own action, and leaving the page claiming "Uploading… 18:20 remaining"
+// underneath a disabled Cancelling… button is what made this look hung.
+let firmwareCancelling = false;
 
 // Enhanced cache for settings data with loading states
 let settingsCache = {
@@ -603,6 +614,10 @@ function updateSettingsContentArea(category, nav = null) {
         nav?.mark('render');
         translatePage();
         nav?.mark('translate');
+        // Before the scroll restore: these two pages paint their device rows
+        // from the socket cache, and a page still missing them is short enough
+        // that the browser clamps the restored offset back to the top.
+        if (contentArea.querySelector('#bluetooth-scale-devices-container, #bluetooth-machine-devices-container')) renderDeviceListFromCache();
         if (scroller && keepScroll) scroller.scrollTop = keepScroll;
         // The CSS default is a fixed 75% stop, so without this the bar sits at 75%
         // on first paint no matter what the value is.
@@ -7086,11 +7101,19 @@ function firmwareDurationNoteText() {
 // one) but pulling the plug mid-write is exactly the risk of that window.
 const FIRMWARE_POWER_NOTE = 'Do not power off the machine and leave this page until it finishes.';
 
+// How often decaid's operation state is polled while a flash runs. Nothing on
+// this page needs sub-5s phase news — the phases are minutes long — and the
+// GET also reloads the bundled manifest server-side.
+const FIRMWARE_POLL_MS = 5000;
+
 // Phase -> user-facing line. Shared by the live progress callback and the page
 // re-render, so a rejoined update reads identically to one watched throughout.
 function firmwareProgressLabel(progress) {
     if (!progress) return '';
     const { phase, percent } = progress;
+    // No clock: what is left of the upload stopped being the answer the moment
+    // the user asked for it to stop.
+    if (firmwareCancelling) return `${firmwareStepPrefix(progress)}${getTranslation('Cancelling...')}`;
     const text = {
         erasing: `${getTranslation('Erase')}…`,
         // The stream stays on `uploading` right through verification — it never
@@ -7103,8 +7126,10 @@ function firmwareProgressLabel(progress) {
         // terminal response that fails with 'Firmware verification failed at 0x…'.
         uploading: firmwareVerifyStartedAt
             ? `${getTranslation('Verify')}…`
-            : `${getTranslation('Uploading...')} ${percent}%`,
-        done: getTranslation('Your DE1 firmware has been upgraded. Restart the machine to apply it.'),
+            : `${getTranslation('Uploading...')}${firmwarePercentKnown ? ` ${percent}%` : ''}`,
+        // One word: the panel below carries the result and the instruction that
+        // goes with it, so repeating the sentence here only crowds it.
+        done: getTranslation('Finished'),
     }[phase] || '';
     if (!text) return '';
     // Only while something is actually running: a finished or failed update
@@ -7189,6 +7214,21 @@ function firmwareStepIndex(progress) {
     return -1;
 }
 
+// Wall-clock time since the operation started. Only while one is running: a
+// finished or failed update must not keep a counter ticking beside it.
+function firmwareElapsedText(now = Date.now()) {
+    if (!firmwareUploadInFlight || !firmwareStartedAt) return '';
+    return `${getTranslation('Elapsed:')} ${formatDuration((now - firmwareStartedAt) / 1000)}`;
+}
+
+// The phase as the tracker currently shows it, in polledPhaseAdvance's
+// vocabulary: 'verifying' is the latch, not a phase the stream ever names.
+function firmwareCurrentPhase() {
+    if (!lastFirmwareProgress) return null;
+    const { phase } = lastFirmwareProgress;
+    return phase === 'uploading' && firmwareVerifyStartedAt ? 'verifying' : phase;
+}
+
 // Latch the start of verification the moment the measured upload projection runs
 // out. Called from every repaint — each stream event AND the 1 Hz tick — because
 // the event that would otherwise mark it never arrives (see isUploadComplete):
@@ -7214,7 +7254,7 @@ function firmwareNoteVerifyStart(now = Date.now()) {
 // 4, working" from "hung"; a lit-up node can.
 const FIRMWARE_STEP_LABELS = ['Erase', 'Upload', 'Verify', 'Done'];
 
-function renderFirmwareSteps(progress, { failed = false, cancelled = false } = {}) {
+function renderFirmwareSteps(progress, { failed = false, cancelled = false, cancelling = false } = {}) {
     const current = firmwareStepIndex(progress);
     if (current < 0) return '';
     const last = FIRMWARE_STEP_LABELS.length - 1;
@@ -7222,15 +7262,19 @@ function renderFirmwareSteps(progress, { failed = false, cancelled = false } = {
         // Done (current === last) means every node completed, this one included.
         const isPast = current === last ? true : i < current;
         const isCurrent = i === current && current !== last;
+        // Mid-cancel the node goes neutral but keeps no glyph: the step has not
+        // stopped yet, it is being stopped. The ✕ belongs to the settled state.
+        const stoppingHere = isCurrent && cancelling && !(failed || cancelled);
         const stoppedHere = isCurrent && (failed || cancelled);
         const circleCls = stoppedHere
-            ? (failed ? 'bg-[#da515e] text-white' : 'bg-[var(--text-secondary)] text-white')
+            ? (failed ? 'bg-[#da515e] text-white' : 'bg-[var(--low-contrast-white)] text-white')
+            : stoppingHere ? 'bg-[var(--low-contrast-white)] text-white'
             : isPast ? 'bg-[#0CA581] text-white'
             : isCurrent ? 'bg-[var(--button-primary-bg)] text-white'
             : 'bg-transparent border-2 border-[var(--border-primary)]';
         const glyph = stoppedHere ? '✕' : isPast ? '✓' : '';
         const lineCls = isPast && i < last ? 'bg-[#0CA581]' : 'bg-[#c9c9c9]';
-        const labelCls = isCurrent || isPast ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]';
+        const labelCls = (isCurrent && !stoppingHere) || isPast ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]';
         return `
             <div class="relative flex-1 flex flex-col items-center gap-[8px]">
                 ${i < last ? `<div class="absolute top-[17px] left-1/2 w-full h-[3px] ${lineCls}"></div>` : ''}
@@ -7277,7 +7321,7 @@ export function renderFirmwareUpdateSettings() {
                      duration claim is then the wrong one to make (the live clock beside
                      the tracker is more specific), but "do not power off" is at its most
                      load-bearing exactly while the flash is in progress. -->
-                <p id="firmware-duration-note" class="text-[24px] font-normal text-[var(--text-primary)] leading-[1.4] w-full">${getTranslation(firmwareUploadInFlight ? FIRMWARE_POWER_NOTE : firmwareDurationNoteText())}</p>
+                <p id="firmware-duration-note" class="text-[26px] font-semibold leading-[1.4] w-full ${firmwareUploadInFlight ? 'text-amber-600' : 'text-[var(--text-primary)]'}">${getTranslation(firmwareUploadInFlight ? FIRMWARE_POWER_NOTE : firmwareDurationNoteText())}</p>
             </div>
 
             <div class="h-0 relative w-full"><hr class="border-t border-[var(--border-primary)] w-full" /></div>
@@ -7287,9 +7331,26 @@ export function renderFirmwareUpdateSettings() {
                      via inline display, not the hidden attribute: the flex utility would override it.
                      Seeded from lastFirmwareProgress so leaving this page and coming back
                      mid-update rejoins it where it is, not at zero-and-hidden. -->
+                <!-- The end of a flash is a step the user has to take, not just a result:
+                     the new image does not run until the machine is power-cycled at the
+                     rear switch. A toast expires while they are still waiting for the
+                     tracker to finish, so the instruction gets a panel that stays.
+                     Rendered from lastFirmwareProgress, which keeps 'done' after a
+                     success, so leaving the page and coming back still shows it. -->
+                <div id="firmware-done-panel" class="w-full flex flex-col gap-[16px] bg-[var(--box-color)] border-2 border-[#0CA581] rounded-[24px] p-[30px]"
+                     style="display:${lastFirmwareProgress?.phase === 'done' ? 'flex' : 'none'}">
+                    <p class="text-[32px] font-bold text-[var(--text-primary)] leading-[1.2]" data-i18n-key="Your DE1 firmware has been upgraded">Your DE1 firmware has been upgraded</p>
+                    <p class="text-[26px] font-normal text-[var(--text-primary)] leading-[1.4]" data-i18n-key="Switch the machine off and on at the rear switch to start the new firmware.">Switch the machine off and on at the rear switch to start the new firmware.</p>
+                </div>
+
                 <div id="firmware-progress" class="w-full flex flex-col gap-[20px]" style="display:${lastFirmwareProgress ? 'flex' : 'none'}">
                     <div id="firmware-steps">${renderFirmwareSteps(lastFirmwareProgress)}</div>
-                    <p id="firmware-progress-label" class="text-[24px] font-bold text-[var(--text-primary)] leading-[1.2]">${firmwareProgressLabel(lastFirmwareProgress)}</p>
+                    <p id="firmware-progress-label" class="text-[32px] font-bold text-[var(--text-primary)] leading-[1.2]">${firmwareProgressLabel(lastFirmwareProgress)}</p>
+                    <!-- Counts up every second for the whole flash, including the two
+                         silent phases. The countdown beside the phase can be absent (no
+                         transport to price the ballpark) or frozen mid-stall, and a page
+                         where nothing at all moves for ten minutes reads as a hang. -->
+                    <p id="firmware-elapsed" class="text-[24px] font-normal text-[var(--low-contrast-white)] leading-[1.2]">${firmwareElapsedText()}</p>
                     <!-- Only Upload has a real byte-level percentage (see firmwareStepIndex) —
                          showing this bar during the silent erase/verify phases would just be
                          a second thing sitting still next to the tracker. The verify latch,
@@ -7301,7 +7362,7 @@ export function renderFirmwareUpdateSettings() {
                          it must appear the instant an update starts and disappear once the
                          stream settles, same as the panel it lives in. -->
                     <button id="firmware-cancel-btn" type="button"
-                            class="self-end bg-[var(--box-color)] border-2 border-[var(--mimoja-blue-v2)] h-[72px] px-[48px] rounded-[72px] text-[var(--mimoja-blue-v2)] text-[24px] font-bold disabled:opacity-50 disabled:cursor-not-allowed"
+                            class="self-end inline-flex items-center justify-center bg-[var(--box-color)] border-2 border-[var(--mimoja-blue-v2)] h-[72px] px-[48px] rounded-[72px] text-[var(--mimoja-blue-v2)] text-[24px] font-bold disabled:opacity-50 disabled:cursor-not-allowed"
                             style="display:${firmwareUploadInFlight ? 'inline-flex' : 'none'}"
                             onclick="window.cancelFirmwareUpdate()">
                         ${getTranslation('Cancel')}
@@ -8949,20 +9010,57 @@ export async function initializeSettings({ initialMainCategory = null, initialCa
             const panel = document.getElementById('firmware-progress');
             const steps = document.getElementById('firmware-steps');
             const label = document.getElementById('firmware-progress-label');
+            const elapsed = document.getElementById('firmware-elapsed');
+            const donePanel = document.getElementById('firmware-done-panel');
             const barWrap = document.getElementById('firmware-progress-bar-wrap');
             const bar = document.getElementById('firmware-progress-bar');
             if (panel) panel.style.display = 'flex';
-            if (steps) steps.innerHTML = renderFirmwareSteps(lastFirmwareProgress);
+            if (steps) steps.innerHTML = renderFirmwareSteps(lastFirmwareProgress, { cancelling: firmwareCancelling });
             if (label) label.textContent = firmwareProgressLabel(lastFirmwareProgress);
+            if (elapsed) elapsed.textContent = firmwareElapsedText();
+            if (donePanel) donePanel.style.display = lastFirmwareProgress?.phase === 'done' ? 'flex' : 'none';
             // Only Upload has a real byte-level percentage — see firmwareStepIndex.
             // Once verification is under way the percentage is frozen at 99, so the
-            // bar would be a second thing sitting still next to the tracker.
-            const uploading = lastFirmwareProgress?.phase === 'uploading' && !firmwareVerifyStartedAt;
+            // bar would be a second thing sitting still next to the tracker. With the
+            // phase known only from the poll there is no percentage at all, and an
+            // empty bar claiming 0% for twenty minutes is the picture this page was
+            // reported for.
+            const uploading = lastFirmwareProgress?.phase === 'uploading' && !firmwareVerifyStartedAt && firmwarePercentKnown;
             if (barWrap) barWrap.style.display = uploading ? 'block' : 'none';
             if (bar) bar.style.width = `${uploading ? lastFirmwareProgress.percent : 0}%`;
         };
 
+        // Decaid's own operation state, for as long as the stream says nothing.
+        // Forward only and phase only — polledPhaseAdvance has the rule, and the
+        // percentage inside a phase stays unknown until a real event carries one.
+        const pollOperationState = async () => {
+            if (!firmwareUploadInFlight) return;
+            const catalog = await getFirmwareCatalog().catch(() => null);
+            const state = catalog?.operation?.state;
+            // A requested cancel outranks phase news: the phases are on their way
+            // out, and the only question left is whether decaid has let go yet.
+            if (firmwareCancelRequested) {
+                if (polledCancelOutcome(state) === 'cancelled') endOnCancel();
+                return;
+            }
+            const advance = polledPhaseAdvance(state, firmwareCurrentPhase());
+            if (!advance) return;
+            if (advance === 'verifying') {
+                // The stream never names verification; the skin latches it, and the
+                // latch is also what the tracker and the 120s bound read.
+                firmwareVerifyStartedAt = firmwareVerifyStartedAt || Date.now();
+                lastFirmwareProgress = { phase: 'uploading', percent: lastFirmwareProgress?.percent ?? 0 };
+            } else {
+                lastFirmwareProgress = { phase: advance, percent: lastFirmwareProgress?.percent ?? 0 };
+            }
+            paint();
+        };
+
         const showProgress = ({ phase, percent }) => {
+            // Late events: the stream keeps delivering after a poll-driven cancel
+            // has already ended this operation (its buffer flushes when the
+            // response finally closes). They must not repaint a finished panel.
+            if (!firmwareUploadInFlight) return;
             // A tick that actually advances means the upload was not finished after
             // all — a link that slowed down can expire the projection early. Give
             // the latch back rather than leaving the label stuck on "Check…".
@@ -8971,6 +9069,7 @@ export async function initializeSettings({ initialMainCategory = null, initialCa
                 firmwareVerifyStartedAt = 0;
             }
             lastFirmwareProgress = { phase, percent };
+            if (phase === 'uploading') firmwarePercentKnown = true;
             // First real upload tick starts the countdown's clock; every tick
             // re-anchors it.
             firmwareProgressAt = Date.now();
@@ -8981,15 +9080,29 @@ export async function initializeSettings({ initialMainCategory = null, initialCa
             paint();
         };
 
+        let endOnCancel = () => {};
+        const cancelLanded = new Promise((_, reject) => {
+            endOnCancel = () => reject(new Error('FirmwareUpdateCancelledException (decaid reported the operation idle)'));
+        });
+        // Nothing may ever await this but the race below, and the race is only
+        // reached once the operation has started.
+        cancelLanded.catch(() => {});
+
         firmwareUploadInFlight = true;
         firmwareCancelRequested = false;
+        firmwarePercentKnown = false;
+        firmwareCancelling = false;
         firmwareStartedAt = Date.now();
         firmwareTotalEstimateSeconds = await firmwareOperationEstimate();
         // The duration half of the note has done its job; the clock beside the
         // tracker speaks from here. The power-off half stays. Swapped imperatively,
         // like the cancel button, because the card is not re-rendered mid-flash.
         const durationNote = document.getElementById('firmware-duration-note');
-        if (durationNote) durationNote.textContent = getTranslation(FIRMWARE_POWER_NOTE);
+        if (durationNote) {
+            durationNote.textContent = getTranslation(FIRMWARE_POWER_NOTE);
+            durationNote.classList.remove('text-[var(--text-primary)]');
+            durationNote.classList.add('text-amber-600');
+        }
         firmwareUploadStartedAt = 0;
         firmwareUploadStartPercent = 0;
         firmwareProgressAt = 0;
@@ -9003,6 +9116,8 @@ export async function initializeSettings({ initialMainCategory = null, initialCa
         firmwareElapsedTimer = setInterval(() => {
             if (lastFirmwareProgress) paint();
         }, 1000);
+        clearInterval(firmwarePollTimer);
+        firmwarePollTimer = setInterval(pollOperationState, FIRMWARE_POLL_MS);
         const cancelBtn = document.getElementById('firmware-cancel-btn');
         if (cancelBtn) { cancelBtn.style.display = 'inline-flex'; cancelBtn.disabled = false; cancelBtn.textContent = getTranslation('Cancel'); }
         // A reload or a nav away aborts the POST mid-flash, which bricks nothing
@@ -9025,11 +9140,18 @@ export async function initializeSettings({ initialMainCategory = null, initialCa
         setFirmwareFlashInFlight(true);
 
         try {
-            ui.showToast(getTranslation('Please be patient. It can take several minutes for your DE1 to update.'), 10000, 'info');
+            ui.showToast(getTranslation('Please be patient. It can take several minutes for your machine to update.'), 10000, 'info');
             showProgress({ phase: 'erasing', percent: 0 });
-            await startOperation(showProgress);
+            const operation = startOperation(showProgress);
+            // The stream ends this operation when its 'error' event arrives, and
+            // that is the authoritative finish. But the event can be buffered for
+            // the rest of the flash, so a cancel decaid has already carried out
+            // (seen through the poll) ends it too, whichever lands first. The
+            // loser's rejection is swallowed here so it cannot surface as an
+            // unhandled one after the race is over.
+            operation.catch(() => {});
+            await Promise.race([operation, cancelLanded]);
             showProgress({ phase: 'done', percent: 100 });
-            ui.showToast(getTranslation('Your DE1 firmware has been upgraded'), 8000, 'success');
             onDone?.();
         } catch (error) {
             logger.error('Error updating firmware:', error);
@@ -9071,6 +9193,10 @@ export async function initializeSettings({ initialMainCategory = null, initialCa
             // with a counter still ticking beside them.
             clearInterval(firmwareElapsedTimer);
             firmwareElapsedTimer = null;
+            clearInterval(firmwarePollTimer);
+            firmwarePollTimer = null;
+            firmwarePercentKnown = false;
+            firmwareCancelling = false;
             firmwareStartedAt = 0;
             firmwareTotalEstimateSeconds = 0;
             firmwareUploadStartedAt = 0;
@@ -9080,7 +9206,15 @@ export async function initializeSettings({ initialMainCategory = null, initialCa
             // Back for the next time: whatever happened, the next update is again
             // a thing the user is deciding whether to start.
             const noteEl = document.getElementById('firmware-duration-note');
-            if (noteEl) noteEl.textContent = getTranslation(firmwareDurationNoteText());
+            if (noteEl) {
+                noteEl.textContent = getTranslation(firmwareDurationNoteText());
+                noteEl.classList.remove('text-amber-600');
+                noteEl.classList.add('text-[var(--text-primary)]');
+            }
+            // The counter is stopped; leaving its last value under a terminal line
+            // would read as a clock that is still running.
+            const elapsedEl = document.getElementById('firmware-elapsed');
+            if (elapsedEl) elapsedEl.textContent = '';
             setScreensaverSuppressed(false);
             setFirmwareFlashInFlight(false);
             // The dim we suppressed was the idle->sleeping TRANSITION, and the
@@ -9103,10 +9237,12 @@ export async function initializeSettings({ initialMainCategory = null, initialCa
         const btn = document.getElementById('firmware-cancel-btn');
         if (btn) { btn.disabled = true; btn.textContent = getTranslation('Cancelling...'); }
         firmwareCancelRequested = true;
+        firmwareCancelling = true;
         try {
             await cancelFirmwareUpdate();
         } catch (error) {
             firmwareCancelRequested = false;
+            firmwareCancelling = false;
             if (btn) { btn.disabled = false; btn.textContent = getTranslation('Cancel'); }
             logger.error('Failed to cancel firmware update:', error);
             ui.showToast(`${getTranslation('Failed to cancel')}: ${error.message}`, 4000, 'error');
@@ -9158,99 +9294,29 @@ export async function initializeSettings({ initialMainCategory = null, initialCa
         });
     };
 
-    // Wait for the restarted WebUI server and report the port it came back on.
-    // It probed window.location.origin before, which is exactly the port that just
-    // died -- so this always timed out and the switch appeared to do nothing.
-    async function waitForSkinServer(timeoutMs = 20000) {
-        const deadline = Date.now() + timeoutMs;
-        while (Date.now() < deadline) {
-            await new Promise(r => setTimeout(r, 500));
-            try {
-                const status = await getWebuiServerStatus();
-                if (status?.serving && status.port) return status.port;
-            } catch (e) { /* server still down */ }
-        }
-        return null;
-    }
-
     window.setActiveSkin = async function(skinId) {
         if (!skinId) return;
-        // Decaid's own switch hook, when the host has one: a nonce-signed
-        // navigation that makes Decaid serve the new skin and persist the default
-        // in-process (SkinSwitchCoordinator). No REST, so no token, and no port
-        // restart to chase afterwards.
+        // Decaid's own switch hook is the only way to switch a skin: a
+        // nonce-signed navigation that makes Decaid serve the new skin and
+        // persist the default in-process (SkinSwitchCoordinator, decaid#1108).
+        // No token, no server restart, no port to chase afterwards.
         //
-        // It must be tried first, because the REST path below cannot work on a
-        // current Decaid at all: PUT /webui/skins/default and the two
-        // /webui/server/* calls are gated on an `extensions:manage` bearer token
-        // (decaid extension_management_auth.dart), the skin holds only an
-        // `account:proxy` one, and the refusal reaches the user as a bare 401.
-        // The hook predates that gate, so any host that refuses the REST calls
-        // has the hook.
+        // switchSkin returns false when it is not usable (no host, no nonce, not
+        // the trusted main-frame SkinView), so the call is the feature probe as
+        // well. The accept/refuse rule is in skin-version.js
+        // (test/skin-version.test.mjs).
         //
-        // switchSkin returns false when it is not usable (no host, no nonce), so
-        // the call is the feature probe as well: a plain browser and a host older
-        // than the hook both fall through to the REST path unchanged. The
-        // accept/refuse rule is in skin-version.js (test/skin-version.test.mjs).
-        if (switchSkinNatively(window.decentApp, skinId)) {
-            ui.showToast('Switching skin...', 0, 'info');
+        // There is deliberately no fallback. The management REST route this used
+        // to take -- PUT /webui/skins/default plus /webui/server/{stop,start} --
+        // is gated on an `extensions:manage` bearer token the skin does not hold
+        // and must never be given (decaid extension_management_auth.dart), and
+        // re-entering through the :3000 redirector afterwards raced Decaid's
+        // webview into opening the skin in the system browser (#186).
+        if (!switchSkinNatively(window.decentApp, skinId)) {
+            ui.showToast(getTranslation('This version of Decaid cannot switch skins. Update Decaid, then try again.'), 6000, 'error');
             return;
         }
-        try {
-            ui.showToast('Switching skin...', 0, 'info');
-            await setDefaultSkin(skinId);
-            // Confirm the bridge really took the new default before restarting it.
-            const active = await getDefaultSkin();
-            if (active?.id && active.id !== skinId) throw new Error(`bridge kept "${active.id}" active`);
-            await stopWebuiServer();
-            await startWebuiServer();
-            ui.showToast('Loading new skin...', 0, 'info');
-            const port = await waitForSkinServer();
-            if (!port) {
-                ui.showToast('Skin set, but the web server did not come back. Restart Decaid.', 0, 'error');
-                return;
-            }
-            // Go straight to the new skin instead of out to the dashboard.
-            //
-            // The dashboard exit cannot work here. Decaid's webview compares an
-            // exit URL against skinExitDashboardUrlForPort(<port it is serving
-            // right now>) and additionally requires the page's own top-level URL
-            // to be on that port (classifySkinNavigation + SkinExitCoordinator in
-            // skin_view.dart). The restart just moved that port, and this page is
-            // still on the old one, so every exit URL we can produce loses: the
-            // one skin-api.js baked in is the dead port ("Blocking navigation
-            // to: .../__decent/exit-dashboard"), and the port the restart came
-            // back on passes the URL check but fails the top-level check
-            // ("Rejected skin dashboard request").
-            //
-            // Port 3000 is the way out. Decaid keeps it bound as a permanent 307
-            // redirector to whatever port currently serves the skin
-            // (_serveEntryPoint), and the webview allows port 3000 outright plus
-            // the live serving port the redirect lands on. So one navigation puts
-            // the new skin on screen with no dashboard round trip.
-            ui.showToast('Skin set. Loading it now.', 6000, 'success');
-            // The redirect lands on the port Decaid is serving *at that moment*,
-            // and the webview only allows it once its own view has picked the new
-            // port up. Too early and the navigation is treated as an external link
-            // and opens in the system browser instead (#186). Nothing is exposed to
-            // the page to say the SkinView is ready, so this is a guess: 5 s, as
-            // asked for in #186, because 1.2 s lost on a slow tablet. The fix for
-            // this whole branch is the hook above (decaid#1108); the branch only
-            // survives for hosts that predate it.
-            await new Promise(r => setTimeout(r, 5000));
-            const enterSkin = () => window.location.assign(
-                `${window.location.protocol}//${window.location.hostname}:3000/?_=${Date.now()}`);
-            enterSkin();
-            // Still here means the navigation was refused. One retry, then say so
-            // — the machine-side back gesture still reaches the dashboard.
-            setTimeout(enterSkin, 3000);
-            setTimeout(() => ui.showToast(
-                'Skin set, but this screen did not switch. Use system back to reach the dashboard, then open the skin.',
-                0, 'error'), 6000);
-        } catch (error) {
-            logger.error('Error setting active skin:', error);
-            ui.showToast(`Failed to switch skin: ${error.message}`, 5000, 'error');
-        }
+        ui.showToast(getTranslation('Switching skin...'), 0, 'info');
     };
 
     window.updateSkin = async function() {
@@ -9856,7 +9922,11 @@ export function initDeviceWebSocket() {
         // onData callback - update cache and re-render device lists in real-time
         (data) => {
             logger.debug('Device WebSocket data received:', data);
-            deviceStateCache.devices = data.devices || [];
+            if (!Array.isArray(data.devices)) {
+                if (data.error && !deviceConnectsInFlight) ui.showToast(String(data.error), 5000, 'error');
+                return;
+            }
+            deviceStateCache.devices = data.devices;
             deviceStateCache.scanning = data.scanning || false;
             deviceStateCache.initialized = true;
 
@@ -9876,6 +9946,15 @@ export function initDeviceWebSocket() {
             if (activeSettingsCategory === 'ledstrip') updateSettingsContentArea('ledstrip');
         }
     );
+
+    document.addEventListener('pointerdown', () => { devicePointerDown = true; });
+    const release = () => {
+        if (!devicePointerDown) return;
+        devicePointerDown = false;
+        renderDeviceListFromCache();
+    };
+    document.addEventListener('pointerup', release);
+    document.addEventListener('pointercancel', release);
 
     deviceStateCache.initialized = true;
     logger.info('Device WebSocket initialized');
@@ -9930,17 +10009,8 @@ export function initDisplayWebSocket() {
 window.renderDeviceListFromCache = function() { renderDeviceListFromCache(); };
 
 function renderDeviceListFromCache() {
-    const machines = deviceStateCache.devices.filter(device =>
-        device.type === 'machine' ||
-        (device.name && (device.name.toLowerCase().includes('de1') ||
-                        device.name.toLowerCase().includes('espresso')))
-    );
-
-    const scales = deviceStateCache.devices.filter(device =>
-        device.type === 'scale' ||
-        (device.name && (device.name.toLowerCase().includes('scale') ||
-                        device.name.toLowerCase().includes('weight')))
-    );
+    const machines = deviceStateCache.devices.filter(device => device.type === 'machine');
+    const scales = deviceStateCache.devices.filter(device => device.type === 'scale');
 
     renderDeviceList('bluetooth-machine-devices-container', machines, 'Machine',
         settingsCache.rea?.preferredMachineId || '', 'preferredMachineId');
@@ -9948,6 +10018,7 @@ function renderDeviceListFromCache() {
         settingsCache.rea?.preferredScaleId || '', 'preferredScaleId');
     const connectedScale = scales.find(device => device.state === 'connected' && device.available !== false);
     refreshScaleInfo(connectedScale?.id || null);
+    syncScanButtons();
 }
 
 // Bluetooth Functions
@@ -10347,18 +10418,21 @@ export function renderBluetoothScaleSettings(settings) {
                     <button class="h-[120px] w-full font-semibold text-[30px] -ml-px first:ml-0 flex items-center justify-center cursor-pointer transition-colors duration-200
                         ${scalePowerMode === 'disabled' ? 'bg-[var(--button-primary-bg)] border border-[var(--button-primary-bg)] text-white' : 'bg-[var(--bg-secondary)] border border-[var(--border-primary)] text-[#b6c3d7]'}"
                         aria-pressed="${scalePowerMode === 'disabled'}"
+                        type="button"
                         onclick="window.updateReaSetting('scalePowerMode', 'disabled')" data-i18n-key="Nothing">
                         Nothing
                     </button>
                     <button class="h-[120px] w-full font-semibold text-[30px] -ml-px first:ml-0 flex items-center justify-center cursor-pointer transition-colors duration-200
                         ${scalePowerMode === 'displayOff' ? 'bg-[var(--button-primary-bg)] border border-[var(--button-primary-bg)] text-white' : 'bg-[var(--bg-secondary)] border border-[var(--border-primary)] text-[#b6c3d7]'}"
                         aria-pressed="${scalePowerMode === 'displayOff'}"
+                        type="button"
                         onclick="window.updateReaSetting('scalePowerMode', 'displayOff')" data-i18n-key="Display Off">
                         Display Off
                     </button>
                     <button class="h-[120px] w-full font-semibold text-[30px] -ml-px first:ml-0 flex items-center justify-center cursor-pointer transition-colors duration-200
                         ${scalePowerMode === 'disconnect' ? 'bg-[var(--button-primary-bg)] border border-[var(--button-primary-bg)] text-white' : 'bg-[var(--bg-secondary)] border border-[var(--border-primary)] text-[#b6c3d7]'}"
                         aria-pressed="${scalePowerMode === 'disconnect'}"
+                        type="button"
                         onclick="window.updateReaSetting('scalePowerMode', 'disconnect')" data-i18n-key="Disconnect">
                         Disconnect
                     </button>
@@ -10434,22 +10508,44 @@ export function renderBluetoothScaleSettings(settings) {
 }
 
 // Helper function to render a list of devices of a specific type
+const renderedDeviceLists = new Map();
+
 function renderDeviceList(containerId, devices, type, preferredId = '', settingKey = '') {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    if (devices.length > 0) {
-        container.innerHTML = renderSingleDeviceList(devices, preferredId, settingKey, type);
-    } else {
-        container.innerHTML = `
+    const html = devices.length > 0
+        ? renderSingleDeviceList(devices, preferredId, settingKey, type)
+        : `
             <div class="flex items-center gap-[16px] w-full bg-[var(--box-color)] border border-[var(--profile-button-outline-color)] rounded-[18px] px-[28px] py-[24px] opacity-60">
                 <div class="w-[14px] h-[14px] rounded-full bg-[var(--profile-button-outline-color)] flex-shrink-0"></div>
                 <p class="text-[24px] text-[var(--text-primary)]">No ${type.toLowerCase()} found — tap Search to find nearby devices.</p>
             </div>`;
-    }
+    if (renderedDeviceLists.get(containerId) === html && container.childElementCount) return;
+    if (devicePointerDown && container.childElementCount) return;
+    renderedDeviceLists.set(containerId, html);
+    container.innerHTML = html;
     // The device list is injected via WebSocket updates, after the page's initial
     // translatePage() pass — so re-translate or its data-i18n-key text stays English.
     translatePage();
+}
+
+let devicePointerDown = false;
+let deviceConnectsInFlight = 0;
+
+const jsStringAttr = value => escapeHtml(String(value ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+
+function syncScanButtons() {
+    const scanning = deviceStateCache.scanning === true;
+    for (const id of ['scan-machine-btn', 'scan-scale-btn']) {
+        const button = document.getElementById(id);
+        if (!button) continue;
+        button.disabled = scanning;
+        button.classList.toggle('opacity-50', scanning);
+        const label = scanning ? 'Searching' : 'Search';
+        button.dataset.i18nKey = label;
+        button.textContent = getTranslation(label);
+    }
 }
 
 // Helper function to render a single list of devices with connection controls
@@ -10484,6 +10580,7 @@ function renderSingleDeviceList(devices, preferredId = '', settingKey = '', type
         const isUnavailable = device.available === false;
         const isConnected = !isUnavailable && device.state === 'connected';
         const isPreferred = preferredId && device.id === preferredId;
+        const isLastConnected = type === 'Scale' && device.id === getScaleDeviceId();
         const deviceInfo = type === 'Scale' && isConnected
             ? (scaleInfoByDeviceId.get(device.id) || {})
             : {};
@@ -10496,9 +10593,9 @@ function renderSingleDeviceList(devices, preferredId = '', settingKey = '', type
         const usbPowerPending = type === 'Scale' && isConnected &&
             Object.prototype.hasOwnProperty.call(pendingChanges.rea, 'skalePoweredByUsbByDevice') &&
             pendingChanges.rea.skalePoweredByUsbByDevice?.[device.id] === true;
-        const safeId = (device.id || '').replace(/'/g, "\\'");
-        const safeName = (device.name || '').replace(/'/g, "\\'");
-        const safeSettingKey = settingKey.replace(/'/g, "\\'");
+        const safeId = jsStringAttr(device.id);
+        const safeName = jsStringAttr(device.name);
+        const safeSettingKey = jsStringAttr(settingKey);
         const firmware = deviceInfo.firmwareVersion
             ? `<span class="text-[20px] text-[var(--text-primary)] opacity-60"><span data-i18n-key="Firmware">${getTranslation('Firmware')}</span> ${escapeHtml(deviceInfo.firmwareVersion)}</span>`
             : '';
@@ -10515,16 +10612,13 @@ function renderSingleDeviceList(devices, preferredId = '', settingKey = '', type
         const usbBadge = usbPowered
             ? `<span class="text-[20px] font-bold px-[16px] py-[6px] rounded-full bg-[var(--button-primary-bg)] text-white" data-i18n-key="${usbPowerPending ? 'USB (pending)' : 'USB'}">${usbPowerPending ? 'USB (pending)' : 'USB'}</span>`
             : '';
+        const lastConnectedBadge = isLastConnected
+            ? `<span class="text-[20px] font-bold px-[16px] py-[6px] rounded-full bg-[var(--button-primary-bg)] text-white" data-i18n-key="Last connected">${getTranslation('Last connected')}</span>`
+            : '';
 
         const dotClass = isConnected ? 'bg-green-500'
             : isUnavailable ? 'bg-amber-500/40'
             : 'bg-[var(--profile-button-outline-color)]';
-
-        const badge = isConnected
-            ? '<span class="text-[20px] font-bold px-[16px] py-[6px] rounded-full bg-green-500/15 text-green-600" data-i18n-key="Connected">Connected</span>'
-            : isUnavailable
-            ? '<span class="text-[20px] font-bold px-[16px] py-[6px] rounded-full bg-amber-500/15 text-amber-600">Unavailable</span>'
-            : '<span class="text-[20px] font-bold px-[16px] py-[6px] rounded-full bg-[var(--muted-pill-bg)] text-[var(--text-primary)] opacity-50" data-i18n-key="Available">Available</span>';
 
         let actions;
         if (isUnavailable) {
@@ -10553,14 +10647,15 @@ function renderSingleDeviceList(devices, preferredId = '', settingKey = '', type
                         ${isConnected ? '<div class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-40"></div>' : ''}
                     </div>
                     <div class="flex flex-col gap-[4px] min-w-0">
-                        <span class="text-[30px] font-semibold text-[var(--text-primary)] truncate leading-tight">${device.name}</span>
-                        <span class="text-[20px] text-[var(--text-primary)] opacity-40 font-mono truncate">${device.id || 'N/A'}</span>
+                        <span class="text-[30px] font-semibold text-[var(--text-primary)] truncate leading-tight">${escapeHtml(device.name)}</span>
+                        <span class="text-[20px] text-[var(--text-primary)] opacity-40 font-mono truncate">${escapeHtml(device.id || 'N/A')}</span>
                         ${firmware}
                     </div>
                 </div>
                 <div class="flex items-center gap-[20px] flex-shrink-0 ml-[24px]">
                     ${batteryBadge}
                     ${usbBadge}
+                    ${lastConnectedBadge}
                     ${settingKey ? `
                     <div class="flex flex-col items-center gap-[4px]">
                         <span class="text-[20px] text-[var(--text-primary)] opacity-50" data-i18n-key="Preferred">Preferred</span>
@@ -10580,7 +10675,6 @@ function renderSingleDeviceList(devices, preferredId = '', settingKey = '', type
                             class="border-2 border-[#385a92] text-[#385a92] hover:bg-[#385a92] hover:text-white h-[62px] px-[24px] rounded-[67.5px] text-[24px] font-bold transition-colors duration-200"
                             onclick="window.openScaleDeviceSettings(this.dataset.deviceId)" data-i18n-key="Settings">${escapeHtml(getTranslation('Settings'))}</button>
                     ` : ''}
-                    ${badge}
                     ${actions}
                 </div>
             </div>
@@ -10626,6 +10720,7 @@ window.updateScaleDeviceSetting = function(deviceId, enabled) {
 // Function to handle connecting or disconnecting a device
 window.handleDeviceConnection = async function(deviceId, action) {
     if (action === 'connect') {
+        deviceConnectsInFlight += 1;
         try {
             sendDeviceCommand({ command: 'connect', deviceId });
             // reaprime #591: connect no longer just completes -- it reports a
@@ -10655,11 +10750,12 @@ window.handleDeviceConnection = async function(deviceId, action) {
         } catch (error) {
             console.error('Error connecting to device:', error);
             ui.showToast(`Failed to connect: ${error.message}`, 5000, 'error');
+        } finally {
+            deviceConnectsInFlight -= 1;
         }
     } else if (action === 'disconnect') {
         try {
             sendDeviceCommand({ command: 'disconnect', deviceId });
-            ui.showToast(`${getTranslation('Disconnected')} from device ${deviceId}`, 3000, 'info');
             // Device list will update automatically via WebSocket onData callback
         } catch (error) {
             console.error('Error disconnecting from device:', error);
@@ -10722,10 +10818,7 @@ window.setPreferredDevice = async function(settingKey, deviceId, isOn) {
 window.scanForMachines = async function() {
     try {
         ui.showToast('Scanning for machines...', 2500, 'info');
-
-        // Use WebSocket to trigger scan - results will appear via deviceStateCache
-        sendDeviceCommand({ command: 'scan' });
-        ui.showToast('Scanning started, results will appear shortly', 3000, 'info');
+        sendDeviceCommand({ command: 'scan', connect: false });
     } catch (error) {
         console.error('Error scanning for machines:', error);
         ui.showToast(`Error scanning for machines: ${error.message}`, 5000, 'error');
@@ -10736,10 +10829,7 @@ window.scanForMachines = async function() {
 window.scanForScales = async function() {
     try {
         ui.showToast('Scanning for scales...', 2000, 'info');
-
-        // Use WebSocket to trigger scan - results will appear via deviceStateCache
-        sendDeviceCommand({ command: 'scan' });
-        ui.showToast('Scanning started, results will appear shortly', 3000, 'info');
+        sendDeviceCommand({ command: 'scan', connect: false });
     } catch (error) {
         console.error('Error scanning for scales:', error);
         ui.showToast(`Error scanning for scales: ${error.message}`, 5000, 'error');

@@ -296,6 +296,56 @@ export function estimateTotalRemainingSeconds(startedAt, totalSeconds, now = Dat
     return remaining > 0 ? Math.round(remaining) : null;
 }
 
+// Decaid's own operation state, as GET /machine/firmware reports it
+// (FirmwareOperationState in rest_v1.yml). A second view of the phase a flash is
+// in, polled alongside the stream — verification is never named on the wire, and
+// this is what names it. 'cancelling' and 'idle' map to null: neither is a phase
+// this tracker draws.
+const OPERATION_STATE_PHASES = { erasing: 'erasing', uploading: 'uploading', verifying: 'verifying' };
+
+// Verification is a phase here even though the wire never names it — it is the
+// node the tracker lights while the CRC runs (see the skin's firmwareStepIndex).
+const PHASE_RANK = { erasing: 0, uploading: 1, verifying: 2, done: 3 };
+
+/**
+ * The phase a polled operation state should move the tracker to, or null to
+ * leave the stream's own picture alone.
+ *
+ * Forward only. The poll is the coarser source — it carries no percentage and
+ * lags the stream by up to one interval — so it may only ever reveal a phase
+ * the stream has not reached yet, never walk one back.
+ *
+ * @param {string|null|undefined} operationState catalog `operation.state`
+ * @param {string|null} current phase shown now ('verifying' while the CRC runs)
+ * @returns {string|null}
+ */
+export function polledPhaseAdvance(operationState, current) {
+    const polled = OPERATION_STATE_PHASES[operationState] || null;
+    if (!polled) return null;
+    const rank = (phase) => (phase in PHASE_RANK ? PHASE_RANK[phase] : -1);
+    return rank(polled) > rank(current) ? polled : null;
+}
+
+/**
+ * What a polled operation state says about a cancel that has been requested.
+ *
+ * The DELETE only asks; the stream's `error` event is what ends the in-flight
+ * upload promise. This is the backstop for a stream that never delivers it:
+ * decaid reports 'cancelling' while it unwinds, then 'idle' once the operation
+ * is over.
+ *
+ * Only ask this once a cancel has been requested. 'idle' means "nothing is
+ * running" — true before an update starts as well.
+ *
+ * @param {string|null|undefined} operationState catalog `operation.state`
+ * @returns {'cancelling'|'cancelled'|null} null = the request has not taken yet
+ */
+export function polledCancelOutcome(operationState) {
+    if (operationState === 'cancelling') return 'cancelling';
+    if (operationState === 'idle') return 'cancelled';
+    return null;
+}
+
 /**
  * Reduce a GET /machine/firmware catalog to what the update check displays.
  *
