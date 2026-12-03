@@ -130,7 +130,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          asset="streamline.js-${GITHUB_REF_NAME}.zip"
+          asset="streamline-cafe.js-${GITHUB_REF_NAME}.zip"
           if gh release view "$GITHUB_REF_NAME" --json assets \
                --jq '.assets[].name' 2>/dev/null | grep -Fxq "$asset"; then
             echo "already-published: $asset — skipping build and upload, syncing only"
