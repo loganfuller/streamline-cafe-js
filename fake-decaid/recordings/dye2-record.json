@@ -2,14 +2,14 @@
  "recordedWith": {
   "decaid": "0.9.3",
   "dye2": "0.1.43",
-  "streamline": "0.2.34"
+  "streamline": "0.2.36"
  },
  "rule": "fake-decaid/dye2.js",
  "about": "DYE2's record, as Decent Sync's plugin asks for it: nothing saved with no recipe loaded or nothing moved; a moved dose, yield and grind setting written into the loaded recipe's record and its stored Workflow; a brew temperature moved, its stored profile moved with it; a basket chosen, id and name together; a hot water value the record holds; steam turned off, its temperature and time held back; a value the record does not hold, written once moved since the apply and not otherwise; and a recipe whose record is gone. Each write pushes on changed, and only that row changes.",
  "socket": "/ws/v1/plugins/dye2.reaplugin/changed",
  "given": {
   "workflow": {
-   "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+   "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
    "name": "Workflow",
    "description": "Description",
    "profile": {
@@ -114,11 +114,11 @@
    "context": {
     "targetDoseWeight": 18,
     "targetYield": 36,
-    "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+    "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
     "grinderModel": "Sample Grinder 38",
     "grinderSetting": "11.5",
     "grinderRpm": 900,
-    "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+    "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
     "coffeeName": "Sample Single Origin",
     "coffeeRoaster": "Sample Roasters",
     "baristaName": "Sample Barista",
@@ -159,10 +159,10 @@
    "dye2.reaplugin": {
     "autoFavourites": [
      {
-      "id": "recent:faa047b8-33ab-4617-9cd6-a3063590be96",
+      "id": "recent:72f43549-9844-4378-873b-61e325d12ce6",
       "auto": true,
       "recentRank": 1,
-      "sourceShotId": "faa047b8-33ab-4617-9cd6-a3063590be96",
+      "sourceShotId": "72f43549-9844-4378-873b-61e325d12ce6",
       "title": "Sample Single Origin · Default · Sample Grinder 38",
       "subtitle": "Sample Roasters · Default · Sample Grinder 38",
       "beverage": "",
@@ -283,10 +283,10 @@
         "target_volume_count_start": 2,
         "tank_temperature": 0
        },
-       "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+       "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
        "coffeeName": "Sample Single Origin",
        "coffeeRoaster": "Sample Roasters",
-       "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+       "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
        "grinderModel": "Sample Grinder 38",
        "grindSetting": "11.5",
        "rpm": 800,
@@ -294,13 +294,13 @@
        "dose": 18,
        "drink": 36
       },
-      "capturedAt": "2026-11-30T02:29:28.936963",
+      "capturedAt": "2026-12-03T23:02:26.961624",
       "workflow": {
        "context": {
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
-        "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+        "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
         "grinderModel": "Sample Grinder 38",
         "grinderSetting": "11.5",
         "targetDoseWeight": 18,
@@ -411,10 +411,10 @@
       }
      },
      {
-      "id": "recent:fdec6b3b-05f5-4048-971d-b678503ff1a5",
+      "id": "recent:f91f8786-7c3f-4caf-9197-3bafca905a40",
       "auto": true,
       "recentRank": 2,
-      "sourceShotId": "fdec6b3b-05f5-4048-971d-b678503ff1a5",
+      "sourceShotId": "f91f8786-7c3f-4caf-9197-3bafca905a40",
       "title": "Sample Single Origin · Default · Sample Grinder 64",
       "subtitle": "Sample Roasters · Default · Sample Grinder 64",
       "beverage": "",
@@ -535,10 +535,10 @@
         "target_volume_count_start": 2,
         "tank_temperature": 0
        },
-       "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+       "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
        "coffeeName": "Sample Single Origin",
        "coffeeRoaster": "Sample Roasters",
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64",
        "grindSetting": "2.6",
        "rpm": null,
@@ -546,13 +546,13 @@
        "dose": 18,
        "drink": 36
       },
-      "capturedAt": "2026-11-30T02:29:02.731763",
+      "capturedAt": "2026-12-03T23:02:00.754756",
       "workflow": {
        "context": {
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.6",
         "targetDoseWeight": 18,
@@ -693,14 +693,14 @@
     "recipeBeansMigrated": true,
     "recipes": [
      {
-      "id": "recipe-mx2ng3y12v77",
+      "id": "recipe-mx85t9ubfh4o",
       "stripSlot": 1,
       "name": "House espresso",
       "title": "House espresso",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -819,17 +819,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 36,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.4",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -964,18 +964,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.339Z",
+      "capturedAt": "2026-12-03T23:02:00.470Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng3z6bz39",
+      "id": "recipe-mx85t9v05ian",
       "stripSlot": 2,
       "name": "Single origin",
       "title": "Single origin",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -1136,17 +1136,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 40,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.1",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -1323,18 +1323,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.370Z",
+      "capturedAt": "2026-12-03T23:02:00.492Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng40oqi5o",
+      "id": "recipe-mx85t9vq8dre",
       "stripSlot": 3,
       "name": "Decaf",
       "title": "Decaf",
       "beverage": "",
       "beanName": "Example Decaf",
       "beanRoaster": "Example Coffee Co",
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -1453,17 +1453,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 17,
         "targetYield": 34,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "1.9",
-        "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+        "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
         "coffeeName": "Example Decaf",
         "coffeeRoaster": "Example Coffee Co",
         "extras": {
@@ -1598,18 +1598,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.424Z",
+      "capturedAt": "2026-12-03T23:02:00.518Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng42091dy",
+      "id": "recipe-mx85t9w6ccbg",
       "stripSlot": 5,
       "name": "Long black",
       "title": "Long black",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -1728,17 +1728,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 20,
         "targetYield": 50,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.8",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -1873,18 +1873,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.472Z",
+      "capturedAt": "2026-12-03T23:02:00.534Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng432s4tu",
+      "id": "recipe-mx85t9wtmhkt",
       "stripSlot": 7,
       "name": "Guest roast with a long name",
       "title": "Guest roast with a long name",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -2045,17 +2045,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 42,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.2",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -2232,18 +2232,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.510Z",
+      "capturedAt": "2026-12-03T23:02:00.557Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng44430kz",
+      "id": "recipe-mx85t9xhci1t",
       "stripSlot": 9,
       "name": "Filter",
       "title": "Filter",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -2402,17 +2402,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 15,
         "targetYield": 250,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "6.5",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -2589,31 +2589,31 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.548Z",
+      "capturedAt": "2026-12-03T23:02:00.581Z",
       "showOnStreamlineDashboard": true
      }
     ],
     "recipesMigrated": true,
     "selection": {
      "kind": "favourite",
-     "id": "recent:faa047b8-33ab-4617-9cd6-a3063590be96",
+     "id": "recent:72f43549-9844-4378-873b-61e325d12ce6",
      "modified": false,
      "auto": true
     },
     "selectionMigrated": true,
     "shotIndex": {
      "v": 3,
-     "builtAt": 1796005792153,
-     "newestShotId": "faa047b8-33ab-4617-9cd6-a3063590be96",
-     "newestTs": 1796005768936,
+     "builtAt": 1796338970137,
+     "newestShotId": "72f43549-9844-4378-873b-61e325d12ce6",
+     "newestTs": 1796338946961,
      "total": 2,
-     "etag": "\"4c5cb9b72c9fbcaf\"",
+     "etag": "\"eef3a4d2d61b3b53\"",
      "reps": {
-      "name:sample roasters::sample single origin|profile:default|gid:cc063fc6-22d9-48e0-bbc5-e74ec4488495": {
-       "id": "fdec6b3b-05f5-4048-971d-b678503ff1a5",
-       "timestamp": "2026-11-30T02:29:02.731763",
+      "name:sample roasters::sample single origin|profile:default|gid:49b9e0ac-ef97-43c9-8cd6-e5265e652aa4": {
+       "id": "f91f8786-7c3f-4caf-9197-3bafca905a40",
+       "timestamp": "2026-12-03T23:02:00.754756",
        "workflow": {
-        "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+        "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
         "name": "Workflow",
         "description": "Description",
         "profile": {
@@ -2718,10 +2718,10 @@
         "context": {
          "targetDoseWeight": 18,
          "targetYield": 36,
-         "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+         "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
          "grinderModel": "Sample Grinder 64",
          "grinderSetting": "2.6",
-         "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+         "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
          "coffeeName": "Sample Single Origin",
          "coffeeRoaster": "Sample Roasters",
          "extras": {
@@ -2761,11 +2761,11 @@
         }
        }
       },
-      "name:sample roasters::sample single origin|profile:default|gid:15051c6e-087b-412e-802f-3513e4b1e4c4": {
-       "id": "faa047b8-33ab-4617-9cd6-a3063590be96",
-       "timestamp": "2026-11-30T02:29:28.936963",
+      "name:sample roasters::sample single origin|profile:default|gid:037f0de8-364f-4173-8cf3-4bad994d21c2": {
+       "id": "72f43549-9844-4378-873b-61e325d12ce6",
+       "timestamp": "2026-12-03T23:02:26.961624",
        "workflow": {
-        "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+        "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
         "name": "Workflow",
         "description": "Description",
         "profile": {
@@ -2870,10 +2870,10 @@
         "context": {
          "targetDoseWeight": 18,
          "targetYield": 36,
-         "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+         "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
          "grinderModel": "Sample Grinder 38",
          "grinderSetting": "11.5",
-         "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+         "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
          "coffeeName": "Sample Single Origin",
          "coffeeRoaster": "Sample Roasters",
          "extras": {
@@ -2916,16 +2916,16 @@
      },
      "tail": [
       {
-       "id": "fdec6b3b-05f5-4048-971d-b678503ff1a5",
-       "ts": 1796005742731,
-       "key": "name:sample roasters::sample single origin|profile:default|gid:cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "id": "f91f8786-7c3f-4caf-9197-3bafca905a40",
+       "ts": 1796338920754,
+       "key": "name:sample roasters::sample single origin|profile:default|gid:49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "rid": null,
        "rating": null
       },
       {
-       "id": "faa047b8-33ab-4617-9cd6-a3063590be96",
-       "ts": 1796005768936,
-       "key": "name:sample roasters::sample single origin|profile:default|gid:15051c6e-087b-412e-802f-3513e4b1e4c4",
+       "id": "72f43549-9844-4378-873b-61e325d12ce6",
+       "ts": 1796338946961,
+       "key": "name:sample roasters::sample single origin|profile:default|gid:037f0de8-364f-4173-8cf3-4bad994d21c2",
        "rid": null,
        "rating": null
       }
@@ -2941,7 +2941,7 @@
     "method": "PUT",
     "path": "/workflow",
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -3046,10 +3046,10 @@
      "context": {
       "targetDoseWeight": 18,
       "targetYield": 36,
-      "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+      "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
       "grinderModel": "Sample Grinder 38",
       "grinderSetting": "11.5",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "coffeeName": "Sample Single Origin",
       "coffeeRoaster": "Sample Roasters",
       "extras": {
@@ -3085,7 +3085,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -3190,11 +3190,11 @@
      "context": {
       "targetDoseWeight": 18,
       "targetYield": 36,
-      "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+      "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
       "grinderModel": "Sample Grinder 38",
       "grinderSetting": "11.5",
       "grinderRpm": 900,
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "coffeeName": "Sample Single Origin",
       "coffeeRoaster": "Sample Roasters",
       "baristaName": "Sample Barista",
@@ -3244,7 +3244,7 @@
     "status": 200,
     "body": {
      "kind": "favourite",
-     "id": "recent:faa047b8-33ab-4617-9cd6-a3063590be96",
+     "id": "recent:72f43549-9844-4378-873b-61e325d12ce6",
      "modified": false,
      "auto": true
     }
@@ -3274,10 +3274,10 @@
      "context": {
       "targetDoseWeight": 18,
       "targetYield": 36,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "2.4",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "coffeeName": "Sample Blend",
       "coffeeRoaster": "Sample Roasters",
       "extras": {
@@ -3285,7 +3285,7 @@
        "basketName": "18 g sample basket",
        "dye": {
         "v": 1,
-        "recipeId": "recipe-mx2ng3y12v77"
+        "recipeId": "recipe-mx85t9ubfh4o"
        },
        "rpm": null,
        "feedRate": null
@@ -3396,7 +3396,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -3501,11 +3501,11 @@
      "context": {
       "targetDoseWeight": 18,
       "targetYield": 36,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "2.4",
       "grinderRpm": 900,
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "coffeeName": "Sample Blend",
       "coffeeRoaster": "Sample Roasters",
       "baristaName": "Sample Barista",
@@ -3513,7 +3513,7 @@
        "dye": {
         "selection": null,
         "v": 1,
-        "recipeId": "recipe-mx2ng3y12v77"
+        "recipeId": "recipe-mx85t9ubfh4o"
        },
        "basketId": "bskt-sample-18",
        "basketName": "18 g sample basket",
@@ -3555,14 +3555,14 @@
     "path": "/plugins/dye2.reaplugin/selection",
     "body": {
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77"
+     "id": "recipe-mx85t9ubfh4o"
     }
    },
    "answer": {
     "status": 200,
     "body": {
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77",
+     "id": "recipe-mx85t9ubfh4o",
      "modified": true
     }
    },
@@ -3579,7 +3579,7 @@
     "body": {
      "saved": false,
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77"
+     "id": "recipe-mx85t9ubfh4o"
     }
    },
    "pushes": []
@@ -3599,7 +3599,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -3704,11 +3704,11 @@
      "context": {
       "targetDoseWeight": 18.5,
       "targetYield": 38,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "2.6",
       "grinderRpm": 900,
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "coffeeName": "Sample Blend",
       "coffeeRoaster": "Sample Roasters",
       "baristaName": "Sample Barista",
@@ -3716,7 +3716,7 @@
        "dye": {
         "selection": null,
         "v": 1,
-        "recipeId": "recipe-mx2ng3y12v77"
+        "recipeId": "recipe-mx85t9ubfh4o"
        },
        "basketId": "bskt-sample-18",
        "basketName": "18 g sample basket",
@@ -3757,7 +3757,7 @@
     "status": 200,
     "body": {
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77",
+     "id": "recipe-mx85t9ubfh4o",
      "modified": true
     }
    },
@@ -3774,7 +3774,7 @@
     "body": {
      "saved": true,
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77"
+     "id": "recipe-mx85t9ubfh4o"
     }
    },
    "pushes": [
@@ -3792,14 +3792,14 @@
     "status": 200,
     "body": [
      {
-      "id": "recipe-mx2ng3y12v77",
+      "id": "recipe-mx85t9ubfh4o",
       "stripSlot": 1,
       "name": "House espresso",
       "title": "House espresso",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -3918,17 +3918,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 38,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.6",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -4063,18 +4063,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.339Z",
+      "capturedAt": "2026-12-03T23:02:00.470Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng3z6bz39",
+      "id": "recipe-mx85t9v05ian",
       "stripSlot": 2,
       "name": "Single origin",
       "title": "Single origin",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -4235,17 +4235,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 40,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.1",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -4422,18 +4422,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.370Z",
+      "capturedAt": "2026-12-03T23:02:00.492Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng40oqi5o",
+      "id": "recipe-mx85t9vq8dre",
       "stripSlot": 3,
       "name": "Decaf",
       "title": "Decaf",
       "beverage": "",
       "beanName": "Example Decaf",
       "beanRoaster": "Example Coffee Co",
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -4552,17 +4552,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 17,
         "targetYield": 34,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "1.9",
-        "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+        "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
         "coffeeName": "Example Decaf",
         "coffeeRoaster": "Example Coffee Co",
         "extras": {
@@ -4697,18 +4697,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.424Z",
+      "capturedAt": "2026-12-03T23:02:00.518Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng42091dy",
+      "id": "recipe-mx85t9w6ccbg",
       "stripSlot": 5,
       "name": "Long black",
       "title": "Long black",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -4827,17 +4827,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 20,
         "targetYield": 50,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.8",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -4972,18 +4972,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.472Z",
+      "capturedAt": "2026-12-03T23:02:00.534Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng432s4tu",
+      "id": "recipe-mx85t9wtmhkt",
       "stripSlot": 7,
       "name": "Guest roast with a long name",
       "title": "Guest roast with a long name",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -5144,17 +5144,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 42,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.2",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -5331,18 +5331,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.510Z",
+      "capturedAt": "2026-12-03T23:02:00.557Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng44430kz",
+      "id": "recipe-mx85t9xhci1t",
       "stripSlot": 9,
       "name": "Filter",
       "title": "Filter",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -5501,17 +5501,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 15,
         "targetYield": 250,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "6.5",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -5688,7 +5688,7 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.548Z",
+      "capturedAt": "2026-12-03T23:02:00.581Z",
       "showOnStreamlineDashboard": true
      }
     ]
@@ -5704,7 +5704,7 @@
     "status": 200,
     "body": {
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77",
+     "id": "recipe-mx85t9ubfh4o",
      "modified": true
     }
    },
@@ -5819,7 +5819,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -5924,11 +5924,11 @@
      "context": {
       "targetDoseWeight": 18.5,
       "targetYield": 38,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "2.6",
       "grinderRpm": 900,
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "coffeeName": "Sample Blend",
       "coffeeRoaster": "Sample Roasters",
       "baristaName": "Sample Barista",
@@ -5936,7 +5936,7 @@
        "dye": {
         "selection": null,
         "v": 1,
-        "recipeId": "recipe-mx2ng3y12v77"
+        "recipeId": "recipe-mx85t9ubfh4o"
        },
        "basketId": "bskt-sample-18",
        "basketName": "18 g sample basket",
@@ -5979,7 +5979,7 @@
     "body": {
      "saved": true,
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77"
+     "id": "recipe-mx85t9ubfh4o"
     }
    },
    "pushes": [
@@ -5997,14 +5997,14 @@
     "status": 200,
     "body": [
      {
-      "id": "recipe-mx2ng3y12v77",
+      "id": "recipe-mx85t9ubfh4o",
       "stripSlot": 1,
       "name": "House espresso",
       "title": "House espresso",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -6123,17 +6123,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 38,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.6",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -6268,18 +6268,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.339Z",
+      "capturedAt": "2026-12-03T23:02:00.470Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng3z6bz39",
+      "id": "recipe-mx85t9v05ian",
       "stripSlot": 2,
       "name": "Single origin",
       "title": "Single origin",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -6440,17 +6440,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 40,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.1",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -6627,18 +6627,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.370Z",
+      "capturedAt": "2026-12-03T23:02:00.492Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng40oqi5o",
+      "id": "recipe-mx85t9vq8dre",
       "stripSlot": 3,
       "name": "Decaf",
       "title": "Decaf",
       "beverage": "",
       "beanName": "Example Decaf",
       "beanRoaster": "Example Coffee Co",
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -6757,17 +6757,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 17,
         "targetYield": 34,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "1.9",
-        "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+        "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
         "coffeeName": "Example Decaf",
         "coffeeRoaster": "Example Coffee Co",
         "extras": {
@@ -6902,18 +6902,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.424Z",
+      "capturedAt": "2026-12-03T23:02:00.518Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng42091dy",
+      "id": "recipe-mx85t9w6ccbg",
       "stripSlot": 5,
       "name": "Long black",
       "title": "Long black",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -7032,17 +7032,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 20,
         "targetYield": 50,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.8",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -7177,18 +7177,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.472Z",
+      "capturedAt": "2026-12-03T23:02:00.534Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng432s4tu",
+      "id": "recipe-mx85t9wtmhkt",
       "stripSlot": 7,
       "name": "Guest roast with a long name",
       "title": "Guest roast with a long name",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -7349,17 +7349,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 42,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.2",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -7536,18 +7536,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.510Z",
+      "capturedAt": "2026-12-03T23:02:00.557Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng44430kz",
+      "id": "recipe-mx85t9xhci1t",
       "stripSlot": 9,
       "name": "Filter",
       "title": "Filter",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -7706,17 +7706,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 15,
         "targetYield": 250,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "6.5",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -7893,7 +7893,7 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.548Z",
+      "capturedAt": "2026-12-03T23:02:00.581Z",
       "showOnStreamlineDashboard": true
      }
     ]
@@ -7916,7 +7916,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -8021,11 +8021,11 @@
      "context": {
       "targetDoseWeight": 18.5,
       "targetYield": 38,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "2.6",
       "grinderRpm": 900,
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "coffeeName": "Sample Blend",
       "coffeeRoaster": "Sample Roasters",
       "baristaName": "Sample Barista",
@@ -8033,7 +8033,7 @@
        "dye": {
         "selection": null,
         "v": 1,
-        "recipeId": "recipe-mx2ng3y12v77"
+        "recipeId": "recipe-mx85t9ubfh4o"
        },
        "basketId": "bskt-sample-20",
        "basketName": "20 g sample basket",
@@ -8076,7 +8076,7 @@
     "body": {
      "saved": true,
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77"
+     "id": "recipe-mx85t9ubfh4o"
     }
    },
    "pushes": [
@@ -8098,7 +8098,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -8203,11 +8203,11 @@
      "context": {
       "targetDoseWeight": 18.5,
       "targetYield": 38,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "2.6",
       "grinderRpm": 900,
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "coffeeName": "Sample Blend",
       "coffeeRoaster": "Sample Roasters",
       "baristaName": "Sample Barista",
@@ -8215,7 +8215,7 @@
        "dye": {
         "selection": null,
         "v": 1,
-        "recipeId": "recipe-mx2ng3y12v77"
+        "recipeId": "recipe-mx85t9ubfh4o"
        },
        "basketId": "bskt-sample-20",
        "basketName": "20 g sample basket",
@@ -8258,7 +8258,7 @@
     "body": {
      "saved": true,
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77"
+     "id": "recipe-mx85t9ubfh4o"
     }
    },
    "pushes": [
@@ -8284,7 +8284,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -8389,11 +8389,11 @@
      "context": {
       "targetDoseWeight": 18,
       "targetYield": 38,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "2.6",
       "grinderRpm": 900,
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "coffeeName": "Sample Blend",
       "coffeeRoaster": "Sample Roasters",
       "baristaName": "Sample Barista",
@@ -8401,7 +8401,7 @@
        "dye": {
         "selection": null,
         "v": 1,
-        "recipeId": "recipe-mx2ng3y12v77"
+        "recipeId": "recipe-mx85t9ubfh4o"
        },
        "basketId": "bskt-sample-20",
        "basketName": "20 g sample basket",
@@ -8444,7 +8444,7 @@
     "body": {
      "saved": true,
      "kind": "recipe",
-     "id": "recipe-mx2ng3y12v77"
+     "id": "recipe-mx85t9ubfh4o"
     }
    },
    "pushes": [
@@ -8462,14 +8462,14 @@
     "status": 200,
     "body": [
      {
-      "id": "recipe-mx2ng3y12v77",
+      "id": "recipe-mx85t9ubfh4o",
       "stripSlot": 1,
       "name": "House espresso",
       "title": "House espresso",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -8588,17 +8588,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 38,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.6",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -8733,18 +8733,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.339Z",
+      "capturedAt": "2026-12-03T23:02:00.470Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng3z6bz39",
+      "id": "recipe-mx85t9v05ian",
       "stripSlot": 2,
       "name": "Single origin",
       "title": "Single origin",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -8905,17 +8905,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 40,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.1",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -9092,18 +9092,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.370Z",
+      "capturedAt": "2026-12-03T23:02:00.492Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng40oqi5o",
+      "id": "recipe-mx85t9vq8dre",
       "stripSlot": 3,
       "name": "Decaf",
       "title": "Decaf",
       "beverage": "",
       "beanName": "Example Decaf",
       "beanRoaster": "Example Coffee Co",
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -9222,17 +9222,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 17,
         "targetYield": 34,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "1.9",
-        "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+        "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
         "coffeeName": "Example Decaf",
         "coffeeRoaster": "Example Coffee Co",
         "extras": {
@@ -9367,18 +9367,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.424Z",
+      "capturedAt": "2026-12-03T23:02:00.518Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng42091dy",
+      "id": "recipe-mx85t9w6ccbg",
       "stripSlot": 5,
       "name": "Long black",
       "title": "Long black",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -9497,17 +9497,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 20,
         "targetYield": 50,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.8",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -9642,18 +9642,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.472Z",
+      "capturedAt": "2026-12-03T23:02:00.534Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng432s4tu",
+      "id": "recipe-mx85t9wtmhkt",
       "stripSlot": 7,
       "name": "Guest roast with a long name",
       "title": "Guest roast with a long name",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -9814,17 +9814,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 42,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.2",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -10001,18 +10001,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.510Z",
+      "capturedAt": "2026-12-03T23:02:00.557Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng44430kz",
+      "id": "recipe-mx85t9xhci1t",
       "stripSlot": 9,
       "name": "Filter",
       "title": "Filter",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -10171,17 +10171,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 15,
         "targetYield": 250,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "6.5",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -10358,7 +10358,7 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.548Z",
+      "capturedAt": "2026-12-03T23:02:00.581Z",
       "showOnStreamlineDashboard": true
      }
     ]
@@ -10382,7 +10382,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -10487,11 +10487,11 @@
      "context": {
       "targetDoseWeight": 18,
       "targetYield": 38,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "2.6",
       "grinderRpm": 900,
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "coffeeName": "Sample Blend",
       "coffeeRoaster": "Sample Roasters",
       "baristaName": "Sample Barista",
@@ -10499,7 +10499,7 @@
        "dye": {
         "selection": null,
         "v": 1,
-        "recipeId": "recipe-mx2ng3y12v77"
+        "recipeId": "recipe-mx85t9ubfh4o"
        },
        "basketId": "bskt-sample-20",
        "basketName": "20 g sample basket",
@@ -10537,14 +10537,14 @@
     "path": "/store/dye2.reaplugin/recipes",
     "body": [
      {
-      "id": "recipe-mx2ng3y12v77",
+      "id": "recipe-mx85t9ubfh4o",
       "stripSlot": 1,
       "name": "House espresso",
       "title": "House espresso",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -10663,17 +10663,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 36,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.4",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -10808,18 +10808,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.339Z",
+      "capturedAt": "2026-12-03T23:02:00.470Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng3z6bz39",
+      "id": "recipe-mx85t9v05ian",
       "stripSlot": 2,
       "name": "Single origin",
       "title": "Single origin",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -10980,17 +10980,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 40,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.1",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -11167,18 +11167,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.370Z",
+      "capturedAt": "2026-12-03T23:02:00.492Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng40oqi5o",
+      "id": "recipe-mx85t9vq8dre",
       "stripSlot": 3,
       "name": "Decaf",
       "title": "Decaf",
       "beverage": "",
       "beanName": "Example Decaf",
       "beanRoaster": "Example Coffee Co",
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -11295,17 +11295,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 17,
         "targetYield": 34,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "1.9",
-        "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+        "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
         "coffeeName": "Example Decaf",
         "coffeeRoaster": "Example Coffee Co",
         "extras": {
@@ -11440,18 +11440,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.424Z",
+      "capturedAt": "2026-12-03T23:02:00.518Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng42091dy",
+      "id": "recipe-mx85t9w6ccbg",
       "stripSlot": 5,
       "name": "Long black",
       "title": "Long black",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -11570,17 +11570,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 20,
         "targetYield": 50,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.8",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -11715,18 +11715,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.472Z",
+      "capturedAt": "2026-12-03T23:02:00.534Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng432s4tu",
+      "id": "recipe-mx85t9wtmhkt",
       "stripSlot": 7,
       "name": "Guest roast with a long name",
       "title": "Guest roast with a long name",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -11887,17 +11887,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 42,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.2",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -12074,18 +12074,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.510Z",
+      "capturedAt": "2026-12-03T23:02:00.557Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng44430kz",
+      "id": "recipe-mx85t9xhci1t",
       "stripSlot": 9,
       "name": "Filter",
       "title": "Filter",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -12244,17 +12244,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 15,
         "targetYield": 250,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "6.5",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -12431,7 +12431,7 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.548Z",
+      "capturedAt": "2026-12-03T23:02:00.581Z",
       "showOnStreamlineDashboard": true
      }
     ]
@@ -12450,10 +12450,10 @@
      "context": {
       "targetDoseWeight": 17,
       "targetYield": 34,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "1.9",
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "coffeeName": "Example Decaf",
       "coffeeRoaster": "Example Coffee Co",
       "extras": {
@@ -12461,7 +12461,7 @@
        "basketName": "18 g sample basket",
        "dye": {
         "v": 1,
-        "recipeId": "recipe-mx2ng40oqi5o"
+        "recipeId": "recipe-mx85t9vq8dre"
        },
        "rpm": null,
        "feedRate": null
@@ -12572,7 +12572,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -12677,11 +12677,11 @@
      "context": {
       "targetDoseWeight": 17,
       "targetYield": 34,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "1.9",
       "grinderRpm": 900,
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "coffeeName": "Example Decaf",
       "coffeeRoaster": "Example Coffee Co",
       "baristaName": "Sample Barista",
@@ -12689,7 +12689,7 @@
        "dye": {
         "selection": null,
         "v": 1,
-        "recipeId": "recipe-mx2ng40oqi5o"
+        "recipeId": "recipe-mx85t9vq8dre"
        },
        "basketId": "bskt-sample-18",
        "basketName": "18 g sample basket",
@@ -12731,14 +12731,14 @@
     "path": "/plugins/dye2.reaplugin/selection",
     "body": {
      "kind": "recipe",
-     "id": "recipe-mx2ng40oqi5o"
+     "id": "recipe-mx85t9vq8dre"
     }
    },
    "answer": {
     "status": 200,
     "body": {
      "kind": "recipe",
-     "id": "recipe-mx2ng40oqi5o",
+     "id": "recipe-mx85t9vq8dre",
      "modified": true
     }
    },
@@ -12757,7 +12757,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -12862,11 +12862,11 @@
      "context": {
       "targetDoseWeight": 17,
       "targetYield": 34,
-      "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+      "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
       "grinderModel": "Sample Grinder 64",
       "grinderSetting": "1.9",
       "grinderRpm": 900,
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "coffeeName": "Example Decaf",
       "coffeeRoaster": "Example Coffee Co",
       "baristaName": "Sample Barista",
@@ -12874,7 +12874,7 @@
        "dye": {
         "selection": null,
         "v": 1,
-        "recipeId": "recipe-mx2ng40oqi5o"
+        "recipeId": "recipe-mx85t9vq8dre"
        },
        "basketId": "bskt-sample-18",
        "basketName": "18 g sample basket",
@@ -12917,7 +12917,7 @@
     "body": {
      "saved": true,
      "kind": "recipe",
-     "id": "recipe-mx2ng40oqi5o"
+     "id": "recipe-mx85t9vq8dre"
     }
    },
    "pushes": [
@@ -12935,14 +12935,14 @@
     "status": 200,
     "body": [
      {
-      "id": "recipe-mx2ng3y12v77",
+      "id": "recipe-mx85t9ubfh4o",
       "stripSlot": 1,
       "name": "House espresso",
       "title": "House espresso",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -13061,17 +13061,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 36,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.4",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -13206,18 +13206,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.339Z",
+      "capturedAt": "2026-12-03T23:02:00.470Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng3z6bz39",
+      "id": "recipe-mx85t9v05ian",
       "stripSlot": 2,
       "name": "Single origin",
       "title": "Single origin",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -13378,17 +13378,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 40,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.1",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -13565,18 +13565,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.370Z",
+      "capturedAt": "2026-12-03T23:02:00.492Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng40oqi5o",
+      "id": "recipe-mx85t9vq8dre",
       "stripSlot": 3,
       "name": "Decaf",
       "title": "Decaf",
       "beverage": "",
       "beanName": "Example Decaf",
       "beanRoaster": "Example Coffee Co",
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -13693,7 +13693,7 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64",
        "hotWaterTimeS": 35
       },
@@ -13701,10 +13701,10 @@
        "context": {
         "targetDoseWeight": 17,
         "targetYield": 34,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "1.9",
-        "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+        "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
         "coffeeName": "Example Decaf",
         "coffeeRoaster": "Example Coffee Co",
         "extras": {
@@ -13839,18 +13839,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.424Z",
+      "capturedAt": "2026-12-03T23:02:00.518Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng42091dy",
+      "id": "recipe-mx85t9w6ccbg",
       "stripSlot": 5,
       "name": "Long black",
       "title": "Long black",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -13969,17 +13969,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 20,
         "targetYield": 50,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.8",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -14114,18 +14114,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.472Z",
+      "capturedAt": "2026-12-03T23:02:00.534Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng432s4tu",
+      "id": "recipe-mx85t9wtmhkt",
       "stripSlot": 7,
       "name": "Guest roast with a long name",
       "title": "Guest roast with a long name",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -14286,17 +14286,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 42,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.2",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -14473,18 +14473,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.510Z",
+      "capturedAt": "2026-12-03T23:02:00.557Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng44430kz",
+      "id": "recipe-mx85t9xhci1t",
       "stripSlot": 9,
       "name": "Filter",
       "title": "Filter",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -14643,17 +14643,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 15,
         "targetYield": 250,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "6.5",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -14830,7 +14830,7 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.548Z",
+      "capturedAt": "2026-12-03T23:02:00.581Z",
       "showOnStreamlineDashboard": true
      }
     ]
@@ -14843,14 +14843,14 @@
     "path": "/store/dye2.reaplugin/recipes",
     "body": [
      {
-      "id": "recipe-mx2ng3y12v77",
+      "id": "recipe-mx85t9ubfh4o",
       "stripSlot": 1,
       "name": "House espresso",
       "title": "House espresso",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -14969,17 +14969,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 36,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.4",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -15114,18 +15114,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.339Z",
+      "capturedAt": "2026-12-03T23:02:00.470Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng3z6bz39",
+      "id": "recipe-mx85t9v05ian",
       "stripSlot": 2,
       "name": "Single origin",
       "title": "Single origin",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -15286,17 +15286,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 40,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.1",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -15473,18 +15473,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.370Z",
+      "capturedAt": "2026-12-03T23:02:00.492Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng42091dy",
+      "id": "recipe-mx85t9w6ccbg",
       "stripSlot": 5,
       "name": "Long black",
       "title": "Long black",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -15603,17 +15603,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 20,
         "targetYield": 50,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.8",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -15748,18 +15748,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.472Z",
+      "capturedAt": "2026-12-03T23:02:00.534Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng432s4tu",
+      "id": "recipe-mx85t9wtmhkt",
       "stripSlot": 7,
       "name": "Guest roast with a long name",
       "title": "Guest roast with a long name",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -15920,17 +15920,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 42,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.2",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -16107,18 +16107,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.510Z",
+      "capturedAt": "2026-12-03T23:02:00.557Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng44430kz",
+      "id": "recipe-mx85t9xhci1t",
       "stripSlot": 9,
       "name": "Filter",
       "title": "Filter",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -16277,17 +16277,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 15,
         "targetYield": 250,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "6.5",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -16464,7 +16464,7 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.548Z",
+      "capturedAt": "2026-12-03T23:02:00.581Z",
       "showOnStreamlineDashboard": true
      }
     ]
@@ -16496,14 +16496,14 @@
     "path": "/store/dye2.reaplugin/recipes",
     "body": [
      {
-      "id": "recipe-mx2ng3y12v77",
+      "id": "recipe-mx85t9ubfh4o",
       "stripSlot": 1,
       "name": "House espresso",
       "title": "House espresso",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -16622,17 +16622,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 36,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.4",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -16767,18 +16767,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.339Z",
+      "capturedAt": "2026-12-03T23:02:00.470Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng3z6bz39",
+      "id": "recipe-mx85t9v05ian",
       "stripSlot": 2,
       "name": "Single origin",
       "title": "Single origin",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -16939,17 +16939,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18,
         "targetYield": 40,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.1",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -17126,18 +17126,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.370Z",
+      "capturedAt": "2026-12-03T23:02:00.492Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng40oqi5o",
+      "id": "recipe-mx85t9vq8dre",
       "stripSlot": 3,
       "name": "Decaf",
       "title": "Decaf",
       "beverage": "",
       "beanName": "Example Decaf",
       "beanRoaster": "Example Coffee Co",
-      "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+      "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -17256,17 +17256,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 17,
         "targetYield": 34,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "1.9",
-        "beanBatchId": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+        "beanBatchId": "e98efb58-cf88-4762-930e-72ca62105f6c",
         "coffeeName": "Example Decaf",
         "coffeeRoaster": "Example Coffee Co",
         "extras": {
@@ -17401,18 +17401,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.424Z",
+      "capturedAt": "2026-12-03T23:02:00.518Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng42091dy",
+      "id": "recipe-mx85t9w6ccbg",
       "stripSlot": 5,
       "name": "Long black",
       "title": "Long black",
       "beverage": "",
       "beanName": "Sample Blend",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+      "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
       "profileTitle": "Default",
       "profileSnapshot": {
        "version": "2",
@@ -17531,17 +17531,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 20,
         "targetYield": 50,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.8",
-        "beanBatchId": "5665f3d0-8f0b-4b3d-b8f3-4025820b54d4",
+        "beanBatchId": "e29f129d-ac04-4f10-9622-b0f373a15d6f",
         "coffeeName": "Sample Blend",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -17676,18 +17676,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.472Z",
+      "capturedAt": "2026-12-03T23:02:00.534Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng432s4tu",
+      "id": "recipe-mx85t9wtmhkt",
       "stripSlot": 7,
       "name": "Guest roast with a long name",
       "title": "Guest roast with a long name",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -17848,17 +17848,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 18.5,
         "targetYield": 42,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "2.2",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -18035,18 +18035,18 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.510Z",
+      "capturedAt": "2026-12-03T23:02:00.557Z",
       "showOnStreamlineDashboard": true
      },
      {
-      "id": "recipe-mx2ng44430kz",
+      "id": "recipe-mx85t9xhci1t",
       "stripSlot": 9,
       "name": "Filter",
       "title": "Filter",
       "beverage": "",
       "beanName": "Sample Single Origin",
       "beanRoaster": "Sample Roasters",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "profileTitle": "Adaptive v3",
       "profileSnapshot": {
        "version": "2",
@@ -18205,17 +18205,17 @@
        "flushTempC": 25,
        "flushS": 10,
        "flushFlowMls": 6,
-       "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+       "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
        "grinderModel": "Sample Grinder 64"
       },
       "workflow": {
        "context": {
         "targetDoseWeight": 15,
         "targetYield": 250,
-        "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+        "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
         "grinderModel": "Sample Grinder 64",
         "grinderSetting": "6.5",
-        "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+        "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
         "coffeeName": "Sample Single Origin",
         "coffeeRoaster": "Sample Roasters",
         "extras": {
@@ -18392,7 +18392,7 @@
         "flow": 6
        }
       },
-      "capturedAt": "2026-11-30T02:29:02.548Z",
+      "capturedAt": "2026-12-03T23:02:00.581Z",
       "showOnStreamlineDashboard": true
      }
     ]
@@ -18424,7 +18424,7 @@
     "method": "PUT",
     "path": "/workflow",
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -18529,10 +18529,10 @@
      "context": {
       "targetDoseWeight": 18,
       "targetYield": 36,
-      "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+      "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
       "grinderModel": "Sample Grinder 38",
       "grinderSetting": "11.5",
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "coffeeName": "Sample Single Origin",
       "coffeeRoaster": "Sample Roasters",
       "extras": {
@@ -18568,7 +18568,7 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+     "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
      "name": "Workflow",
      "description": "Description",
      "profile": {
@@ -18673,11 +18673,11 @@
      "context": {
       "targetDoseWeight": 18,
       "targetYield": 36,
-      "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+      "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
       "grinderModel": "Sample Grinder 38",
       "grinderSetting": "11.5",
       "grinderRpm": 900,
-      "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+      "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
       "coffeeName": "Sample Single Origin",
       "coffeeRoaster": "Sample Roasters",
       "baristaName": "Sample Barista",

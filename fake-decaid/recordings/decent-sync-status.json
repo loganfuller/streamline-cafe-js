@@ -2,7 +2,7 @@
  "recordedWith": {
   "decaid": "0.9.3",
   "dye2": "0.1.43",
-  "streamline": "0.2.34",
+  "streamline": "0.2.36",
   "decentSync": "1.16.0"
  },
  "rule": "fake-decaid/decent-sync.js",
@@ -11,7 +11,7 @@
  "socket": "/ws/v1/plugins/decent-sync.reaplugin/changes",
  "given": {
   "workflow": {
-   "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+   "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
    "name": "Workflow",
    "description": "Description",
    "profile": {
@@ -158,11 +158,11 @@
    "context": {
     "targetDoseWeight": 18,
     "targetYield": 40,
-    "grinderId": "cc063fc6-22d9-48e0-bbc5-e74ec4488495",
+    "grinderId": "49b9e0ac-ef97-43c9-8cd6-e5265e652aa4",
     "grinderModel": "Sample Grinder 64",
     "grinderSetting": "2.1",
     "grinderRpm": 900,
-    "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+    "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
     "coffeeName": "Sample Single Origin",
     "coffeeRoaster": "Sample Roasters",
     "baristaName": "Sample Barista",
@@ -170,7 +170,7 @@
      "dye": {
       "selection": null,
       "v": 1,
-      "recipeId": "recipe-mx2ng3z6bz39"
+      "recipeId": "recipe-mx85t9v05ian"
      },
      "basketId": "bskt-sample-18",
      "basketName": "18 g sample basket",
@@ -212,11 +212,11 @@
      "connected": true,
      "served": true,
      "machine": {
-      "id": "01a22a4c-8357-71f1-a2c9-1edb04ab1ffe",
+      "id": "01a23e28-925b-73ef-8b6a-b4c0623a9fd3",
       "name": "Sample Machine"
      },
      "location": {
-      "id": "01a22a4c-811a-71fe-b242-8f9ced8f7af6",
+      "id": "01a23e28-9215-71a1-9cd9-cab9322791e1",
       "name": "Sample Cafe"
      },
      "scan": true,
@@ -269,11 +269,11 @@
      "connected": true,
      "served": false,
      "machine": {
-      "id": "01a22a4c-8357-71f1-a2c9-1edb04ab1ffe",
+      "id": "01a23e28-925b-73ef-8b6a-b4c0623a9fd3",
       "name": "Sample Machine"
      },
      "location": {
-      "id": "01a22a4c-811a-71fe-b242-8f9ced8f7af6",
+      "id": "01a23e28-9215-71a1-9cd9-cab9322791e1",
       "name": "Sample Cafe"
      },
      "scan": true,
@@ -301,7 +301,7 @@
   {
    "request": {
     "method": "GET",
-    "path": "/plugins/decent-sync.reaplugin/shot?id=45b25f71-b187-41ed-9015-3120de448563"
+    "path": "/plugins/decent-sync.reaplugin/shot?id=25fb95be-6206-4f01-b3ae-e02a109f6938"
    },
    "answer": {
     "status": 409,
@@ -315,7 +315,7 @@
   {
    "request": {
     "method": "GET",
-    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2ng3y12v77"
+    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx85t9ubfh4o"
    },
    "answer": {
     "status": 409,
@@ -329,9 +329,9 @@
   {
    "request": {
     "method": "PUT",
-    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx2ng3y12v77",
+    "path": "/plugins/decent-sync.reaplugin/reference?recipe=recipe-mx85t9ubfh4o",
     "body": {
-     "shotId": "ec881262-6c3b-477f-a5d5-c60af54d4492"
+     "shotId": "931ccf18-40c7-493f-876c-1dda22586586"
     }
    },
    "answer": {
@@ -346,7 +346,7 @@
   {
    "request": {
     "method": "PUT",
-    "path": "/plugins/decent-sync.reaplugin/shot?id=45b25f71-b187-41ed-9015-3120de448563",
+    "path": "/plugins/decent-sync.reaplugin/shot?id=25fb95be-6206-4f01-b3ae-e02a109f6938",
     "body": {
      "rating": 4
     }
@@ -367,49 +367,49 @@
     {
      "what": "reference",
      "recipe": {
-      "id": "28057d54-6d10-4c57-8678-6468989ace4c",
+      "id": "39d84748-42eb-49d5-a836-31b6b4d10bf6",
       "name": "House espresso",
-      "recordId": "recipe-mx2ng3y12v77"
+      "recordId": "recipe-mx85t9ubfh4o"
      }
     },
     {
      "what": "reference",
      "recipe": {
-      "id": "f0bac353-a955-4fd5-8df2-4462cd484f7f",
+      "id": "7a23b028-2dc5-4d3c-a492-f64bb0b07ab2",
       "name": "Single origin",
-      "recordId": "recipe-mx2ng3z6bz39"
+      "recordId": "recipe-mx85t9v05ian"
      }
     },
     {
      "what": "reference",
      "recipe": {
-      "id": "f4b57e10-631b-43ed-a89e-4def3a1a3f66",
+      "id": "717e563d-253c-4e1b-b7aa-64893068fddb",
       "name": "Decaf",
-      "recordId": "recipe-mx2ng40oqi5o"
+      "recordId": "recipe-mx85t9vq8dre"
      }
     },
     {
      "what": "reference",
      "recipe": {
-      "id": "41664cb9-86fc-44ce-aaa1-be210c6503e0",
+      "id": "73e09cd4-dd00-41d9-bfb4-19b932c688b6",
       "name": "Long black",
-      "recordId": "recipe-mx2ng42091dy"
+      "recordId": "recipe-mx85t9w6ccbg"
      }
     },
     {
      "what": "reference",
      "recipe": {
-      "id": "72febf12-ac65-4f54-81f0-56baff438a81",
+      "id": "77291359-cb17-40af-8a3e-5454c38981f3",
       "name": "Guest roast with a long name",
-      "recordId": "recipe-mx2ng432s4tu"
+      "recordId": "recipe-mx85t9wtmhkt"
      }
     },
     {
      "what": "reference",
      "recipe": {
-      "id": "794b2b76-9361-4a96-848d-f749c517eeab",
+      "id": "8d031403-2a9d-4037-894c-850ece4e3c86",
       "name": "Filter",
-      "recordId": "recipe-mx2ng44430kz"
+      "recordId": "recipe-mx85t9xhci1t"
      }
     }
    ]
@@ -425,11 +425,11 @@
      "connected": true,
      "served": true,
      "machine": {
-      "id": "01a22a4c-8357-71f1-a2c9-1edb04ab1ffe",
+      "id": "01a23e28-925b-73ef-8b6a-b4c0623a9fd3",
       "name": "Sample Machine"
      },
      "location": {
-      "id": "01a22a4c-811a-71fe-b242-8f9ced8f7af6",
+      "id": "01a23e28-9215-71a1-9cd9-cab9322791e1",
       "name": "Sample Cafe"
      },
      "scan": true,

@@ -2,7 +2,7 @@
  "recordedWith": {
   "decaid": "0.9.3",
   "dye2": "0.1.43",
-  "streamline": "0.2.34"
+  "streamline": "0.2.36"
  },
  "about": "What the real stack answered the page's boot, for the requests and sockets the fake keeps no state for (fake-decaid/boot.js).",
  "requests": {
@@ -238,8 +238,8 @@
      "parentId": "profile:b73ce54592d667d00b31",
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.889453",
-     "updatedAt": "2026-11-30T02:28:59.185488",
+     "createdAt": "2026-12-03T23:01:57.988313",
+     "updatedAt": "2026-12-03T23:01:58.208713",
      "metadata": {
       "source": "bundled",
       "filename": "best_practice_v3.json"
@@ -496,8 +496,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.174141",
-     "updatedAt": "2026-11-30T02:28:59.174141",
+     "createdAt": "2026-12-03T23:01:58.194136",
+     "updatedAt": "2026-12-03T23:01:58.194136",
      "metadata": {
       "source": "bundled",
       "filename": "weber_spring_clean.json"
@@ -627,8 +627,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.168850",
-     "updatedAt": "2026-11-30T02:28:59.168850",
+     "createdAt": "2026-12-03T23:01:58.188043",
+     "updatedAt": "2026-12-03T23:01:58.188043",
      "metadata": {
       "source": "bundled",
       "filename": "v60-22g.json"
@@ -758,8 +758,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.162953",
-     "updatedAt": "2026-11-30T02:28:59.162953",
+     "createdAt": "2026-12-03T23:01:58.182302",
+     "updatedAt": "2026-12-03T23:01:58.182302",
      "metadata": {
       "source": "bundled",
       "filename": "v60-20g.json"
@@ -876,8 +876,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.154363",
-     "updatedAt": "2026-11-30T02:28:59.154363",
+     "createdAt": "2026-12-03T23:01:58.176590",
+     "updatedAt": "2026-12-03T23:01:58.176590",
      "metadata": {
       "source": "bundled",
       "filename": "v60-15g.json"
@@ -929,8 +929,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.147124",
-     "updatedAt": "2026-11-30T02:28:59.147124",
+     "createdAt": "2026-12-03T23:01:58.171151",
+     "updatedAt": "2026-12-03T23:01:58.171151",
      "metadata": {
       "source": "bundled",
       "filename": "test_temperature_calibration.json"
@@ -995,8 +995,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.140524",
-     "updatedAt": "2026-11-30T02:28:59.140524",
+     "createdAt": "2026-12-03T23:01:58.165275",
+     "updatedAt": "2026-12-03T23:01:58.165275",
      "metadata": {
       "source": "bundled",
       "filename": "test_temperature.json"
@@ -1269,8 +1269,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.134470",
-     "updatedAt": "2026-11-30T02:28:59.134470",
+     "createdAt": "2026-12-03T23:01:58.159311",
+     "updatedAt": "2026-12-03T23:01:58.159311",
      "metadata": {
       "source": "bundled",
       "filename": "test_pressure_release.json"
@@ -1339,8 +1339,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.129006",
-     "updatedAt": "2026-11-30T02:28:59.129006",
+     "createdAt": "2026-12-03T23:01:58.154044",
+     "updatedAt": "2026-12-03T23:01:58.154044",
      "metadata": {
       "source": "bundled",
       "filename": "test_pressure_calibration.json"
@@ -1405,8 +1405,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.123119",
-     "updatedAt": "2026-11-30T02:28:59.123119",
+     "createdAt": "2026-12-03T23:01:58.148134",
+     "updatedAt": "2026-12-03T23:01:58.148134",
      "metadata": {
       "source": "bundled",
       "filename": "test_leak.json"
@@ -1564,8 +1564,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.111314",
-     "updatedAt": "2026-11-30T02:28:59.111314",
+     "createdAt": "2026-12-03T23:01:58.142293",
+     "updatedAt": "2026-12-03T23:01:58.142293",
      "metadata": {
       "source": "bundled",
       "filename": "test_for_a_small_low_pressure_leak.json"
@@ -1699,8 +1699,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.104460",
-     "updatedAt": "2026-11-30T02:28:59.104460",
+     "createdAt": "2026-12-03T23:01:58.136657",
+     "updatedAt": "2026-12-03T23:01:58.136657",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_tisane.json"
@@ -1821,8 +1821,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.096737",
-     "updatedAt": "2026-11-30T02:28:59.096737",
+     "createdAt": "2026-12-03T23:01:58.130449",
+     "updatedAt": "2026-12-03T23:01:58.130449",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_pressurized.json"
@@ -1996,8 +1996,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.089210",
-     "updatedAt": "2026-11-30T02:28:59.089210",
+     "createdAt": "2026-12-03T23:01:58.124975",
+     "updatedAt": "2026-12-03T23:01:58.124975",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_oolong_dark.json"
@@ -2131,8 +2131,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.081495",
-     "updatedAt": "2026-11-30T02:28:59.081495",
+     "createdAt": "2026-12-03T23:01:58.119002",
+     "updatedAt": "2026-12-03T23:01:58.119002",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_oolong.json"
@@ -2305,8 +2305,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.073374",
-     "updatedAt": "2026-11-30T02:28:59.073374",
+     "createdAt": "2026-12-03T23:01:58.113438",
+     "updatedAt": "2026-12-03T23:01:58.113438",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_no_pressure.json"
@@ -2440,8 +2440,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.064816",
-     "updatedAt": "2026-11-30T02:28:59.064816",
+     "createdAt": "2026-12-03T23:01:58.107653",
+     "updatedAt": "2026-12-03T23:01:58.107653",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_japanese_green.json"
@@ -2575,8 +2575,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.047965",
-     "updatedAt": "2026-11-30T02:28:59.047965",
+     "createdAt": "2026-12-03T23:01:58.101938",
+     "updatedAt": "2026-12-03T23:01:58.101938",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter_chinese_green.json"
@@ -2710,8 +2710,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.041517",
-     "updatedAt": "2026-11-30T02:28:59.041517",
+     "createdAt": "2026-12-03T23:01:58.096038",
+     "updatedAt": "2026-12-03T23:01:58.096038",
      "metadata": {
       "source": "bundled",
       "filename": "tea_portafilter.json"
@@ -2993,8 +2993,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.031388",
-     "updatedAt": "2026-11-30T02:28:59.031388",
+     "createdAt": "2026-12-03T23:01:58.090342",
+     "updatedAt": "2026-12-03T23:01:58.090342",
      "metadata": {
       "source": "bundled",
       "filename": "tea_in_a_basket.json"
@@ -3076,8 +3076,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.025932",
-     "updatedAt": "2026-11-30T02:28:59.025932",
+     "createdAt": "2026-12-03T23:01:58.084706",
+     "updatedAt": "2026-12-03T23:01:58.084706",
      "metadata": {
       "source": "bundled",
       "filename": "rohan-soup.json"
@@ -3135,8 +3135,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.018983",
-     "updatedAt": "2026-11-30T02:28:59.018983",
+     "createdAt": "2026-12-03T23:01:58.079224",
+     "updatedAt": "2026-12-03T23:01:58.079224",
      "metadata": {
       "source": "bundled",
       "filename": "rao_allonge.json"
@@ -3218,8 +3218,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.010099",
-     "updatedAt": "2026-11-30T02:28:59.010099",
+     "createdAt": "2026-12-03T23:01:58.073471",
+     "updatedAt": "2026-12-03T23:01:58.073471",
      "metadata": {
       "source": "bundled",
       "filename": "psph.json"
@@ -3284,8 +3284,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:59.001345",
-     "updatedAt": "2026-11-30T02:28:59.001345",
+     "createdAt": "2026-12-03T23:01:58.068190",
+     "updatedAt": "2026-12-03T23:01:58.068190",
      "metadata": {
       "source": "bundled",
       "filename": "manual_pressure.json"
@@ -3343,8 +3343,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.996133",
-     "updatedAt": "2026-11-30T02:28:58.996133",
+     "createdAt": "2026-12-03T23:01:58.063118",
+     "updatedAt": "2026-12-03T23:01:58.063118",
      "metadata": {
       "source": "bundled",
       "filename": "manual_flow.json"
@@ -3474,8 +3474,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.986058",
-     "updatedAt": "2026-11-30T02:28:58.986058",
+     "createdAt": "2026-12-03T23:01:58.057573",
+     "updatedAt": "2026-12-03T23:01:58.057573",
      "metadata": {
       "source": "bundled",
       "filename": "kalita_20.json"
@@ -3601,8 +3601,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.977064",
-     "updatedAt": "2026-11-30T02:28:58.977064",
+     "createdAt": "2026-12-03T23:01:58.052512",
+     "updatedAt": "2026-12-03T23:01:58.052512",
      "metadata": {
       "source": "bundled",
       "filename": "icbinf.json"
@@ -3772,8 +3772,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.969842",
-     "updatedAt": "2026-11-30T02:28:58.969842",
+     "createdAt": "2026-12-03T23:01:58.047144",
+     "updatedAt": "2026-12-03T23:01:58.047144",
      "metadata": {
       "source": "bundled",
       "filename": "flow_calibration.json"
@@ -3911,8 +3911,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.960290",
-     "updatedAt": "2026-11-30T02:28:58.960290",
+     "createdAt": "2026-12-03T23:01:58.041446",
+     "updatedAt": "2026-12-03T23:01:58.041446",
      "metadata": {
       "source": "bundled",
       "filename": "filter3.json"
@@ -4166,8 +4166,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.952275",
-     "updatedAt": "2026-11-30T02:28:58.952275",
+     "createdAt": "2026-12-03T23:01:58.036509",
+     "updatedAt": "2026-12-03T23:01:58.036509",
      "metadata": {
       "source": "bundled",
       "filename": "easy_blooming_active_pressure_decline.json"
@@ -4253,8 +4253,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.943813",
-     "updatedAt": "2026-11-30T02:28:58.943813",
+     "createdAt": "2026-12-03T23:01:58.031282",
+     "updatedAt": "2026-12-03T23:01:58.031282",
      "metadata": {
       "source": "bundled",
       "filename": "e61_with_fast_preinfusion_to_9_bar.json"
@@ -4340,8 +4340,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.936624",
-     "updatedAt": "2026-11-30T02:28:58.936624",
+     "createdAt": "2026-12-03T23:01:58.025849",
+     "updatedAt": "2026-12-03T23:01:58.025849",
      "metadata": {
       "source": "bundled",
       "filename": "e61_rocketing_up_to_10_bar.json"
@@ -4453,8 +4453,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.928263",
-     "updatedAt": "2026-11-30T02:28:58.928263",
+     "createdAt": "2026-12-03T23:01:58.019151",
+     "updatedAt": "2026-12-03T23:01:58.019151",
      "metadata": {
       "source": "bundled",
       "filename": "e61_classic_gently_up_to_10_bar.json"
@@ -4523,8 +4523,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.920440",
-     "updatedAt": "2026-11-30T02:28:58.920440",
+     "createdAt": "2026-12-03T23:01:58.013282",
+     "updatedAt": "2026-12-03T23:01:58.013282",
      "metadata": {
       "source": "bundled",
       "filename": "e61_classic_at_9_bar.json"
@@ -4625,8 +4625,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.912561",
-     "updatedAt": "2026-11-30T02:28:58.912561",
+     "createdAt": "2026-12-03T23:01:58.007405",
+     "updatedAt": "2026-12-03T23:01:58.007405",
      "metadata": {
       "source": "bundled",
       "filename": "cremina.json"
@@ -4756,8 +4756,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.904787",
-     "updatedAt": "2026-11-30T02:28:58.904787",
+     "createdAt": "2026-12-03T23:01:58.000307",
+     "updatedAt": "2026-12-03T23:01:58.000307",
      "metadata": {
       "source": "bundled",
       "filename": "cold_brew.json"
@@ -4860,8 +4860,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.896901",
-     "updatedAt": "2026-11-30T02:28:58.896901",
+     "createdAt": "2026-12-03T23:01:57.994544",
+     "updatedAt": "2026-12-03T23:01:57.994544",
      "metadata": {
       "source": "bundled",
       "filename": "cleaning_forward_flush.json"
@@ -4979,8 +4979,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.880564",
-     "updatedAt": "2026-11-30T02:28:58.880564",
+     "createdAt": "2026-12-03T23:01:57.982243",
+     "updatedAt": "2026-12-03T23:01:57.982243",
      "metadata": {
       "source": "bundled",
       "filename": "best_practice_light.json"
@@ -5134,8 +5134,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.872730",
-     "updatedAt": "2026-11-30T02:28:58.872730",
+     "createdAt": "2026-12-03T23:01:57.976318",
+     "updatedAt": "2026-12-03T23:01:57.976318",
      "metadata": {
       "source": "bundled",
       "filename": "best_practice.json"
@@ -5213,8 +5213,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.866164",
-     "updatedAt": "2026-11-30T02:28:58.866164",
+     "createdAt": "2026-12-03T23:01:57.970331",
+     "updatedAt": "2026-12-03T23:01:57.970331",
      "metadata": {
       "source": "bundled",
       "filename": "baseline_ulc.json"
@@ -5296,8 +5296,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.859988",
-     "updatedAt": "2026-11-30T02:28:58.859988",
+     "createdAt": "2026-12-03T23:01:57.964325",
+     "updatedAt": "2026-12-03T23:01:57.964325",
      "metadata": {
       "source": "bundled",
       "filename": "baseline_mc.json"
@@ -5379,8 +5379,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.852924",
-     "updatedAt": "2026-11-30T02:28:58.852924",
+     "createdAt": "2026-12-03T23:01:57.958330",
+     "updatedAt": "2026-12-03T23:01:57.958330",
      "metadata": {
       "source": "bundled",
       "filename": "baseline_lc.json"
@@ -5462,8 +5462,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.844980",
-     "updatedAt": "2026-11-30T02:28:58.844980",
+     "createdAt": "2026-12-03T23:01:57.952289",
+     "updatedAt": "2026-12-03T23:01:57.952289",
      "metadata": {
       "source": "bundled",
       "filename": "baseline_hc.json"
@@ -5566,8 +5566,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.836939",
-     "updatedAt": "2026-11-30T02:28:58.836939",
+     "createdAt": "2026-12-03T23:01:57.946319",
+     "updatedAt": "2026-12-03T23:01:57.946319",
      "metadata": {
       "source": "bundled",
       "filename": "advanced_spring_lever.json"
@@ -5925,8 +5925,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.830370",
-     "updatedAt": "2026-11-30T02:28:58.830370",
+     "createdAt": "2026-12-03T23:01:57.939732",
+     "updatedAt": "2026-12-03T23:01:57.939732",
      "metadata": {
       "source": "bundled",
       "filename": "adaptive_espresso.json"
@@ -6284,8 +6284,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.822617",
-     "updatedAt": "2026-11-30T02:28:58.822617",
+     "createdAt": "2026-12-03T23:01:57.933750",
+     "updatedAt": "2026-12-03T23:01:57.933750",
      "metadata": {
       "source": "bundled",
       "filename": "adaptive_allonge.json"
@@ -6383,8 +6383,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.814393",
-     "updatedAt": "2026-11-30T02:28:58.814393",
+     "createdAt": "2026-12-03T23:01:57.928278",
+     "updatedAt": "2026-12-03T23:01:57.928278",
      "metadata": {
       "source": "bundled",
       "filename": "Weiss_advanced_spring_lever.json"
@@ -6483,8 +6483,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.807039",
-     "updatedAt": "2026-11-30T02:28:58.807039",
+     "createdAt": "2026-12-03T23:01:57.923014",
+     "updatedAt": "2026-12-03T23:01:57.923014",
      "metadata": {
       "source": "bundled",
       "filename": "Two_spring_lever_machine_to_9_bar.json"
@@ -6614,8 +6614,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.800553",
-     "updatedAt": "2026-11-30T02:28:58.800553",
+     "createdAt": "2026-12-03T23:01:57.916792",
+     "updatedAt": "2026-12-03T23:01:57.916792",
      "metadata": {
       "source": "bundled",
       "filename": "TurboTurbo.json"
@@ -6749,8 +6749,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.791854",
-     "updatedAt": "2026-11-30T02:28:58.791854",
+     "createdAt": "2026-12-03T23:01:57.911130",
+     "updatedAt": "2026-12-03T23:01:57.911130",
      "metadata": {
       "source": "bundled",
       "filename": "TurboBloom.json"
@@ -6836,8 +6836,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.784928",
-     "updatedAt": "2026-11-30T02:28:58.784928",
+     "createdAt": "2026-12-03T23:01:57.905271",
+     "updatedAt": "2026-12-03T23:01:57.905271",
      "metadata": {
       "source": "bundled",
       "filename": "Trendy_6_bar_low_pressure_shot.json"
@@ -6936,8 +6936,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.778396",
-     "updatedAt": "2026-11-30T02:28:58.778396",
+     "createdAt": "2026-12-03T23:01:57.899485",
+     "updatedAt": "2026-12-03T23:01:57.899485",
      "metadata": {
       "source": "bundled",
       "filename": "Traditional_lever_machine.json"
@@ -7079,8 +7079,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.771475",
-     "updatedAt": "2026-11-30T02:28:58.771475",
+     "createdAt": "2026-12-03T23:01:57.893737",
+     "updatedAt": "2026-12-03T23:01:57.893737",
      "metadata": {
       "source": "bundled",
       "filename": "Tea_portafilter__Blue_Willow_lunar_winter.json"
@@ -7158,8 +7158,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.764852",
-     "updatedAt": "2026-11-30T02:28:58.764852",
+     "createdAt": "2026-12-03T23:01:57.888721",
+     "updatedAt": "2026-12-03T23:01:57.888721",
      "metadata": {
       "source": "bundled",
       "filename": "Tea_portafilter__Blue_Willow_black_phoenix_2.json"
@@ -7301,8 +7301,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.757264",
-     "updatedAt": "2026-11-30T02:28:58.757264",
+     "createdAt": "2026-12-03T23:01:57.883298",
+     "updatedAt": "2026-12-03T23:01:57.883298",
      "metadata": {
       "source": "bundled",
       "filename": "Tea_portafilter__Blue_Willow_black_phoenix_1.json"
@@ -7444,8 +7444,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.751471",
-     "updatedAt": "2026-11-30T02:28:58.751471",
+     "createdAt": "2026-12-03T23:01:57.878047",
+     "updatedAt": "2026-12-03T23:01:57.878047",
      "metadata": {
       "source": "bundled",
       "filename": "Tea_portafilter__Blue_Willow_Tsuyuhikari_Sencha.json"
@@ -7514,8 +7514,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.744162",
-     "updatedAt": "2026-11-30T02:28:58.744162",
+     "createdAt": "2026-12-03T23:01:57.872465",
+     "updatedAt": "2026-12-03T23:01:57.872465",
      "metadata": {
       "source": "bundled",
       "filename": "Steam_only.json"
@@ -7584,8 +7584,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.737456",
-     "updatedAt": "2026-11-30T02:28:58.737456",
+     "createdAt": "2026-12-03T23:01:57.867300",
+     "updatedAt": "2026-12-03T23:01:57.867300",
      "metadata": {
       "source": "bundled",
       "filename": "Preinfuse_then_45ml_of_water.json"
@@ -7702,8 +7702,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.730165",
-     "updatedAt": "2026-11-30T02:28:58.730165",
+     "createdAt": "2026-12-03T23:01:57.861376",
+     "updatedAt": "2026-12-03T23:01:57.861376",
      "metadata": {
       "source": "bundled",
       "filename": "Pour_over.json"
@@ -7785,8 +7785,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.724253",
-     "updatedAt": "2026-11-30T02:28:58.724253",
+     "createdAt": "2026-12-03T23:01:57.856119",
+     "updatedAt": "2026-12-03T23:01:57.856119",
      "metadata": {
       "source": "bundled",
       "filename": "Low_pressure_lever_machine_at_6_bar.json"
@@ -7918,8 +7918,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.717440",
-     "updatedAt": "2026-11-30T02:28:58.717440",
+     "createdAt": "2026-12-03T23:01:57.850602",
+     "updatedAt": "2026-12-03T23:01:57.850602",
      "metadata": {
       "source": "bundled",
       "filename": "Londonium.json"
@@ -8005,8 +8005,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.711048",
-     "updatedAt": "2026-11-30T02:28:58.711048",
+     "createdAt": "2026-12-03T23:01:57.845219",
+     "updatedAt": "2026-12-03T23:01:57.845219",
      "metadata": {
       "source": "bundled",
       "filename": "Italian_Australian_espresso.json"
@@ -8098,8 +8098,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.703301",
-     "updatedAt": "2026-11-30T02:28:58.703301",
+     "createdAt": "2026-12-03T23:01:57.839488",
+     "updatedAt": "2026-12-03T23:01:57.839488",
      "metadata": {
       "source": "bundled",
       "filename": "Innovative_long_preinfusion.json"
@@ -8237,8 +8237,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.697237",
-     "updatedAt": "2026-11-30T02:28:58.697237",
+     "createdAt": "2026-12-03T23:01:57.834527",
+     "updatedAt": "2026-12-03T23:01:57.834527",
      "metadata": {
       "source": "bundled",
       "filename": "I_got_your_back.json"
@@ -8307,8 +8307,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.692191",
-     "updatedAt": "2026-11-30T02:28:58.692191",
+     "createdAt": "2026-12-03T23:01:57.829116",
+     "updatedAt": "2026-12-03T23:01:57.829116",
      "metadata": {
       "source": "bundled",
       "filename": "Hybrid_pour_over_espresso.json"
@@ -8407,8 +8407,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.686834",
-     "updatedAt": "2026-11-30T02:28:58.686834",
+     "createdAt": "2026-12-03T23:01:57.823961",
+     "updatedAt": "2026-12-03T23:01:57.823961",
      "metadata": {
       "source": "bundled",
       "filename": "Gentler_but_still_traditional_8.4_bar.json"
@@ -8494,8 +8494,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.679271",
-     "updatedAt": "2026-11-30T02:28:58.679271",
+     "createdAt": "2026-12-03T23:01:57.818751",
+     "updatedAt": "2026-12-03T23:01:57.818751",
      "metadata": {
       "source": "bundled",
       "filename": "Gentle_preinfusion_flow_profile.json"
@@ -8581,8 +8581,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.672202",
-     "updatedAt": "2026-11-30T02:28:58.672202",
+     "createdAt": "2026-12-03T23:01:57.813485",
+     "updatedAt": "2026-12-03T23:01:57.813485",
      "metadata": {
       "source": "bundled",
       "filename": "Gentle_flat_2.5_ml_per_second.json"
@@ -8687,8 +8687,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.666960",
-     "updatedAt": "2026-11-30T02:28:58.666960",
+     "createdAt": "2026-12-03T23:01:57.807981",
+     "updatedAt": "2026-12-03T23:01:57.807981",
      "metadata": {
       "source": "bundled",
       "filename": "Gentle_and_sweet1.json"
@@ -8780,8 +8780,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.661717",
-     "updatedAt": "2026-11-30T02:28:58.661717",
+     "createdAt": "2026-12-03T23:01:57.802755",
+     "updatedAt": "2026-12-03T23:01:57.802755",
      "metadata": {
       "source": "bundled",
       "filename": "Flow_profile_for_straight_espresso.json"
@@ -8873,8 +8873,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.655131",
-     "updatedAt": "2026-11-30T02:28:58.655131",
+     "createdAt": "2026-12-03T23:01:57.797536",
+     "updatedAt": "2026-12-03T23:01:57.797536",
      "metadata": {
       "source": "bundled",
       "filename": "Flow_profile_for_milky_drinks.json"
@@ -9000,8 +9000,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.648149",
-     "updatedAt": "2026-11-30T02:28:58.648149",
+     "createdAt": "2026-12-03T23:01:57.792685",
+     "updatedAt": "2026-12-03T23:01:57.792685",
      "metadata": {
       "source": "bundled",
       "filename": "Filter_21.json"
@@ -9091,8 +9091,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.641469",
-     "updatedAt": "2026-11-30T02:28:58.641469",
+     "createdAt": "2026-12-03T23:01:57.787449",
+     "updatedAt": "2026-12-03T23:01:57.787449",
      "metadata": {
       "source": "bundled",
       "filename": "Filter_20.json"
@@ -9194,8 +9194,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.636124",
-     "updatedAt": "2026-11-30T02:28:58.636124",
+     "createdAt": "2026-12-03T23:01:57.782475",
+     "updatedAt": "2026-12-03T23:01:57.782475",
      "metadata": {
       "source": "bundled",
       "filename": "Extractamundo_Dos.json"
@@ -9294,8 +9294,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.628403",
-     "updatedAt": "2026-11-30T02:28:58.628403",
+     "createdAt": "2026-12-03T23:01:57.777528",
+     "updatedAt": "2026-12-03T23:01:57.777528",
      "metadata": {
       "source": "bundled",
       "filename": "EspressoForge_Light.json"
@@ -9377,8 +9377,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.622310",
-     "updatedAt": "2026-11-30T02:28:58.622310",
+     "createdAt": "2026-12-03T23:01:57.772469",
+     "updatedAt": "2026-12-03T23:01:57.772469",
      "metadata": {
       "source": "bundled",
       "filename": "EspressoForge_Dark.json"
@@ -9490,8 +9490,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.615414",
-     "updatedAt": "2026-11-30T02:28:58.615414",
+     "createdAt": "2026-12-03T23:01:57.767449",
+     "updatedAt": "2026-12-03T23:01:57.767449",
      "metadata": {
       "source": "bundled",
       "filename": "Default1.json"
@@ -9569,8 +9569,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.609014",
-     "updatedAt": "2026-11-30T02:28:58.609014",
+     "createdAt": "2026-12-03T23:01:57.761964",
+     "updatedAt": "2026-12-03T23:01:57.761964",
      "metadata": {
       "source": "bundled",
       "filename": "Damians_Q.json"
@@ -9719,8 +9719,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.601932",
-     "updatedAt": "2026-11-30T02:28:58.601932",
+     "createdAt": "2026-12-03T23:01:57.756461",
+     "updatedAt": "2026-12-03T23:01:57.756461",
      "metadata": {
       "source": "bundled",
       "filename": "Damian_s_LRv3.json"
@@ -9852,8 +9852,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.595087",
-     "updatedAt": "2026-11-30T02:28:58.595087",
+     "createdAt": "2026-12-03T23:01:57.751483",
+     "updatedAt": "2026-12-03T23:01:57.751483",
      "metadata": {
       "source": "bundled",
       "filename": "Damian_s_LRv2.json"
@@ -9976,8 +9976,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.587454",
-     "updatedAt": "2026-11-30T02:28:58.587454",
+     "createdAt": "2026-12-03T23:01:57.746494",
+     "updatedAt": "2026-12-03T23:01:57.746494",
      "metadata": {
       "source": "bundled",
       "filename": "Damian_s_LM_Leva.json"
@@ -10055,8 +10055,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.582078",
-     "updatedAt": "2026-11-30T02:28:58.582078",
+     "createdAt": "2026-12-03T23:01:57.741472",
+     "updatedAt": "2026-12-03T23:01:57.741472",
      "metadata": {
       "source": "bundled",
       "filename": "D-Flow____default.json"
@@ -10226,8 +10226,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.576438",
-     "updatedAt": "2026-11-30T02:28:58.576438",
+     "createdAt": "2026-12-03T23:01:57.736456",
+     "updatedAt": "2026-12-03T23:01:57.736456",
      "metadata": {
       "source": "bundled",
       "filename": "Cleaning__Forward_Flush_x5_2.json"
@@ -10316,8 +10316,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.571100",
-     "updatedAt": "2026-11-30T02:28:58.571100",
+     "createdAt": "2026-12-03T23:01:57.731466",
+     "updatedAt": "2026-12-03T23:01:57.731466",
      "metadata": {
       "source": "bundled",
       "filename": "Classic_Italian_espresso.json"
@@ -10431,8 +10431,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.561147",
-     "updatedAt": "2026-11-30T02:28:58.561147",
+     "createdAt": "2026-12-03T23:01:57.726571",
+     "updatedAt": "2026-12-03T23:01:57.726571",
      "metadata": {
       "source": "bundled",
       "filename": "Blooming_espresso.json"
@@ -10553,8 +10553,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.555927",
-     "updatedAt": "2026-11-30T02:28:58.555927",
+     "createdAt": "2026-12-03T23:01:57.721683",
+     "updatedAt": "2026-12-03T23:01:57.721683",
      "metadata": {
       "source": "bundled",
       "filename": "Blooming_allonge.json"
@@ -10659,8 +10659,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.550888",
-     "updatedAt": "2026-11-30T02:28:58.550888",
+     "createdAt": "2026-12-03T23:01:57.716864",
+     "updatedAt": "2026-12-03T23:01:57.716864",
      "metadata": {
       "source": "bundled",
       "filename": "Best_overall_pressure_profile.json"
@@ -10850,8 +10850,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.543616",
-     "updatedAt": "2026-11-30T02:28:58.543616",
+     "createdAt": "2026-12-03T23:01:57.711528",
+     "updatedAt": "2026-12-03T23:01:57.711528",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-very-dark.json"
@@ -11041,8 +11041,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.538296",
-     "updatedAt": "2026-11-30T02:28:58.538296",
+     "createdAt": "2026-12-03T23:01:57.706427",
+     "updatedAt": "2026-12-03T23:01:57.706427",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-medium.json"
@@ -11236,8 +11236,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.532431",
-     "updatedAt": "2026-11-30T02:28:58.532431",
+     "createdAt": "2026-12-03T23:01:57.701455",
+     "updatedAt": "2026-12-03T23:01:57.701455",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-like-dflow.json"
@@ -11427,8 +11427,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.526394",
-     "updatedAt": "2026-11-30T02:28:58.526394",
+     "createdAt": "2026-12-03T23:01:57.696623",
+     "updatedAt": "2026-12-03T23:01:57.696623",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-light.json"
@@ -11618,8 +11618,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.521101",
-     "updatedAt": "2026-11-30T02:28:58.521101",
+     "createdAt": "2026-12-03T23:01:57.691497",
+     "updatedAt": "2026-12-03T23:01:57.691497",
      "metadata": {
       "source": "bundled",
       "filename": "A-Flow____default-dark.json"
@@ -11713,8 +11713,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.515438",
-     "updatedAt": "2026-11-30T02:28:58.515438",
+     "createdAt": "2026-12-03T23:01:57.686722",
+     "updatedAt": "2026-12-03T23:01:57.686722",
      "metadata": {
       "source": "bundled",
       "filename": "80s_Espresso.json"
@@ -11819,8 +11819,8 @@
      "parentId": null,
      "visibility": "visible",
      "isDefault": true,
-     "createdAt": "2026-11-30T02:28:58.509377",
-     "updatedAt": "2026-11-30T02:28:58.509377",
+     "createdAt": "2026-12-03T23:01:57.681791",
+     "updatedAt": "2026-12-03T23:01:57.681791",
      "metadata": {
       "source": "bundled",
       "filename": "7g_basket.json"
@@ -11960,7 +11960,7 @@
   "/ws/v1/devices": {
    "frames": [
     {
-     "timestamp": "2026-11-30T02:29:01.435205Z",
+     "timestamp": "2026-12-03T23:01:59.959503Z",
      "devices": [
       {
        "name": "Mock Scale",
@@ -12049,7 +12049,7 @@
      "message": "Target temperature reached",
      "currentTemp": 90,
      "targetTemp": 90,
-     "timestamp": 1796005946597
+     "timestamp": 1796339122854
     }
    ]
   }

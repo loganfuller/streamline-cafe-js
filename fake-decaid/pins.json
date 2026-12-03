@@ -21,8 +21,8 @@
     "fakeProvider": { "sha256": "2da6e10afab1359fe8bc8336334304a1ee07e33e7eb423ff34b67402ee8406de" }
   },
   "streamline": {
-    "version": "0.2.34",
+    "version": "0.2.36",
     "repo": "decentespresso/streamline-js",
-    "commit": "90c3529b1b5be1862627cddca5dfe23117d8ef1a"
+    "commit": "992a870ff94766ff795fb6f1e0a3446cd4b15bdd"
   }
 }

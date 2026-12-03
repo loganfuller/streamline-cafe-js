@@ -2,13 +2,13 @@
  "recordedWith": {
   "decaid": "0.9.3",
   "dye2": "0.1.43",
-  "streamline": "0.2.34"
+  "streamline": "0.2.36"
  },
  "rule": "fake-decaid/library.js",
  "about": "A batch archived with a write of that field alone: every other field of the record is kept, a bean's batches leave it out unless the archived are asked for, and a read by its id still gives it; a null is refused; and it is brought back the same way.",
  "given": {
   "workflow": {
-   "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+   "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
    "name": "Workflow",
    "description": "Description",
    "profile": {
@@ -113,11 +113,11 @@
    "context": {
     "targetDoseWeight": 18,
     "targetYield": 36,
-    "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+    "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
     "grinderModel": "Sample Grinder 38",
     "grinderSetting": "11.5",
     "grinderRpm": 900,
-    "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+    "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
     "coffeeName": "Sample Single Origin",
     "coffeeRoaster": "Sample Roasters",
     "baristaName": "Sample Barista",
@@ -159,7 +159,7 @@
   {
    "request": {
     "method": "PUT",
-    "path": "/bean-batches/17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+    "path": "/bean-batches/e98efb58-cf88-4762-930e-72ca62105f6c",
     "body": {
      "archived": true
     }
@@ -167,38 +167,38 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
-     "beanId": "5616c5c0-f0d9-48fe-8cc4-4467d5840900",
+     "id": "e98efb58-cf88-4762-930e-72ca62105f6c",
+     "beanId": "157c674d-47c3-4aa0-b4cb-be3c626fb8d9",
      "roastDate": "2026-10-20T00:00:00.000Z",
      "frozen": false,
      "archived": true,
-     "createdAt": "2026-11-30T02:29:02.162889",
-     "updatedAt": "2026-11-30T02:31:30.921989"
+     "createdAt": "2026-12-03T23:02:00.395371",
+     "updatedAt": "2026-12-03T23:04:28.464977"
     }
    }
   },
   {
    "request": {
     "method": "GET",
-    "path": "/bean-batches/17b1352d-be40-49d9-a7b4-1e75a8a64a73"
+    "path": "/bean-batches/e98efb58-cf88-4762-930e-72ca62105f6c"
    },
    "answer": {
     "status": 200,
     "body": {
-     "id": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
-     "beanId": "5616c5c0-f0d9-48fe-8cc4-4467d5840900",
+     "id": "e98efb58-cf88-4762-930e-72ca62105f6c",
+     "beanId": "157c674d-47c3-4aa0-b4cb-be3c626fb8d9",
      "roastDate": "2026-10-20T00:00:00.000Z",
      "frozen": false,
      "archived": true,
-     "createdAt": "2026-11-30T02:29:02.162889",
-     "updatedAt": "2026-11-30T02:31:30.921989"
+     "createdAt": "2026-12-03T23:02:00.395371",
+     "updatedAt": "2026-12-03T23:04:28.464977"
     }
    }
   },
   {
    "request": {
     "method": "GET",
-    "path": "/beans/5616c5c0-f0d9-48fe-8cc4-4467d5840900/batches"
+    "path": "/beans/157c674d-47c3-4aa0-b4cb-be3c626fb8d9/batches"
    },
    "answer": {
     "status": 200,
@@ -208,19 +208,19 @@
   {
    "request": {
     "method": "GET",
-    "path": "/beans/5616c5c0-f0d9-48fe-8cc4-4467d5840900/batches?includeArchived=true"
+    "path": "/beans/157c674d-47c3-4aa0-b4cb-be3c626fb8d9/batches?includeArchived=true"
    },
    "answer": {
     "status": 200,
     "body": [
      {
-      "id": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
-      "beanId": "5616c5c0-f0d9-48fe-8cc4-4467d5840900",
+      "id": "e98efb58-cf88-4762-930e-72ca62105f6c",
+      "beanId": "157c674d-47c3-4aa0-b4cb-be3c626fb8d9",
       "roastDate": "2026-10-20T00:00:00.000Z",
       "frozen": false,
       "archived": true,
-      "createdAt": "2026-11-30T02:29:02.162889",
-      "updatedAt": "2026-11-30T02:31:30.921989"
+      "createdAt": "2026-12-03T23:02:00.395371",
+      "updatedAt": "2026-12-03T23:04:28.464977"
      }
     ]
    }
@@ -228,7 +228,7 @@
   {
    "request": {
     "method": "PUT",
-    "path": "/bean-batches/17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+    "path": "/bean-batches/e98efb58-cf88-4762-930e-72ca62105f6c",
     "body": {
      "archived": null
     }
@@ -243,7 +243,7 @@
   {
    "request": {
     "method": "PUT",
-    "path": "/bean-batches/17b1352d-be40-49d9-a7b4-1e75a8a64a73",
+    "path": "/bean-batches/e98efb58-cf88-4762-930e-72ca62105f6c",
     "body": {
      "archived": false
     }
@@ -251,32 +251,32 @@
    "answer": {
     "status": 200,
     "body": {
-     "id": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
-     "beanId": "5616c5c0-f0d9-48fe-8cc4-4467d5840900",
+     "id": "e98efb58-cf88-4762-930e-72ca62105f6c",
+     "beanId": "157c674d-47c3-4aa0-b4cb-be3c626fb8d9",
      "roastDate": "2026-10-20T00:00:00.000Z",
      "frozen": false,
      "archived": false,
-     "createdAt": "2026-11-30T02:29:02.162889",
-     "updatedAt": "2026-11-30T02:31:34.290607"
+     "createdAt": "2026-12-03T23:02:00.395371",
+     "updatedAt": "2026-12-03T23:04:31.810744"
     }
    }
   },
   {
    "request": {
     "method": "GET",
-    "path": "/beans/5616c5c0-f0d9-48fe-8cc4-4467d5840900/batches"
+    "path": "/beans/157c674d-47c3-4aa0-b4cb-be3c626fb8d9/batches"
    },
    "answer": {
     "status": 200,
     "body": [
      {
-      "id": "17b1352d-be40-49d9-a7b4-1e75a8a64a73",
-      "beanId": "5616c5c0-f0d9-48fe-8cc4-4467d5840900",
+      "id": "e98efb58-cf88-4762-930e-72ca62105f6c",
+      "beanId": "157c674d-47c3-4aa0-b4cb-be3c626fb8d9",
       "roastDate": "2026-10-20T00:00:00.000Z",
       "frozen": false,
       "archived": false,
-      "createdAt": "2026-11-30T02:29:02.162889",
-      "updatedAt": "2026-11-30T02:31:34.290607"
+      "createdAt": "2026-12-03T23:02:00.395371",
+      "updatedAt": "2026-12-03T23:04:31.810744"
      }
     ]
    }
