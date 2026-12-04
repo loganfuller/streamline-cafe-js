@@ -16,6 +16,7 @@ import { profileSendBlocked, setPendingProfileSend, clearPendingProfileSend } fr
 import { profileAtBrewTemp } from './brew-temp.js';
 import { profileFingerprint } from './dye-selection.js';
 import { workflowHoldsProfile } from './wake-profile.js';
+import { parseProfileFile } from './tcl-profile.js';
 
 /**
  * Rename a profile by ID
@@ -1154,7 +1155,7 @@ async function handleProfileClick(index) {
             // standing would claim the machine is set to it.
             if (workflowResponse.context?.grinderSetting == null) {
                 const grindEl = document.getElementById('grind-value');
-                if (grindEl) grindEl.textContent = '0';
+                if (grindEl) grindEl.textContent = '—';
             }
 
             if (!held) await applySavedSteamSettings(meta);
@@ -1302,7 +1303,7 @@ export async function handleProfileUpload(event) {
 
     try {
         const fileContent = await file.text();
-        const profile = JSON.parse(fileContent);
+        const profile = parseProfileFile(file.name, fileContent);
 
         // Enhanced client-side validation before sending
         const validationResult = validateProfileStructure(profile);
@@ -1328,7 +1329,7 @@ export async function handleProfileUpload(event) {
 
     } catch (error) {
         logger.error('Failed to upload profile:', error);
-        showToast(`Error uploading profile: ${error.message}`,5000,'error');
+        showToast(`${getTranslation('# Errors').replace(/^#\s*/, '')}: ${getTranslation(error.message)}`, 5000, 'error');
     } finally {
         // Reset the input so the user can upload the same file again
         event.target.value = '';

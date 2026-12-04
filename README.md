@@ -2,7 +2,7 @@
 
 # Decaid and Streamline.js — User Manual
 
-**Applies to:** Decaid (the app formerly called decent.app) and the Streamline.js skin, v0.2.34
+**Applies to:** Decaid (the app formerly called decent.app) and the Streamline.js skin, v0.2.36
 
 ---
 
@@ -659,6 +659,10 @@ plugin — with none installed the page says so and offers **Search**. Two switc
 ![Grinder settings, with no grinder plugin installed](docs/media/grinder-settings.jpg)
 
 See [docs/grinders.md](docs/grinders.md) for the plugin side.
+
+The buttons a grinder plugin offers on its card (its settings or diagnostics page) open the page
+in a dialog with a close (×) button. If the page cannot be shown there, **Open anyway** opens it in
+place of the skin: the kiosk leaves Streamline until you navigate back.
 
 ### 3. Calibration
 Sub-pages for **Default load settings**, **Refill Kit**, **Voltage**, **Fan**, **Steam**

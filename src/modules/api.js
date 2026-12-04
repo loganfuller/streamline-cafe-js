@@ -1039,6 +1039,7 @@ function subscribeConnectionChanges(type, listener) {
     const identity = data => JSON.stringify((data?.devices || []).filter(device => device.type === type && device.state === 'connected').map(device => device.id).sort());
     let previous = identity(lastDeviceData);
     const onData = data => {
+        if (!Array.isArray(data?.devices)) return;
         const next = identity(data);
         if (next !== previous) { previous = next; listener(); }
     };
@@ -1080,7 +1081,7 @@ export function connectDeviceWebSocket(onData, onReconnect, onDisconnect, onErro
     deviceWebSocket.onmessage = (event) => {
         try {
             const data = JSON.parse(event.data);
-            lastDeviceData = data;
+            if (Array.isArray(data.devices)) lastDeviceData = data;
             const err = data.connectionStatus?.error;
             deviceDataListeners.forEach((fn) => {
                 try { fn(data); } catch (e) { logger.error('Device data listener failed:', e); }
@@ -1159,6 +1160,10 @@ export function awaitDeviceConnectResult(deviceId, timeoutMs = 20000) {
         const listener = (data) => {
             if (data?.operation === 'connect' && data?.deviceId === deviceId) {
                 finish(data);
+                return;
+            }
+            if (data?.error && !Array.isArray(data?.devices)) {
+                finish({ deviceId, operation: 'connect', outcome: 'failed', error: String(data.error) });
             }
         };
         const timer = setTimeout(() => finish(null), timeoutMs);
@@ -2412,7 +2417,7 @@ export async function getDe1Settings() {
             const response = await fetch(`${API_BASE_URL}/machine/settings`);
             if (!response.ok) {
                 const errorText = await response.text();
-                const error = new Error(`Failed to get DE1 settings: ${response.statusText}`);
+                const error = new Error(`Failed to get machine settings: ${response.statusText}`);
                 error.status = response.status;
                 error.statusText = response.statusText;
                 error.responseBody = errorText;
@@ -2497,7 +2502,7 @@ export async function getDe1AdvancedSettings() {
             clearTimeout(timeoutId);
             if (!response.ok) {
                 const errorText = await response.text();
-                const error = new Error(`Failed to get DE1 advanced settings: ${response.statusText}`);
+                const error = new Error(`Failed to get machine advanced settings: ${response.statusText}`);
                 error.status = response.status;
                 error.statusText = response.statusText;
                 error.responseBody = errorText;
@@ -3470,16 +3475,6 @@ export async function getDefaultSkin() {
     return response.json();
 }
 
-export async function setDefaultSkin(skinId) {
-    const response = await fetch(`${API_BASE_URL}/webui/skins/default`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ skinId })
-    });
-    if (!response.ok) throw new Error(`Failed to set default skin: ${response.status} ${response.statusText}`);
-    return response.json();
-}
-
 export async function enablePlugin(pluginId) {
     const response = await fetch(`${API_BASE_URL}/plugins/${encodeURIComponent(pluginId)}/enable`, { method: 'POST' });
     if (!response.ok) throw new Error(`Failed to enable plugin ${pluginId}: ${response.status} ${response.statusText}`);
@@ -3545,26 +3540,6 @@ export async function approvePluginUpdate(pluginId) {
         throw error;
     }
     return body;
-}
-
-export async function stopWebuiServer() {
-    const response = await fetch(`${API_BASE_URL}/webui/server/stop`, { method: 'POST' });
-    if (!response.ok) throw new Error(`Failed to stop WebUI server: ${response.status} ${response.statusText}`);
-    return response.json();
-}
-
-export async function startWebuiServer() {
-    const response = await fetch(`${API_BASE_URL}/webui/server/start`, { method: 'POST' });
-    if (!response.ok) throw new Error(`Failed to start WebUI server: ${response.status} ${response.statusText}`);
-    return response.json();
-}
-
-// { serving, path, port, ip }. The port changes on every restart: Decaid binds a
-// fresh one each time it serves a skin folder (webui_service.dart _serveFresh).
-export async function getWebuiServerStatus() {
-    const response = await fetch(`${API_BASE_URL}/webui/server/status`);
-    if (!response.ok) throw new Error(`Failed to read WebUI server status: ${response.status} ${response.statusText}`);
-    return response.json();
 }
 
 // Decaid attempts every skin and answers any failure -- including a partial one,

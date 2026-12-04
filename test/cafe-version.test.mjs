@@ -65,4 +65,7 @@ test('the release workflow builds only under the cafe ids', () => {
     assert.match(release, /SKIN_ID = 'streamline-cafe\.js-dist'/);
     assert.doesNotMatch(release, /SKIN_ID = 'streamline\.js(-dist)?'/, 'Streamline\'s own stamp, on the same line from v0.2.29, would run after the fork\'s and win');
     assert.match(release, /dev="\$\{base\}\.dev\./);
+    assert.doesNotMatch(release, /streamline\.js-/, 'no streamline.js- name: the zip the workflow publishes and the one it looks for before publishing are the cafe zip');
+    assert.match(release, /asset="streamline-cafe\.js-\$\{GITHUB_REF_NAME\}\.zip"/, 'the step that skips a tag already published looks for the cafe zip');
+    assert.match(release, /zip -r \.\.\/streamline-cafe\.js-\$\{\{ github\.ref_name \}\}\.zip \./, 'and the zip it publishes is that one');
 });

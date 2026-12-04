@@ -2,13 +2,13 @@
  "recordedWith": {
   "decaid": "0.9.3",
   "dye2": "0.1.43",
-  "streamline": "0.2.34"
+  "streamline": "0.2.36"
  },
  "rule": "fake-decaid/store.js",
  "about": "Decaid's store: a key never written answers null, a write answers {} and is read back as written, a namespace lists its keys or, with full=1, its values, and a delete answers {}.",
  "given": {
   "workflow": {
-   "id": "022031cb-2d0f-412b-a7a8-f227ef8d0653",
+   "id": "4eed35ec-c8e4-453b-88a1-c4552b63cedc",
    "name": "Workflow",
    "description": "Description",
    "profile": {
@@ -113,11 +113,11 @@
    "context": {
     "targetDoseWeight": 18,
     "targetYield": 36,
-    "grinderId": "15051c6e-087b-412e-802f-3513e4b1e4c4",
+    "grinderId": "037f0de8-364f-4173-8cf3-4bad994d21c2",
     "grinderModel": "Sample Grinder 38",
     "grinderSetting": "11.5",
     "grinderRpm": 900,
-    "beanBatchId": "7be21488-2bf5-414a-b10e-933a6a7c80b1",
+    "beanBatchId": "c5f25a9b-2ad7-4d4f-bd54-bfefc8f379bc",
     "coffeeName": "Sample Single Origin",
     "coffeeRoaster": "Sample Roasters",
     "baristaName": "Sample Barista",

@@ -11,8 +11,9 @@ import { applyFlowCalibrationForProfile, getFlowCalibrationBaseline, pickFlowCal
     FLOW_CAL_KEYS, FLOW_CAL_DEFAULTS } from './flow-calibration.js';
 import { loadECharts } from './echarts-loader.js';
 import { renderChart } from './echarts-renderer.js';
-import { parseTclProfile, isLikelyTclProfile } from './tcl-profile.js';
-import { FIELD_LIMITS, EXIT_TYPES, EXIT_UNIT_MAP, EXIT_STEP_MAP, EXIT_MAX_MAP, DEFAULT_LIMITER_RANGE } from './profile-field-limits.js';
+import { parseProfileFile } from './tcl-profile.js';
+import { isBengleMachine } from './machine.js';
+import { FIELD_LIMITS, pumpFlowLimit, EXIT_TYPES, EXIT_UNIT_MAP, EXIT_STEP_MAP, EXIT_MAX_MAP, DEFAULT_LIMITER_RANGE } from './profile-field-limits.js';
 
 // ─── State ──────────────────────────────────────────────────────────────────
 
@@ -1156,7 +1157,7 @@ function renderStepCards() {
 
         if (expanded) {
             const targetUnit = isFlow ? 'mL/s' : 'bar';
-            const PUMP_LIM = isFlow ? FIELD_LIMITS.flow : FIELD_LIMITS.pressure;
+            const PUMP_LIM = isFlow ? pumpFlowLimit(isBengleMachine()) : FIELD_LIMITS.pressure;
 
             const targetStepper = createGridStepper({
                 value: isFlow ? (step.flow || 0) : (step.pressure || 0),
@@ -1229,7 +1230,7 @@ function renderStepCards() {
             // value — "Off" rather than "0 bar" when nothing is limited, which
             // is what the zero actually means.
             const targetUnit = isFlow ? 'mL/s' : 'bar';
-            const targetLim  = isFlow ? FIELD_LIMITS.flow : FIELD_LIMITS.pressure;
+            const targetLim  = isFlow ? pumpFlowLimit(isBengleMachine()) : FIELD_LIMITS.pressure;
             const targetVal  = isFlow ? (step.flow || 0) : (step.pressure || 0);
             const limUnitC   = isFlow ? 'bar' : 'mL/s';
             const limLimC    = isFlow ? FIELD_LIMITS.pressureLimit : FIELD_LIMITS.flowLimit;
@@ -2006,7 +2007,6 @@ function renderSettingsTab() {
                 fileInput = document.createElement('input');
                 fileInput.type = 'file';
                 fileInput.id = 'pe-upload-input';
-                fileInput.accept = '.json,.tcl';
                 fileInput.style.display = 'none';
                 document.body.appendChild(fileInput);
             }
@@ -2016,15 +2016,7 @@ function renderSettingsTab() {
                 if (!file) return;
                 try {
                     const text = await file.text();
-                    // Legacy de1app/Visualizer profiles are Tcl, not JSON — branch on
-                    // the extension first, and fall back to sniffing the content (a
-                    // JSON profile always starts with '{') for a misnamed file, so
-                    // this one button still handles both formats. The Tcl branch is
-                    // converted to this app's JSON profile shape entirely in
-                    // tcl-profile.js — nothing downstream of this point (including
-                    // validateProfileStructure and reloadEditorWithProfile) ever sees Tcl.
-                    const isTcl = /\.tcl$/i.test(file.name || '') || (!/\.json$/i.test(file.name || '') && isLikelyTclProfile(text));
-                    const parsed = isTcl ? parseTclProfile(text) : JSON.parse(text);
+                    const parsed = parseProfileFile(file.name, text);
                     const validation = validateProfileStructure(parsed);
                     if (!validation.isValid) throw new Error(validation.errorMessage);
                     reloadEditorWithProfile(parsed, null);
@@ -2033,7 +2025,7 @@ function renderSettingsTab() {
                     // '# Errors' is a section-header row in the translation sheet,
                     // so every cell carries a literal '# ' ("# Fehler", "# 错误").
                     // Strip it — the translated word is what we want, not the hash.
-                    showToast(`${getTranslation('# Errors').replace(/^#\s*/, '')}: ${err.message}`, 4000, 'error');
+                    showToast(`${getTranslation('# Errors').replace(/^#\s*/, '')}: ${getTranslation(err.message)}`, 4000, 'error');
                 }
             };
             fileInput.click();
@@ -2408,7 +2400,7 @@ function renderScriptLine(line, step, index) {
         }
 
         case 'pump': {
-            const lim  = line.isFlow ? FIELD_LIMITS.flow : FIELD_LIMITS.pressure;
+            const lim  = line.isFlow ? pumpFlowLimit(isBengleMachine()) : FIELD_LIMITS.pressure;
             const unit = line.isFlow ? 'mL/s' : 'bar';
             const modeChip = createScriptChip({
                 states: PUMP_CYCLE_STATES,

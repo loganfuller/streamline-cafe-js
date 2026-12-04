@@ -429,3 +429,19 @@ export function isLikelyTclProfile(text) {
     const trimmed = text.trimStart();
     return trimmed.length > 0 && trimmed[0] !== '{';
 }
+
+export const UNSUPPORTED_PROFILE_FILE = 'Only .json and .tcl profile files can be uploaded.';
+
+const TCL_PROFILE_KEY = /(?:^|[\s{])(?:profile_title|advanced_shot|settings_profile_type|beverage_type)[\s{]/;
+
+export function parseProfileFile(fileName, text) {
+    const name = typeof fileName === 'string' ? fileName : '';
+    const body = typeof text === 'string' ? text : '';
+
+    if (/\.json$/i.test(name)) return JSON.parse(body);
+    if (/\.tcl$/i.test(name)) return parseTclProfile(body);
+
+    if (!isLikelyTclProfile(body)) return JSON.parse(body);
+    if (!TCL_PROFILE_KEY.test(body)) throw new Error(UNSUPPORTED_PROFILE_FILE);
+    return parseTclProfile(body);
+}
